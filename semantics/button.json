@@ -1,0 +1,124 @@
+{
+  "component": "Button",
+  "aliases": [
+    "按钮",
+    "操作按钮",
+    "主按钮",
+    "次按钮",
+    "文字按钮",
+    "图标按钮",
+    "危险按钮",
+    "提交",
+    "确认",
+    "新建",
+    "保存",
+    "CTA",
+    "主操作"
+  ],
+  "purpose": "触发一个明确动作（提交/保存/确认/取消/发起流程），是页面中让用户做决定的主要控件。不可逆动作走 danger status，不属于普通按钮场景。",
+  "use_when": [
+    "用户需要推进一个动作：保存、提交、下一步、下载、发起流程",
+    "表单底部的主操作与次操作",
+    "弹窗/抽屉中的确认与取消",
+    "页面主任务入口：新建、开始配置",
+    "不可逆或高风险动作（删除、清空、停用账号）：用 Button 的 danger status，并强制配二次确认"
+  ],
+  "do_not_use_when": [
+    {
+      "condition": "语义是导航跳转（去另一个页面/外链）",
+      "instead": "Link"
+    },
+    {
+      "condition": "同一区域按钮过多、主次不分",
+      "instead": "Button 主按钮 + 次按钮 + Dropdown 更多菜单"
+    },
+    {
+      "condition": "用按钮承载开关状态（开/关、启用/停用）",
+      "instead": "Switch 或 Checkbox"
+    },
+    {
+      "condition": "在多个互斥选项中选一个",
+      "instead": "Radio 或 Tabs"
+    },
+    {
+      "condition": "危险操作无二次确认或权限校验",
+      "instead": "先加 Modal 确认或权限校验，再用 danger 按钮"
+    }
+  ],
+  "states": [
+    "default",
+    "hover",
+    "pressed",
+    "focus_visible",
+    "disabled",
+    "loading",
+    "danger",
+    "success"
+  ],
+  "variants": {
+    "hierarchy": [
+      "primary",
+      "secondary",
+      "outline",
+      "dashed",
+      "text"
+    ],
+    "size": [
+      "mini",
+      "small",
+      "medium",
+      "large"
+    ],
+    "status": [
+      "danger",
+      "warning",
+      "success"
+    ]
+  },
+  "rules": [
+    "一个区域只有一个 primary 按钮",
+    "同组多个按钮按 primary → secondary → outline → text 降级",
+    "loading 态禁止再次触发，且保留按钮宽度避免布局跳动",
+    "danger 按钮必须配二次确认",
+    "iconOnly 按钮必须提供 aria-label",
+    "文案用短动词直述动作，不超过 6 字"
+  ],
+  "pairs_with": [
+    "Form: primary=提交, secondary=取消，置于表单底部右对齐",
+    "Modal: 右下角 取消 + 确认；危险操作换 danger 并配确认弹窗",
+    "TableRow: 文字按钮或图标按钮 + 更多放 Dropdown，行内不超过 3 个",
+    "EmptyState: primary 引导下一步，如「新建项目」",
+    "Card: 卡头右侧放 secondary/text 操作，卡底放 primary",
+    "Message: 按钮触发异步动作后配轻量反馈提示结果"
+  ],
+  "decision_priority": [
+    "若语义是导航 → Link 优先于 Button",
+    "若表达二元状态 → Switch/Checkbox 优先于 Button",
+    "若在多个互斥项中选一个 → Radio/Tabs 优先于 Button",
+    "若动作不可逆 → 必须走 danger + 二次确认流程",
+    "视觉层级冲突时 → primary 数量约束优先于单个按钮的视觉强调",
+    "与设计稿像素冲突时 → 契约变体约束优先，不得为还原像素新增 shape"
+  ],
+  "anti_patterns": [
+    "用 Button 做页面跳转（应使用 Link）",
+    "一屏出现多个 primary 按钮",
+    "用 Button 假装 toggle，点击切换文案表示开关状态",
+    "危险按钮无二次确认",
+    "为还原设计稿新增胶囊/8px 圆角等契约没有的 shape",
+    "loading 时仍可重复点击导致重复提交",
+    "iconOnly 按钮缺 aria-label"
+  ],
+  "lint": {
+    "forbidden_shapes": [
+      "capsule",
+      "border-radius: 8px",
+      "border-radius:8px"
+    ],
+    "required_attrs": [
+      "aria-label（iconOnly 时）"
+    ],
+    "max_primary_per_region": 1,
+    "forbid_native_button_selfdrawn": true,
+    "forbid_toggle_text_switch": true
+  }
+}

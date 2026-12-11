@@ -1,0 +1,72 @@
+{
+  "component": "Drawer",
+  "aliases": [
+    "抽屉",
+    "侧滑面板",
+    "右侧详情",
+    "详情面板",
+    "滑出面板",
+    "侧边详情",
+    "右滑面板"
+  ],
+  "purpose": "从屏幕边缘滑出承载次级任务的面板，在不离开当前页面的前提下完成查看或编辑。",
+  "use_when": [
+    "需要查看某条数据的详情而不想跳页",
+    "在不离开列表页的情况下快速编辑",
+    "内容量较大，Modal 放不下",
+    "需要在保留上下文的同时处理次级任务"
+  ],
+  "do_not_use_when": [
+    {
+      "condition": "内容简短只需确认",
+      "instead": "Modal 或 Popconfirm"
+    },
+    {
+      "condition": "需要用户必须处理完才能继续",
+      "instead": "Modal"
+    },
+    {
+      "condition": "展示的是浮层辅助信息",
+      "instead": "Popover"
+    },
+    {
+      "condition": "内容量极少只有两三行",
+      "instead": "Tooltip 或行内展开"
+    }
+  ],
+  "states": [
+    "default",
+    "loading",
+    "focus"
+  ],
+  "variants": {
+    "hierarchy": [
+      "default",
+      "no-footer"
+    ]
+  },
+  "rules": [
+    "必须实现焦点锁定、Esc 关闭与遮罩点击关闭",
+    "打开时必须给出尺寸，宽度按内容量选择 400/600/800px 档",
+    "关闭时若有未保存修改必须二次确认",
+    "不叠加多个抽屉，最多一层"
+  ],
+  "pairs_with": [
+    "Form: 抽屉内承载编辑表单",
+    "Button: 底部操作区确认与取消",
+    "Table: 行点击打开详情抽屉",
+    "Message: 保存后轻提示结果",
+    "Descriptions: 详情抽屉的基本信息区"
+  ],
+  "decision_priority": [
+    "若需强制完成 → Modal 优先于 Drawer",
+    "若内容少 → Modal 优先于 Drawer",
+    "若能行内展开 → 行内展开优先于 Drawer"
+  ],
+  "anti_patterns": [
+    "抽屉内未保存直接 Esc 关闭，修改丢失无提示",
+    "抽屉套抽屉，返回路径混乱",
+    "抽屉宽度写死百分比导致宽屏下过宽",
+    "无焦点锁定，Tab 键跑到遮罩后的页面"
+  ]
+}

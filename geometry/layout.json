@@ -1,0 +1,21 @@
+{
+ "do_not_edit": true,
+ "generated_by": "scripts/gen-geometry.py",
+ "sources": [
+  "components.css"
+ ],
+ "slug": "layout",
+ "rules": [
+  {
+   "origin": "components.css",
+   "selector": ".cecoder-layout",
+   "local_vars": null,
+   "geometry": {
+    "width": {
+     "raw": "100%",
+     "computed": "100%"
+    }
+   }
+  }
+ ]
+}

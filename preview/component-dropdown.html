@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>下拉菜单 Dropdown</title>
+  <link rel="stylesheet" href="preview-scaffold.css">
+  <link rel="stylesheet" href="../colors_and_type.css">
+  <link rel="stylesheet" href="../components.css">
+  <style>
+    /* Dropdown 预览局部样式（Token 驱动，无硬编码色值） */
+    .cecoder-dropdown { position: relative; display: inline-block; }
+    .cecoder-dropdown-popup { position: absolute; top: calc(100% + 4px); left: 0; min-width: 160px; padding: 6px; background: var(--color-bg-5); border: 1px solid var(--color-border-2); border-radius: 8px; box-shadow: var(--shadow2-down); z-index: 10; }
+    .cecoder-dropdown-item { display: flex; align-items: center; justify-content: space-between; gap: 8px; height: 32px; padding: 0 12px; margin-bottom: 2px; font-size: var(--font-size-body-3); color: var(--color-text-1); border-radius: var(--border-radius-medium); cursor: pointer; white-space: nowrap; transition: background var(--transition-duration-1); }
+    .cecoder-dropdown-item:hover, .cecoder-dropdown-item-hover { background: var(--color-fill-2); }
+    .cecoder-dropdown-item-disabled { color: var(--color-text-4); cursor: not-allowed; }
+    .cecoder-dropdown-item-disabled:hover { background: transparent; }
+    .cecoder-dropdown-group-title { padding: 6px 12px; font-size: var(--font-size-body-1); color: var(--color-text-3); }
+    .cecoder-dropdown-divider { height: 1px; margin: 4px 0; background: var(--color-border-1); }
+    .cecoder-dropdown-caret { display: inline-flex; margin-left: 8px; color: var(--color-text-3); }
+    .cecoder-dropdown-arrow { display: inline-flex; color: var(--color-text-3); }
+    .cecoder-dropdown-submenu { position: relative; }
+    .cecoder-dropdown-submenu-popup { position: absolute; left: calc(100% + 4px); top: 0; min-width: 140px; padding: 6px; background: var(--color-bg-5); border: 1px solid var(--color-border-2); border-radius: 8px; box-shadow: var(--shadow2-down); }
+    /* === 交互动效用：弹层展开/收起（opacity 0→1 + scale(0.96→1) + translateY(4px→0)，收起 .15s / 展开 .2s standard 曲线） === */
+    .cecoder-dropdown-popup {
+      opacity: 0;
+      visibility: hidden;
+      translate: 0 4px;
+      scale: 0.96;
+      transform-origin: top center;
+      transition: opacity .15s cubic-bezier(0.34, 0.69, 0.1, 1), translate .15s cubic-bezier(0.34, 0.69, 0.1, 1), scale .15s cubic-bezier(0.34, 0.69, 0.1, 1), visibility 0s .15s;
+    }
+    .cecoder-dropdown-popup.cecoder-popup-open {
+      opacity: 1;
+      visibility: visible;
+      translate: 0 0;
+      scale: 1;
+      transition: opacity .2s cubic-bezier(0.34, 0.69, 0.1, 1), translate .2s var(--transition-timing-function-spring), scale .2s var(--transition-timing-function-spring), visibility 0s;
+    }
+  </style>
+</head>
+<body>
+  <div class="pv-layout">
+    <aside class="pv-sidebar">
+      <div class="pv-nav">
+        <div class="pv-menu-group">入口</div>
+        <a href="../home.html">首页</a>
+        <a href="../docs/GETTING-STARTED.html">使用说明书</a>
+        <div class="pv-menu-group">组件</div>
+        <a href="../index.html#general">通用</a>
+        <a href="../index.html#layout">布局</a>
+        <a href="../index.html#navigation" class="active">导航</a>
+        <a href="../index.html#data-entry">数据录入</a>
+        <a href="../index.html#data-display">数据展示</a>
+        <a href="../index.html#feedback">反馈</a>
+        <a href="../index.html#other">其他</a>
+        <div class="pv-menu-group">资源</div>
+        <a href="../index.html#uikits">页面样板</a>
+        <a href="../index.html#docs">规范文档</a>
+      </div>
+    </aside>
+    <main class="pv-content">
+  <a class="pv-back" href="../index.html#navigation">← 返回组件库</a>
+  <div class="pv-header">
+    <h1>Dropdown 下拉菜单</h1>
+    <p>源启下拉菜单：触发器 + 浮层，支持基础菜单、分组菜单、禁用项与多级子菜单。</p>
+  </div>
+
+  <!-- ============ 变体：基础菜单 ============ -->
+  <!-- @copyable-start -->
+  <div class="pv-section">
+    <div class="pv-section__title">Basic 基础菜单（菜单项 hover 高亮 --color-fill-2）</div>
+    <div class="row">
+      <div class="cecoder-dropdown" data-component="dropdown" data-variant="basic" data-state="open" style="margin-bottom:120px;">
+        <button class="cecoder-btn cecoder-btn-secondary cecoder-btn-size-default">操作
+          <span class="cecoder-dropdown-caret">
+            <svg viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M2 4.5l4 4 4-4"/></svg>
+          </span>
+        </button>
+        <div class="cecoder-dropdown-popup" role="menu">
+          <div class="cecoder-dropdown-item" role="menuitem">复制</div>
+          <div class="cecoder-dropdown-item cecoder-dropdown-item-hover" role="menuitem">重命名</div>
+          <div class="cecoder-dropdown-item" role="menuitem">移动至</div>
+          <div class="cecoder-dropdown-item" role="menuitem">分享</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ 变体：分组菜单 ============ -->
+  <div class="pv-section">
+    <div class="pv-section__title">Group 分组菜单（group title + items + divider）</div>
+    <div class="row">
+      <div class="cecoder-dropdown" data-component="dropdown" data-variant="group" data-state="open" style="margin-bottom:140px;">
+        <button class="cecoder-btn cecoder-btn-text cecoder-btn-size-default">更多操作
+          <span class="cecoder-dropdown-caret">
+            <svg viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M2 4.5l4 4 4-4"/></svg>
+          </span>
+        </button>
+        <div class="cecoder-dropdown-popup" role="menu">
+          <div class="cecoder-dropdown-group-title">编辑</div>
+          <div class="cecoder-dropdown-item" role="menuitem">复制</div>
+          <div class="cecoder-dropdown-item" role="menuitem">剪切</div>
+          <div class="cecoder-dropdown-divider"></div>
+          <div class="cecoder-dropdown-group-title">管理</div>
+          <div class="cecoder-dropdown-item" role="menuitem">导出数据</div>
+          <div class="cecoder-dropdown-item" role="menuitem">导入数据</div>
+          <div class="cecoder-dropdown-divider"></div>
+          <div class="cecoder-dropdown-item" role="menuitem" style="color:var(--color-danger-6);">删除</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ 变体：禁用项 ============ -->
+  <div class="pv-section">
+    <div class="pv-section__title">Disabled 禁用项</div>
+    <div class="row">
+      <div class="cecoder-dropdown" data-component="dropdown" data-variant="disabled" data-state="open" style="margin-bottom:120px;">
+        <button class="cecoder-btn cecoder-btn-secondary cecoder-btn-size-default">文件操作
+          <span class="cecoder-dropdown-caret">
+            <svg viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M2 4.5l4 4 4-4"/></svg>
+          </span>
+        </button>
+        <div class="cecoder-dropdown-popup" role="menu">
+          <div class="cecoder-dropdown-item" role="menuitem">编辑内容</div>
+          <div class="cecoder-dropdown-item cecoder-dropdown-item-disabled" role="menuitem" aria-disabled="true">删除文件</div>
+          <div class="cecoder-dropdown-item cecoder-dropdown-item-disabled" role="menuitem" aria-disabled="true">导出为 PDF</div>
+          <div class="cecoder-dropdown-item" role="menuitem">查看详情</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ 变体：多级子菜单 ============ -->
+  <div class="pv-section">
+    <div class="pv-section__title">SubMenu 多级子菜单（右侧箭头展开）</div>
+    <div class="row">
+      <div class="cecoder-dropdown" data-component="dropdown" data-variant="submenu" data-state="open" style="margin-bottom:120px;">
+        <button class="cecoder-btn cecoder-btn-secondary cecoder-btn-size-default">项目管理
+          <span class="cecoder-dropdown-caret">
+            <svg viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M2 4.5l4 4 4-4"/></svg>
+          </span>
+        </button>
+        <div class="cecoder-dropdown-popup" role="menu">
+          <div class="cecoder-dropdown-item" role="menuitem">新建项目</div>
+          <div class="cecoder-dropdown-item cecoder-dropdown-submenu" role="menuitem">
+            导入
+            <span class="cecoder-dropdown-arrow">
+              <svg viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M4.5 2.5l4 4-4 4"/></svg>
+            </span>
+            <div class="cecoder-dropdown-popup cecoder-dropdown-submenu-popup" role="menu">
+              <div class="cecoder-dropdown-item" role="menuitem">从文件导入</div>
+              <div class="cecoder-dropdown-item cecoder-dropdown-item-hover" role="menuitem">从模板导入</div>
+              <div class="cecoder-dropdown-item" role="menuitem">从 Git 导入</div>
+            </div>
+          </div>
+          <div class="cecoder-dropdown-item cecoder-dropdown-item-disabled" role="menuitem" aria-disabled="true">发布</div>
+          <div class="cecoder-dropdown-item" role="menuitem">归档</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+  (function () {
+    'use strict';
+    /* component-dropdown：交互清单
+       1. 点击触发器（.cecoder-dropdown > button）展开/收起弹层（display 切换），互斥（同时只开一个）
+       2. 点击弹层菜单项：同弹层内互斥高亮（移除其他 -hover，给当前加），并收起弹层
+       3. disabled 项（.cecoder-dropdown-item-disabled / aria-disabled="true"）点击无效果
+       4. 点击页面其他位置收起所有弹层 */
+    function popupOf(dd) {
+      var kids = dd.children;
+      for (var i = 0; i < kids.length; i++) {
+        if (kids[i] && kids[i].classList && kids[i].classList.contains('cecoder-dropdown-popup')) {
+          return kids[i];
+        }
+      }
+      return null;
+    }
+    /* —— 交互动效：展开 = display + rAF 加 .cecoder-popup-open；收起 = 移除 class + setTimeout 延迟隐藏 —— */
+    function isPopupOpen(popup) {
+      return !!popup && popup.classList.contains('cecoder-popup-open');
+    }
+    function openPopup(popup) {
+      if (!popup) { return; }
+      if (popup._closeTimer) { clearTimeout(popup._closeTimer); popup._closeTimer = null; }
+      popup.style.display = '';
+      var token = (popup._animToken = (popup._animToken || 0) + 1);
+      requestAnimationFrame(function () {
+        if (!popup.isConnected || popup._animToken !== token) { return; } /* 元素已移除或状态已变则跳过 */
+        popup.classList.add('cecoder-popup-open');
+      });
+    }
+    function closePopup(popup) {
+      if (!popup) { return; }
+      var token = (popup._animToken = (popup._animToken || 0) + 1);
+      popup.classList.remove('cecoder-popup-open');
+      if (popup._closeTimer) { clearTimeout(popup._closeTimer); }
+      popup._closeTimer = setTimeout(function () {
+        popup._closeTimer = null;
+        if (!popup.isConnected || popup._animToken !== token) { return; } /* 元素已移除或已重新展开则跳过 */
+        popup.style.display = 'none';
+      }, 200);
+    }
+    function closeAllPopups() {
+      document.querySelectorAll('.cecoder-dropdown-popup').forEach(function (p) {
+        closePopup(p);
+      });
+    }
+    document.querySelectorAll('.cecoder-dropdown').forEach(function (dd) {
+      var trigger = dd.querySelector('button');
+      if (!trigger) { return; }
+      trigger.addEventListener('click', function (e) {
+        e.stopPropagation();
+        var popup = popupOf(dd);
+        if (!popup) { return; }
+        var wasOpen = isPopupOpen(popup);
+        closeAllPopups();
+        if (!wasOpen) { openPopup(popup); }
+      });
+    });
+    document.querySelectorAll('.cecoder-dropdown-item').forEach(function (item) {
+      item.addEventListener('click', function () {
+        if (item.classList.contains('cecoder-dropdown-item-disabled') || item.getAttribute('aria-disabled') === 'true') {
+          return;
+        }
+        var popup = item.closest('.cecoder-dropdown-popup');
+        if (popup) {
+          popup.querySelectorAll('.cecoder-dropdown-item').forEach(function (other) {
+            if (other !== item) { other.classList.remove('cecoder-dropdown-item-hover'); }
+          });
+        }
+        item.classList.add('cecoder-dropdown-item-hover');
+        closeAllPopups();
+      });
+    });
+    document.addEventListener('click', function (e) {
+      var t = e.target;
+      if (t && t.closest && t.closest('.cecoder-dropdown')) { return; }
+      closeAllPopups();
+    });
+    /* 初始同步：模板 data-state="open" 的弹层直接置为展开态（避免加载动画） */
+    document.querySelectorAll('.cecoder-dropdown-popup').forEach(function (p) {
+      if (p.style.display !== 'none') { p.classList.add('cecoder-popup-open'); }
+    });
+  })();
+  </script>
+    <!-- @copyable-end -->
+    </main>
+  </div>
+<script src="preview-copy.js"></script>
+</body>
+</html>

@@ -1,0 +1,229 @@
+{
+ "do_not_edit": true,
+ "generated_by": "scripts/gen-geometry.py",
+ "sources": [
+  "preview/component-calendar.html"
+ ],
+ "slug": "calendar",
+ "rules": [
+  {
+   "origin": "preview/component-calendar.html",
+   "selector": ".cecoder-calendar",
+   "local_vars": null,
+   "geometry": {
+    "border": {
+     "raw": "1px solid var(--color-border-2)",
+     "computed": "1px solid rgb(229, 229, 229)"
+    },
+    "border-radius": {
+     "raw": "var(--border-radius-medium)",
+     "computed": "4px"
+    },
+    "padding": {
+     "raw": "var(--spacing-7)",
+     "computed": "16px"
+    },
+    "box-shadow": {
+     "raw": "var(--shadow2-down)",
+     "computed": "0 4px 10px rgba(0, 0, 0, 0.1)"
+    }
+   }
+  },
+  {
+   "origin": "preview/component-calendar.html",
+   "selector": ".cecoder-calendar-header",
+   "local_vars": null,
+   "geometry": {
+    "margin-bottom": {
+     "raw": "var(--spacing-6)",
+     "computed": "12px"
+    }
+   }
+  },
+  {
+   "origin": "preview/component-calendar.html",
+   "selector": ".cecoder-calendar-header-title",
+   "local_vars": null,
+   "geometry": {
+    "gap": {
+     "raw": "var(--spacing-4)",
+     "computed": "8px"
+    },
+    "font-size": {
+     "raw": "var(--font-size-title-1)",
+     "computed": "16px"
+    },
+    "font-weight": {
+     "raw": "600",
+     "computed": "600"
+    }
+   }
+  },
+  {
+   "origin": "preview/component-calendar.html",
+   "selector": ".cecoder-calendar-nav-btn",
+   "local_vars": null,
+   "geometry": {
+    "width": {
+     "raw": "24px",
+     "computed": "24px"
+    },
+    "height": {
+     "raw": "24px",
+     "computed": "24px"
+    },
+    "border": {
+     "raw": "none",
+     "computed": "none"
+    },
+    "border-radius": {
+     "raw": "var(--border-radius-small)",
+     "computed": "2px"
+    }
+   }
+  },
+  {
+   "origin": "preview/component-calendar.html",
+   "selector": ".cecoder-calendar-today-btn",
+   "local_vars": null,
+   "geometry": {
+    "border": {
+     "raw": "1px solid var(--color-border-3)",
+     "computed": "1px solid rgb(201, 201, 201)"
+    },
+    "border-radius": {
+     "raw": "var(--border-radius-small)",
+     "computed": "2px"
+    },
+    "font-size": {
+     "raw": "var(--font-size-body-2)",
+     "computed": "13px"
+    },
+    "padding": {
+     "raw": "2px 10px",
+     "computed": "2px 10px"
+    }
+   }
+  },
+  {
+   "origin": "preview/component-calendar.html",
+   "selector": ".cecoder-calendar-week-cell",
+   "local_vars": null,
+   "geometry": {
+    "height": {
+     "raw": "32px",
+     "computed": "32px"
+    },
+    "font-size": {
+     "raw": "var(--font-size-body-2)",
+     "computed": "13px"
+    }
+   }
+  },
+  {
+   "origin": "preview/component-calendar.html",
+   "selector": ".cecoder-calendar-cell",
+   "local_vars": null,
+   "geometry": {
+    "height": {
+     "raw": "40px",
+     "computed": "40px"
+    },
+    "font-size": {
+     "raw": "var(--font-size-body-3)",
+     "computed": "14px"
+    },
+    "border-radius": {
+     "raw": "var(--border-radius-circle)",
+     "computed": "50%"
+    }
+   }
+  },
+  {
+   "origin": "preview/component-calendar.html",
+   "selector": ".cecoder-calendar-cell-today",
+   "local_vars": null,
+   "geometry": {
+    "border": {
+     "raw": "1px solid var(--color-primary-6)",
+     "computed": "1px solid rgb(55, 112, 247)"
+    }
+   }
+  },
+  {
+   "origin": "preview/component-calendar.html",
+   "selector": ".cecoder-calendar-year-grid",
+   "local_vars": null,
+   "geometry": {
+    "gap": {
+     "raw": "var(--spacing-5)",
+     "computed": "10px"
+    }
+   }
+  },
+  {
+   "origin": "preview/component-calendar.html",
+   "selector": ".cecoder-calendar-month-cell",
+   "local_vars": null,
+   "geometry": {
+    "height": {
+     "raw": "60px",
+     "computed": "60px"
+    },
+    "gap": {
+     "raw": "var(--spacing-2)",
+     "computed": "4px"
+    },
+    "border": {
+     "raw": "1px solid var(--color-border-2)",
+     "computed": "1px solid rgb(229, 229, 229)"
+    },
+    "border-radius": {
+     "raw": "var(--border-radius-medium)",
+     "computed": "4px"
+    },
+    "font-size": {
+     "raw": "var(--font-size-body-3)",
+     "computed": "14px"
+    }
+   }
+  },
+  {
+   "origin": "preview/component-calendar.html",
+   "selector": ".cecoder-calendar-month-cell-current",
+   "local_vars": null,
+   "geometry": {
+    "font-weight": {
+     "raw": "500",
+     "computed": "500"
+    }
+   }
+  },
+  {
+   "origin": "preview/component-calendar.html",
+   "selector": ".cecoder-calendar-month-cell-tag",
+   "local_vars": null,
+   "geometry": {
+    "font-size": {
+     "raw": "var(--font-size-body-1)",
+     "computed": "12px"
+    }
+   }
+  },
+  {
+   "origin": "preview/component-calendar.html",
+   "selector": ".cecoder-calendar-hint",
+   "local_vars": null,
+   "geometry": {
+    "font-size": {
+     "raw": "var(--font-size-body-1)",
+     "computed": "12px"
+    },
+    "margin-left": {
+     "raw": "8px",
+     "computed": "8px"
+    }
+   }
+  }
+ ]
+}

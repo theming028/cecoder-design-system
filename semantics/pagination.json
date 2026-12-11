@@ -1,0 +1,78 @@
+{
+  "component": "Pagination",
+  "aliases": [
+    "分页",
+    "页码",
+    "每页条数",
+    "跳转页"
+  ],
+  "purpose": "在数据量超过一屏时提供翻页、调整每页条数与快速跳转的导航能力。",
+  "use_when": [
+    "表格或列表数据需要分页展示",
+    "用户需要调整每页显示条数",
+    "总条数较多需要快速跳到指定页",
+    "需要展示数据总量统计"
+  ],
+  "do_not_use_when": [
+    {
+      "condition": "数据可以一次加载完且总量小于 50 条",
+      "instead": "直接使用间距 Token 铺开列表"
+    },
+    {
+      "condition": "需要的是持续滚动加载",
+      "instead": "List 或 Table 的滚动加载能力"
+    },
+    {
+      "condition": "需要切换不同数据视图",
+      "instead": "Tabs"
+    },
+    {
+      "condition": "数据为空",
+      "instead": "Empty"
+    }
+  ],
+  "states": [
+    "default",
+    "hover",
+    "active",
+    "disabled"
+  ],
+  "variants": {
+    "hierarchy": [
+      "default",
+      "size-changer",
+      "jumper",
+      "total",
+      "simple"
+    ],
+    "size": [
+      "mini",
+      "small",
+      "default",
+      "large"
+    ]
+  },
+  "rules": [
+    "默认每页条数取 10 或 20，提供 size-changer",
+    "总条数超过 1 页才显示分页器",
+    "当前页高亮，首末页与跳页按钮在边界禁用",
+    "翻页必须改变 URL 参数，保证可分享与可回退"
+  ],
+  "pairs_with": [
+    "Table: 置于表格底部右对齐，与总条数同行",
+    "List: 列表底部右对齐",
+    "Select: size-changer 使用下拉选择",
+    "Empty: 数据为空时不渲染分页"
+  ],
+  "decision_priority": [
+    "若数据量小且一次可得 → 不分页优先",
+    "若为信息流式浏览 → 滚动加载优先于分页",
+    "若需精确定位到某页 → jumper 优先于纯翻页"
+  ],
+  "anti_patterns": [
+    "分页状态不写入 URL，刷新回到第一页",
+    "数据只有几条仍显示分页器",
+    "切换每页条数后不回到第一页，落在空白页",
+    "当前页在边界时翻页按钮仍可点击"
+  ]
+}

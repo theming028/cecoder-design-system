@@ -1,0 +1,51 @@
+{
+ "do_not_edit": true,
+ "generated_by": "scripts/gen-geometry.py",
+ "sources": [],
+ "slug": "icon",
+ "rules": [
+  {
+   "origin": "preview:inline-style",
+   "selector": "(各演示实例的 style=\"\"，按出现次数排序)",
+   "observed_inline": {
+    "font-size": [
+     [
+      "var(--font-size-body-1)",
+      36
+     ],
+     [
+      "var(--font-size-body-2)",
+      1
+     ]
+    ],
+    "gap": [
+     [
+      "6px",
+      36
+     ],
+     [
+      "12px",
+      4
+     ],
+     [
+      "32px",
+      1
+     ]
+    ],
+    "padding": [
+     [
+      "12px 8px",
+      32
+     ]
+    ],
+    "width": [
+     [
+      "84px",
+      32
+     ]
+    ]
+   },
+   "geometry": {}
+  }
+ ]
+}

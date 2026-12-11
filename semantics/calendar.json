@@ -1,0 +1,72 @@
+{
+  "component": "Calendar",
+  "aliases": [
+    "日历",
+    "日程视图",
+    "月历",
+    "年历"
+  ],
+  "purpose": "以月或年为单位平铺展示日期网格，在日历上直接浏览与选择日期或承载日程内容。",
+  "use_when": [
+    "需要在整月视图中浏览并标记多个日期",
+    "排班、日程类页面需要看到整月分布",
+    "需要在日期格内渲染自定义内容（事件、状态）",
+    "需要范围选择的可视化呈现"
+  ],
+  "do_not_use_when": [
+    {
+      "condition": "只是表单里选一个日期",
+      "instead": "DatePicker"
+    },
+    {
+      "condition": "需要按时间顺序展示事件序列",
+      "instead": "Timeline"
+    },
+    {
+      "condition": "需要按周展示排期",
+      "instead": "Table 或 Grid 承载周视图"
+    },
+    {
+      "condition": "数据是跨越多天的连续区间",
+      "instead": "Progress 或专门的时间轴视图"
+    }
+  ],
+  "states": [
+    "default",
+    "hover",
+    "selected",
+    "disabled"
+  ],
+  "variants": {
+    "hierarchy": [
+      "月视图",
+      "年视图",
+      "范围选择",
+      "面板模式",
+      "自定义单元格"
+    ]
+  },
+  "rules": [
+    "非当月的日期必须弱化，且默认可点击或明确禁用",
+    "单元格内自定义内容必须限制高度，超出截断",
+    "选中态与今日标记必须可区分",
+    "月视图切换必须保留当前滚动与选中上下文"
+  ],
+  "pairs_with": [
+    "DatePicker: 表单内选日期改用 DatePicker",
+    "Badge: 日期格内标记事件数量",
+    "Card: 日历作为卡片主体",
+    "Timeline: 选中日期后展示当日事件序列"
+  ],
+  "decision_priority": [
+    "若为表单字段 → DatePicker 优先于 Calendar",
+    "若为事件序列 → Timeline 优先",
+    "若为紧凑筛选 → DatePicker range 优先"
+  ],
+  "anti_patterns": [
+    "在表单里塞整月日历，占用大量空间",
+    "今日标记与选中态视觉相同，无法区分",
+    "单元格内容溢出撑高整行，网格错位",
+    "跨月日期不可点击却无禁用样式"
+  ]
+}

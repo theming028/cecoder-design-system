@@ -1,0 +1,4079 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "values": "colors_and_type.css（唯一真源）",
+    "semantics": "scripts/gen-token-semantics.py（本台账的生成源，修改请改生成器再再生）"
+  },
+  "consumers": "components/*.json 的 tokensConsumed 反向映射",
+  "tokens": {
+    "cecoderblue-1": {
+      "group": "family",
+      "usage": "cecoderblue色板第 1 级（用于 light-1 同档底色、Tag 浅底）",
+      "when": "极浅档：选中/hover 的浅色底",
+      "never": "业务代码不直接引用色板阶，引用 --color-{语义}-{档位}（本通道是其底层值）；暗色模式下档位明度自动反转",
+      "aliases": [
+        "cecoderblue色板"
+      ],
+      "consumers": []
+    },
+    "cecoderblue-2": {
+      "group": "family",
+      "usage": "cecoderblue色板第 2 级（用于 light-2 同档底色）",
+      "when": "浅档：浅底色、hover 底",
+      "never": "业务代码不直接引用色板阶，引用 --color-{语义}-{档位}（本通道是其底层值）；暗色模式下档位明度自动反转",
+      "aliases": [
+        "cecoderblue色板"
+      ],
+      "consumers": []
+    },
+    "cecoderblue-3": {
+      "group": "family",
+      "usage": "cecoderblue色板第 3 级（浅底强调，白字仍可读的临界档）",
+      "when": "浅中档：选中底色",
+      "never": "业务代码不直接引用色板阶，引用 --color-{语义}-{档位}（本通道是其底层值）；暗色模式下档位明度自动反转",
+      "aliases": [
+        "cecoderblue色板"
+      ],
+      "consumers": []
+    },
+    "cecoderblue-4": {
+      "group": "family",
+      "usage": "cecoderblue色板第 4 级（大面积背景需对比度达标）",
+      "when": "浅深档：深色底上的浅色文字/装饰",
+      "never": "业务代码不直接引用色板阶，引用 --color-{语义}-{档位}（本通道是其底层值）；暗色模式下档位明度自动反转",
+      "aliases": [
+        "cecoderblue色板"
+      ],
+      "consumers": []
+    },
+    "cecoderblue-5": {
+      "group": "family",
+      "usage": "cecoderblue色板第 5 级（功能色 hover 态（hover=5））",
+      "when": "hover 档：基准色提亮一级；亦为 --color-data-1 底层",
+      "never": "业务代码不直接引用色板阶，引用 --color-{语义}-{档位}（本通道是其底层值）；暗色模式下档位明度自动反转",
+      "aliases": [
+        "cecoderblue色板"
+      ],
+      "consumers": []
+    },
+    "cecoderblue-6": {
+      "group": "family",
+      "usage": "弧蓝基准色（第 6 级）：主色蓝，--color-primary-6 的底层通道",
+      "when": "基准档：该色板的语义默认色",
+      "never": "业务代码不直接引用色板阶，引用 --color-{语义}-{档位}（本通道是其底层值）；暗色模式下档位明度自动反转",
+      "aliases": [
+        "弧蓝（主色源）",
+        "主色蓝"
+      ],
+      "consumers": []
+    },
+    "cecoderblue-7": {
+      "group": "family",
+      "usage": "cecoderblue色板第 7 级（功能色按下态（active=7））",
+      "when": "active 档：基准色压暗一级",
+      "never": "业务代码不直接引用色板阶，引用 --color-{语义}-{档位}（本通道是其底层值）；暗色模式下档位明度自动反转",
+      "aliases": [
+        "cecoderblue色板"
+      ],
+      "consumers": []
+    },
+    "cecoderblue-8": {
+      "group": "family",
+      "usage": "cecoderblue色板第 8 级（文本或图形强调，浅底上用）",
+      "when": "深档：hover 加深文本/图标",
+      "never": "业务代码不直接引用色板阶，引用 --color-{语义}-{档位}（本通道是其底层值）；暗色模式下档位明度自动反转",
+      "aliases": [
+        "cecoderblue色板"
+      ],
+      "consumers": []
+    },
+    "cecoderblue-9": {
+      "group": "family",
+      "usage": "cecoderblue色板第 9 级（浅底上的深色强调文字）",
+      "when": "较深档：active 文本/图标",
+      "never": "业务代码不直接引用色板阶，引用 --color-{语义}-{档位}（本通道是其底层值）；暗色模式下档位明度自动反转",
+      "aliases": [
+        "cecoderblue色板"
+      ],
+      "consumers": []
+    },
+    "cecoderblue-10": {
+      "group": "family",
+      "usage": "cecoderblue色板第 10 级（浅底上最高对比强调）",
+      "when": "最深档：深色文本/图标",
+      "never": "业务代码不直接引用色板阶，引用 --color-{语义}-{档位}（本通道是其底层值）；暗色模式下档位明度自动反转",
+      "aliases": [
+        "cecoderblue色板"
+      ],
+      "consumers": []
+    },
+    "red-1": {
+      "group": "family",
+      "usage": "red色板第 1 级（用于 light-1 同档底色、Tag 浅底）",
+      "when": "极浅档：选中/hover 的浅色底",
+      "never": "业务代码不直接引用色板阶，引用 --color-{语义}-{档位}（本通道是其底层值）；暗色模式下档位明度自动反转",
+      "aliases": [
+        "red色板"
+      ],
+      "consumers": []
+    },
+    "red-2": {
+      "group": "family",
+      "usage": "red色板第 2 级（用于 light-2 同档底色）",
+      "when": "浅档：浅底色、hover 底",
+      "never": "业务代码不直接引用色板阶，引用 --color-{语义}-{档位}（本通道是其底层值）；暗色模式下档位明度自动反转",
+      "aliases": [
+        "red色板"
+      ],
+      "consumers": []
+    },
+    "red-3": {
+      "group": "family",
+      "usage": "red色板第 3 级（浅底强调，白字仍可读的临界档）",
+      "when": "浅中档：选中底色",
+      "never": "业务代码不直接引用色板阶，引用 --color-{语义}-{档位}（本通道是其底层值）；暗色模式下档位明度自动反转",
+      "aliases": [
+        "red色板"
+      ],
+      "consumers": []
+    },
+    "red-4": {
+      "group": "family",
+      "usage": "red色板第 4 级（大面积背景需对比度达标）",
+      "when": "浅深档：深色底上的浅色文字/装饰",
+      "never": "业务代码不直接引用色板阶，引用 --color-{语义}-{档位}（本通道是其底层值）；暗色模式下档位明度自动反转",
+      "aliases": [
+        "red色板"
+      ],
+      "consumers": []
+    },
+    "red-5": {
+      "group": "family",
+      "usage": "red色板第 5 级（功能色 hover 态（hover=5））",
+      "when": "hover 档：基准色提亮一级；亦为 --color-data-2 底层",
+      "never": "业务代码不直接引用色板阶，引用 --color-{语义}-{档位}（本通道是其底层值）；暗色模式下档位明度自动反转",
+      "aliases": [
+        "red色板"
+      ],
+      "consumers": []
+    },
+    "red-6": {
+      "group": "family",
+      "usage": "red色板第 6 级（主色/图标/描边强调）",
+      "when": "基准档：该色板的语义默认色",
+      "never": "业务代码不直接引用色板阶，引用 --color-{语义}-{档位}（本通道是其底层值）；暗色模式下档位明度自动反转",
+      "aliases": [
+        "红（danger 源）"
+      ],
+      "consumers": []
+    },
+    "red-7": {
+      "group": "family",
+      "usage": "red色板第 7 级（功能色按下态（active=7））",
+      "when": "active 档：基准色压暗一级",
+      "never": "业务代码不直接引用色板阶，引用 --color-{语义}-{档位}（本通道是其底层值）；暗色模式下档位明度自动反转",
+      "aliases": [
+        "red色板"
+      ],
+      "consumers": []
+    },
+    "red-8": {
+      "group": "family",
+      "usage": "red色板第 8 级（文本或图形强调，浅底上用）",
+      "when": "深档：hover 加深文本/图标",
+      "never": "业务代码不直接引用色板阶，引用 --color-{语义}-{档位}（本通道是其底层值）；暗色模式下档位明度自动反转",
+      "aliases": [
+        "red色板"
+      ],
+      "consumers": []
+    },
+    "red-9": {
+      "group": "family",
+      "usage": "red色板第 9 级（浅底上的深色强调文字）",
+      "when": "较深档：active 文本/图标",
+      "never": "业务代码不直接引用色板阶，引用 --color-{语义}-{档位}（本通道是其底层值）；暗色模式下档位明度自动反转",
+      "aliases": [
+        "red色板"
+      ],
+      "consumers": []
+    },
+    "red-10": {
+      "group": "family",
+      "usage": "red色板第 10 级（浅底上最高对比强调）",
+      "when": "最深档：深色文本/图标",
+      "never": "业务代码不直接引用色板阶，引用 --color-{语义}-{档位}（本通道是其底层值）；暗色模式下档位明度自动反转",
+      "aliases": [
+        "red色板"
+      ],
+      "consumers": []
+    },
+    "green-1": {
+      "group": "family",
+      "usage": "green色板第 1 级（用于 light-1 同档底色、Tag 浅底）",
+      "when": "极浅档：选中/hover 的浅色底",
+      "never": "业务代码不直接引用色板阶，引用 --color-{语义}-{档位}（本通道是其底层值）；暗色模式下档位明度自动反转",
+      "aliases": [
+        "green色板"
+      ],
+      "consumers": []
+    },
+    "green-2": {
+      "group": "family",
+      "usage": "green色板第 2 级（用于 light-2 同档底色）",
+      "when": "浅档：浅底色、hover 底",
+      "never": "业务代码不直接引用色板阶，引用 --color-{语义}-{档位}（本通道是其底层值）；暗色模式下档位明度自动反转",
+      "aliases": [
+        "green色板"
+      ],
+      "consumers": []
+    },
+    "green-3": {
+      "group": "family",
+      "usage": "green色板第 3 级（浅底强调，白字仍可读的临界档）",
+      "when": "浅中档：选中底色",
+      "never": "业务代码不直接引用色板阶，引用 --color-{语义}-{档位}（本通道是其底层值）；暗色模式下档位明度自动反转",
+      "aliases": [
+        "green色板"
+      ],
+      "consumers": []
+    },
+    "green-4": {
+      "group": "family",
+      "usage": "green色板第 4 级（大面积背景需对比度达标）",
+      "when": "浅深档：深色底上的浅色文字/装饰",
+      "never": "业务代码不直接引用色板阶，引用 --color-{语义}-{档位}（本通道是其底层值）；暗色模式下档位明度自动反转",
+      "aliases": [
+        "green色板"
+      ],
+      "consumers": []
+    },
+    "green-5": {
+      "group": "family",
+      "usage": "green色板第 5 级（功能色 hover 态（hover=5））",
+      "when": "hover 档：基准色提亮一级；亦为 --color-data-4 底层",
+      "never": "业务代码不直接引用色板阶，引用 --color-{语义}-{档位}（本通道是其底层值）；暗色模式下档位明度自动反转",
+      "aliases": [
+        "green色板"
+      ],
+      "consumers": []
+    },
+    "green-6": {
+      "group": "family",
+      "usage": "green色板第 6 级（主色/图标/描边强调）",
+      "when": "基准档：该色板的语义默认色",
+      "never": "业务代码不直接引用色板阶，引用 --color-{语义}-{档位}（本通道是其底层值）；暗色模式下档位明度自动反转",
+      "aliases": [
+        "绿（success 源）"
+      ],
+      "consumers": []
+    },
+    "green-7": {
+      "group": "family",
+      "usage": "green色板第 7 级（功能色按下态（active=7））",
+      "when": "active 档：基准色压暗一级",
+      "never": "业务代码不直接引用色板阶，引用 --color-{语义}-{档位}（本通道是其底层值）；暗色模式下档位明度自动反转",
+      "aliases": [
+        "green色板"
+      ],
+      "consumers": []
+    },
+    "green-8": {
+      "group": "family",
+      "usage": "green色板第 8 级（文本或图形强调，浅底上用）",
+      "when": "深档：hover 加深文本/图标",
+      "never": "业务代码不直接引用色板阶，引用 --color-{语义}-{档位}（本通道是其底层值）；暗色模式下档位明度自动反转",
+      "aliases": [
+        "green色板"
+      ],
+      "consumers": []
+    },
+    "green-9": {
+      "group": "family",
+      "usage": "green色板第 9 级（浅底上的深色强调文字）",
+      "when": "较深档：active 文本/图标",
+      "never": "业务代码不直接引用色板阶，引用 --color-{语义}-{档位}（本通道是其底层值）；暗色模式下档位明度自动反转",
+      "aliases": [
+        "green色板"
+      ],
+      "consumers": []
+    },
+    "green-10": {
+      "group": "family",
+      "usage": "green色板第 10 级（浅底上最高对比强调）",
+      "when": "最深档：深色文本/图标",
+      "never": "业务代码不直接引用色板阶，引用 --color-{语义}-{档位}（本通道是其底层值）；暗色模式下档位明度自动反转",
+      "aliases": [
+        "green色板"
+      ],
+      "consumers": []
+    },
+    "orange-1": {
+      "group": "family",
+      "usage": "orange色板第 1 级（用于 light-1 同档底色、Tag 浅底）",
+      "when": "极浅档：选中/hover 的浅色底",
+      "never": "业务代码不直接引用色板阶，引用 --color-{语义}-{档位}（本通道是其底层值）；暗色模式下档位明度自动反转",
+      "aliases": [
+        "orange色板"
+      ],
+      "consumers": []
+    },
+    "orange-2": {
+      "group": "family",
+      "usage": "orange色板第 2 级（用于 light-2 同档底色）",
+      "when": "浅档：浅底色、hover 底",
+      "never": "业务代码不直接引用色板阶，引用 --color-{语义}-{档位}（本通道是其底层值）；暗色模式下档位明度自动反转",
+      "aliases": [
+        "orange色板"
+      ],
+      "consumers": []
+    },
+    "orange-3": {
+      "group": "family",
+      "usage": "orange色板第 3 级（浅底强调，白字仍可读的临界档）",
+      "when": "浅中档：选中底色",
+      "never": "业务代码不直接引用色板阶，引用 --color-{语义}-{档位}（本通道是其底层值）；暗色模式下档位明度自动反转",
+      "aliases": [
+        "orange色板"
+      ],
+      "consumers": []
+    },
+    "orange-4": {
+      "group": "family",
+      "usage": "orange色板第 4 级（大面积背景需对比度达标）",
+      "when": "浅深档：深色底上的浅色文字/装饰",
+      "never": "业务代码不直接引用色板阶，引用 --color-{语义}-{档位}（本通道是其底层值）；暗色模式下档位明度自动反转",
+      "aliases": [
+        "orange色板"
+      ],
+      "consumers": []
+    },
+    "orange-5": {
+      "group": "family",
+      "usage": "orange色板第 5 级（功能色 hover 态（hover=5））",
+      "when": "hover 档：基准色提亮一级；亦为 --color-data-3 底层",
+      "never": "业务代码不直接引用色板阶，引用 --color-{语义}-{档位}（本通道是其底层值）；暗色模式下档位明度自动反转",
+      "aliases": [
+        "orange色板"
+      ],
+      "consumers": []
+    },
+    "orange-6": {
+      "group": "family",
+      "usage": "orange色板第 6 级（主色/图标/描边强调）",
+      "when": "基准档：该色板的语义默认色",
+      "never": "业务代码不直接引用色板阶，引用 --color-{语义}-{档位}（本通道是其底层值）；暗色模式下档位明度自动反转",
+      "aliases": [
+        "橙（warning 源）"
+      ],
+      "consumers": []
+    },
+    "orange-7": {
+      "group": "family",
+      "usage": "orange色板第 7 级（功能色按下态（active=7））",
+      "when": "active 档：基准色压暗一级",
+      "never": "业务代码不直接引用色板阶，引用 --color-{语义}-{档位}（本通道是其底层值）；暗色模式下档位明度自动反转",
+      "aliases": [
+        "orange色板"
+      ],
+      "consumers": []
+    },
+    "orange-8": {
+      "group": "family",
+      "usage": "orange色板第 8 级（文本或图形强调，浅底上用）",
+      "when": "深档：hover 加深文本/图标",
+      "never": "业务代码不直接引用色板阶，引用 --color-{语义}-{档位}（本通道是其底层值）；暗色模式下档位明度自动反转",
+      "aliases": [
+        "orange色板"
+      ],
+      "consumers": []
+    },
+    "orange-9": {
+      "group": "family",
+      "usage": "orange色板第 9 级（浅底上的深色强调文字）",
+      "when": "较深档：active 文本/图标",
+      "never": "业务代码不直接引用色板阶，引用 --color-{语义}-{档位}（本通道是其底层值）；暗色模式下档位明度自动反转",
+      "aliases": [
+        "orange色板"
+      ],
+      "consumers": []
+    },
+    "orange-10": {
+      "group": "family",
+      "usage": "orange色板第 10 级（浅底上最高对比强调）",
+      "when": "最深档：深色文本/图标",
+      "never": "业务代码不直接引用色板阶，引用 --color-{语义}-{档位}（本通道是其底层值）；暗色模式下档位明度自动反转",
+      "aliases": [
+        "orange色板"
+      ],
+      "consumers": []
+    },
+    "yellow-1": {
+      "group": "family",
+      "usage": "yellow色板第 1 级（用于 light-1 同档底色、Tag 浅底）",
+      "when": "极浅档：选中/hover 的浅色底",
+      "never": "业务代码不直接引用色板阶，引用 --color-{语义}-{档位}（本通道是其底层值）；暗色模式下档位明度自动反转",
+      "aliases": [
+        "yellow色板"
+      ],
+      "consumers": []
+    },
+    "yellow-2": {
+      "group": "family",
+      "usage": "yellow色板第 2 级（用于 light-2 同档底色）",
+      "when": "浅档：浅底色、hover 底",
+      "never": "业务代码不直接引用色板阶，引用 --color-{语义}-{档位}（本通道是其底层值）；暗色模式下档位明度自动反转",
+      "aliases": [
+        "yellow色板"
+      ],
+      "consumers": []
+    },
+    "yellow-3": {
+      "group": "family",
+      "usage": "yellow色板第 3 级（浅底强调，白字仍可读的临界档）",
+      "when": "浅中档：选中底色",
+      "never": "业务代码不直接引用色板阶，引用 --color-{语义}-{档位}（本通道是其底层值）；暗色模式下档位明度自动反转",
+      "aliases": [
+        "yellow色板"
+      ],
+      "consumers": []
+    },
+    "yellow-4": {
+      "group": "family",
+      "usage": "yellow色板第 4 级（大面积背景需对比度达标）",
+      "when": "浅深档：深色底上的浅色文字/装饰",
+      "never": "业务代码不直接引用色板阶，引用 --color-{语义}-{档位}（本通道是其底层值）；暗色模式下档位明度自动反转",
+      "aliases": [
+        "yellow色板"
+      ],
+      "consumers": []
+    },
+    "yellow-5": {
+      "group": "family",
+      "usage": "yellow色板第 5 级（功能色 hover 态（hover=5））",
+      "when": "hover 档：基准色提亮一级",
+      "never": "业务代码不直接引用色板阶，引用 --color-{语义}-{档位}（本通道是其底层值）；暗色模式下档位明度自动反转",
+      "aliases": [
+        "yellow色板"
+      ],
+      "consumers": []
+    },
+    "yellow-6": {
+      "group": "family",
+      "usage": "yellow色板第 6 级（主色/图标/描边强调）",
+      "when": "基准档：该色板的语义默认色",
+      "never": "业务代码不直接引用色板阶，引用 --color-{语义}-{档位}（本通道是其底层值）；暗色模式下档位明度自动反转",
+      "aliases": [
+        "黄"
+      ],
+      "consumers": []
+    },
+    "yellow-7": {
+      "group": "family",
+      "usage": "yellow色板第 7 级（功能色按下态（active=7））",
+      "when": "active 档：基准色压暗一级",
+      "never": "业务代码不直接引用色板阶，引用 --color-{语义}-{档位}（本通道是其底层值）；暗色模式下档位明度自动反转",
+      "aliases": [
+        "yellow色板"
+      ],
+      "consumers": []
+    },
+    "yellow-8": {
+      "group": "family",
+      "usage": "yellow色板第 8 级（文本或图形强调，浅底上用）",
+      "when": "深档：hover 加深文本/图标",
+      "never": "业务代码不直接引用色板阶，引用 --color-{语义}-{档位}（本通道是其底层值）；暗色模式下档位明度自动反转",
+      "aliases": [
+        "yellow色板"
+      ],
+      "consumers": []
+    },
+    "yellow-9": {
+      "group": "family",
+      "usage": "yellow色板第 9 级（浅底上的深色强调文字）",
+      "when": "较深档：active 文本/图标",
+      "never": "业务代码不直接引用色板阶，引用 --color-{语义}-{档位}（本通道是其底层值）；暗色模式下档位明度自动反转",
+      "aliases": [
+        "yellow色板"
+      ],
+      "consumers": []
+    },
+    "yellow-10": {
+      "group": "family",
+      "usage": "yellow色板第 10 级（浅底上最高对比强调）",
+      "when": "最深档：深色文本/图标",
+      "never": "业务代码不直接引用色板阶，引用 --color-{语义}-{档位}（本通道是其底层值）；暗色模式下档位明度自动反转",
+      "aliases": [
+        "yellow色板"
+      ],
+      "consumers": []
+    },
+    "gold-1": {
+      "group": "family",
+      "usage": "gold色板第 1 级（用于 light-1 同档底色、Tag 浅底）",
+      "when": "极浅档：选中/hover 的浅色底",
+      "never": "业务代码不直接引用色板阶，引用 --color-{语义}-{档位}（本通道是其底层值）；暗色模式下档位明度自动反转",
+      "aliases": [
+        "gold色板"
+      ],
+      "consumers": []
+    },
+    "gold-2": {
+      "group": "family",
+      "usage": "gold色板第 2 级（用于 light-2 同档底色）",
+      "when": "浅档：浅底色、hover 底",
+      "never": "业务代码不直接引用色板阶，引用 --color-{语义}-{档位}（本通道是其底层值）；暗色模式下档位明度自动反转",
+      "aliases": [
+        "gold色板"
+      ],
+      "consumers": []
+    },
+    "gold-3": {
+      "group": "family",
+      "usage": "gold色板第 3 级（浅底强调，白字仍可读的临界档）",
+      "when": "浅中档：选中底色",
+      "never": "业务代码不直接引用色板阶，引用 --color-{语义}-{档位}（本通道是其底层值）；暗色模式下档位明度自动反转",
+      "aliases": [
+        "gold色板"
+      ],
+      "consumers": []
+    },
+    "gold-4": {
+      "group": "family",
+      "usage": "gold色板第 4 级（大面积背景需对比度达标）",
+      "when": "浅深档：深色底上的浅色文字/装饰",
+      "never": "业务代码不直接引用色板阶，引用 --color-{语义}-{档位}（本通道是其底层值）；暗色模式下档位明度自动反转",
+      "aliases": [
+        "gold色板"
+      ],
+      "consumers": []
+    },
+    "gold-5": {
+      "group": "family",
+      "usage": "gold色板第 5 级（功能色 hover 态（hover=5））",
+      "when": "hover 档：基准色提亮一级",
+      "never": "业务代码不直接引用色板阶，引用 --color-{语义}-{档位}（本通道是其底层值）；暗色模式下档位明度自动反转",
+      "aliases": [
+        "gold色板"
+      ],
+      "consumers": []
+    },
+    "gold-6": {
+      "group": "family",
+      "usage": "gold色板第 6 级（主色/图标/描边强调）",
+      "when": "基准档：该色板的语义默认色",
+      "never": "业务代码不直接引用色板阶，引用 --color-{语义}-{档位}（本通道是其底层值）；暗色模式下档位明度自动反转",
+      "aliases": [
+        "金"
+      ],
+      "consumers": []
+    },
+    "gold-7": {
+      "group": "family",
+      "usage": "gold色板第 7 级（功能色按下态（active=7））",
+      "when": "active 档：基准色压暗一级",
+      "never": "业务代码不直接引用色板阶，引用 --color-{语义}-{档位}（本通道是其底层值）；暗色模式下档位明度自动反转",
+      "aliases": [
+        "gold色板"
+      ],
+      "consumers": []
+    },
+    "gold-8": {
+      "group": "family",
+      "usage": "gold色板第 8 级（文本或图形强调，浅底上用）",
+      "when": "深档：hover 加深文本/图标",
+      "never": "业务代码不直接引用色板阶，引用 --color-{语义}-{档位}（本通道是其底层值）；暗色模式下档位明度自动反转",
+      "aliases": [
+        "gold色板"
+      ],
+      "consumers": []
+    },
+    "gold-9": {
+      "group": "family",
+      "usage": "gold色板第 9 级（浅底上的深色强调文字）",
+      "when": "较深档：active 文本/图标",
+      "never": "业务代码不直接引用色板阶，引用 --color-{语义}-{档位}（本通道是其底层值）；暗色模式下档位明度自动反转",
+      "aliases": [
+        "gold色板"
+      ],
+      "consumers": []
+    },
+    "gold-10": {
+      "group": "family",
+      "usage": "gold色板第 10 级（浅底上最高对比强调）",
+      "when": "最深档：深色文本/图标",
+      "never": "业务代码不直接引用色板阶，引用 --color-{语义}-{档位}（本通道是其底层值）；暗色模式下档位明度自动反转",
+      "aliases": [
+        "gold色板"
+      ],
+      "consumers": []
+    },
+    "purple-1": {
+      "group": "family",
+      "usage": "purple色板第 1 级（用于 light-1 同档底色、Tag 浅底）",
+      "when": "极浅档：选中/hover 的浅色底",
+      "never": "业务代码不直接引用色板阶，引用 --color-{语义}-{档位}（本通道是其底层值）；暗色模式下档位明度自动反转",
+      "aliases": [
+        "purple色板"
+      ],
+      "consumers": []
+    },
+    "purple-2": {
+      "group": "family",
+      "usage": "purple色板第 2 级（用于 light-2 同档底色）",
+      "when": "浅档：浅底色、hover 底",
+      "never": "业务代码不直接引用色板阶，引用 --color-{语义}-{档位}（本通道是其底层值）；暗色模式下档位明度自动反转",
+      "aliases": [
+        "purple色板"
+      ],
+      "consumers": []
+    },
+    "purple-3": {
+      "group": "family",
+      "usage": "purple色板第 3 级（浅底强调，白字仍可读的临界档）",
+      "when": "浅中档：选中底色",
+      "never": "业务代码不直接引用色板阶，引用 --color-{语义}-{档位}（本通道是其底层值）；暗色模式下档位明度自动反转",
+      "aliases": [
+        "purple色板"
+      ],
+      "consumers": []
+    },
+    "purple-4": {
+      "group": "family",
+      "usage": "purple色板第 4 级（大面积背景需对比度达标）",
+      "when": "浅深档：深色底上的浅色文字/装饰",
+      "never": "业务代码不直接引用色板阶，引用 --color-{语义}-{档位}（本通道是其底层值）；暗色模式下档位明度自动反转",
+      "aliases": [
+        "purple色板"
+      ],
+      "consumers": []
+    },
+    "purple-5": {
+      "group": "family",
+      "usage": "purple色板第 5 级（功能色 hover 态（hover=5））",
+      "when": "hover 档：基准色提亮一级",
+      "never": "业务代码不直接引用色板阶，引用 --color-{语义}-{档位}（本通道是其底层值）；暗色模式下档位明度自动反转",
+      "aliases": [
+        "purple色板"
+      ],
+      "consumers": []
+    },
+    "purple-6": {
+      "group": "family",
+      "usage": "purple色板第 6 级（主色/图标/描边强调）",
+      "when": "基准档：该色板的语义默认色",
+      "never": "业务代码不直接引用色板阶，引用 --color-{语义}-{档位}（本通道是其底层值）；暗色模式下档位明度自动反转",
+      "aliases": [
+        "紫"
+      ],
+      "consumers": []
+    },
+    "purple-7": {
+      "group": "family",
+      "usage": "purple色板第 7 级（功能色按下态（active=7））",
+      "when": "active 档：基准色压暗一级",
+      "never": "业务代码不直接引用色板阶，引用 --color-{语义}-{档位}（本通道是其底层值）；暗色模式下档位明度自动反转",
+      "aliases": [
+        "purple色板"
+      ],
+      "consumers": []
+    },
+    "purple-8": {
+      "group": "family",
+      "usage": "purple色板第 8 级（文本或图形强调，浅底上用）",
+      "when": "深档：hover 加深文本/图标",
+      "never": "业务代码不直接引用色板阶，引用 --color-{语义}-{档位}（本通道是其底层值）；暗色模式下档位明度自动反转",
+      "aliases": [
+        "purple色板"
+      ],
+      "consumers": []
+    },
+    "purple-9": {
+      "group": "family",
+      "usage": "purple色板第 9 级（浅底上的深色强调文字）",
+      "when": "较深档：active 文本/图标",
+      "never": "业务代码不直接引用色板阶，引用 --color-{语义}-{档位}（本通道是其底层值）；暗色模式下档位明度自动反转",
+      "aliases": [
+        "purple色板"
+      ],
+      "consumers": []
+    },
+    "purple-10": {
+      "group": "family",
+      "usage": "purple色板第 10 级（浅底上最高对比强调）",
+      "when": "最深档：深色文本/图标",
+      "never": "业务代码不直接引用色板阶，引用 --color-{语义}-{档位}（本通道是其底层值）；暗色模式下档位明度自动反转",
+      "aliases": [
+        "purple色板"
+      ],
+      "consumers": []
+    },
+    "pinkpurple-1": {
+      "group": "family",
+      "usage": "pinkpurple色板第 1 级（用于 light-1 同档底色、Tag 浅底）",
+      "when": "极浅档：选中/hover 的浅色底",
+      "never": "业务代码不直接引用色板阶，引用 --color-{语义}-{档位}（本通道是其底层值）；暗色模式下档位明度自动反转",
+      "aliases": [
+        "pinkpurple色板"
+      ],
+      "consumers": []
+    },
+    "pinkpurple-2": {
+      "group": "family",
+      "usage": "pinkpurple色板第 2 级（用于 light-2 同档底色）",
+      "when": "浅档：浅底色、hover 底",
+      "never": "业务代码不直接引用色板阶，引用 --color-{语义}-{档位}（本通道是其底层值）；暗色模式下档位明度自动反转",
+      "aliases": [
+        "pinkpurple色板"
+      ],
+      "consumers": []
+    },
+    "pinkpurple-3": {
+      "group": "family",
+      "usage": "pinkpurple色板第 3 级（浅底强调，白字仍可读的临界档）",
+      "when": "浅中档：选中底色",
+      "never": "业务代码不直接引用色板阶，引用 --color-{语义}-{档位}（本通道是其底层值）；暗色模式下档位明度自动反转",
+      "aliases": [
+        "pinkpurple色板"
+      ],
+      "consumers": []
+    },
+    "pinkpurple-4": {
+      "group": "family",
+      "usage": "pinkpurple色板第 4 级（大面积背景需对比度达标）",
+      "when": "浅深档：深色底上的浅色文字/装饰",
+      "never": "业务代码不直接引用色板阶，引用 --color-{语义}-{档位}（本通道是其底层值）；暗色模式下档位明度自动反转",
+      "aliases": [
+        "pinkpurple色板"
+      ],
+      "consumers": []
+    },
+    "pinkpurple-5": {
+      "group": "family",
+      "usage": "pinkpurple色板第 5 级（功能色 hover 态（hover=5））",
+      "when": "hover 档：基准色提亮一级",
+      "never": "业务代码不直接引用色板阶，引用 --color-{语义}-{档位}（本通道是其底层值）；暗色模式下档位明度自动反转",
+      "aliases": [
+        "pinkpurple色板"
+      ],
+      "consumers": []
+    },
+    "pinkpurple-6": {
+      "group": "family",
+      "usage": "pinkpurple色板第 6 级（主色/图标/描边强调）",
+      "when": "基准档：该色板的语义默认色",
+      "never": "业务代码不直接引用色板阶，引用 --color-{语义}-{档位}（本通道是其底层值）；暗色模式下档位明度自动反转",
+      "aliases": [
+        "粉紫"
+      ],
+      "consumers": []
+    },
+    "pinkpurple-7": {
+      "group": "family",
+      "usage": "pinkpurple色板第 7 级（功能色按下态（active=7））",
+      "when": "active 档：基准色压暗一级",
+      "never": "业务代码不直接引用色板阶，引用 --color-{语义}-{档位}（本通道是其底层值）；暗色模式下档位明度自动反转",
+      "aliases": [
+        "pinkpurple色板"
+      ],
+      "consumers": []
+    },
+    "pinkpurple-8": {
+      "group": "family",
+      "usage": "pinkpurple色板第 8 级（文本或图形强调，浅底上用）",
+      "when": "深档：hover 加深文本/图标",
+      "never": "业务代码不直接引用色板阶，引用 --color-{语义}-{档位}（本通道是其底层值）；暗色模式下档位明度自动反转",
+      "aliases": [
+        "pinkpurple色板"
+      ],
+      "consumers": []
+    },
+    "pinkpurple-9": {
+      "group": "family",
+      "usage": "pinkpurple色板第 9 级（浅底上的深色强调文字）",
+      "when": "较深档：active 文本/图标",
+      "never": "业务代码不直接引用色板阶，引用 --color-{语义}-{档位}（本通道是其底层值）；暗色模式下档位明度自动反转",
+      "aliases": [
+        "pinkpurple色板"
+      ],
+      "consumers": []
+    },
+    "pinkpurple-10": {
+      "group": "family",
+      "usage": "pinkpurple色板第 10 级（浅底上最高对比强调）",
+      "when": "最深档：深色文本/图标",
+      "never": "业务代码不直接引用色板阶，引用 --color-{语义}-{档位}（本通道是其底层值）；暗色模式下档位明度自动反转",
+      "aliases": [
+        "pinkpurple色板"
+      ],
+      "consumers": []
+    },
+    "magenta-1": {
+      "group": "family",
+      "usage": "magenta色板第 1 级（用于 light-1 同档底色、Tag 浅底）",
+      "when": "极浅档：选中/hover 的浅色底",
+      "never": "业务代码不直接引用色板阶，引用 --color-{语义}-{档位}（本通道是其底层值）；暗色模式下档位明度自动反转",
+      "aliases": [
+        "magenta色板"
+      ],
+      "consumers": []
+    },
+    "magenta-2": {
+      "group": "family",
+      "usage": "magenta色板第 2 级（用于 light-2 同档底色）",
+      "when": "浅档：浅底色、hover 底",
+      "never": "业务代码不直接引用色板阶，引用 --color-{语义}-{档位}（本通道是其底层值）；暗色模式下档位明度自动反转",
+      "aliases": [
+        "magenta色板"
+      ],
+      "consumers": []
+    },
+    "magenta-3": {
+      "group": "family",
+      "usage": "magenta色板第 3 级（浅底强调，白字仍可读的临界档）",
+      "when": "浅中档：选中底色",
+      "never": "业务代码不直接引用色板阶，引用 --color-{语义}-{档位}（本通道是其底层值）；暗色模式下档位明度自动反转",
+      "aliases": [
+        "magenta色板"
+      ],
+      "consumers": []
+    },
+    "magenta-4": {
+      "group": "family",
+      "usage": "magenta色板第 4 级（大面积背景需对比度达标）",
+      "when": "浅深档：深色底上的浅色文字/装饰",
+      "never": "业务代码不直接引用色板阶，引用 --color-{语义}-{档位}（本通道是其底层值）；暗色模式下档位明度自动反转",
+      "aliases": [
+        "magenta色板"
+      ],
+      "consumers": []
+    },
+    "magenta-5": {
+      "group": "family",
+      "usage": "magenta色板第 5 级（功能色 hover 态（hover=5））",
+      "when": "hover 档：基准色提亮一级",
+      "never": "业务代码不直接引用色板阶，引用 --color-{语义}-{档位}（本通道是其底层值）；暗色模式下档位明度自动反转",
+      "aliases": [
+        "magenta色板"
+      ],
+      "consumers": []
+    },
+    "magenta-6": {
+      "group": "family",
+      "usage": "magenta色板第 6 级（主色/图标/描边强调）",
+      "when": "基准档：该色板的语义默认色",
+      "never": "业务代码不直接引用色板阶，引用 --color-{语义}-{档位}（本通道是其底层值）；暗色模式下档位明度自动反转",
+      "aliases": [
+        "品红"
+      ],
+      "consumers": []
+    },
+    "magenta-7": {
+      "group": "family",
+      "usage": "magenta色板第 7 级（功能色按下态（active=7））",
+      "when": "active 档：基准色压暗一级",
+      "never": "业务代码不直接引用色板阶，引用 --color-{语义}-{档位}（本通道是其底层值）；暗色模式下档位明度自动反转",
+      "aliases": [
+        "magenta色板"
+      ],
+      "consumers": []
+    },
+    "magenta-8": {
+      "group": "family",
+      "usage": "magenta色板第 8 级（文本或图形强调，浅底上用）",
+      "when": "深档：hover 加深文本/图标",
+      "never": "业务代码不直接引用色板阶，引用 --color-{语义}-{档位}（本通道是其底层值）；暗色模式下档位明度自动反转",
+      "aliases": [
+        "magenta色板"
+      ],
+      "consumers": []
+    },
+    "magenta-9": {
+      "group": "family",
+      "usage": "magenta色板第 9 级（浅底上的深色强调文字）",
+      "when": "较深档：active 文本/图标",
+      "never": "业务代码不直接引用色板阶，引用 --color-{语义}-{档位}（本通道是其底层值）；暗色模式下档位明度自动反转",
+      "aliases": [
+        "magenta色板"
+      ],
+      "consumers": []
+    },
+    "magenta-10": {
+      "group": "family",
+      "usage": "magenta色板第 10 级（浅底上最高对比强调）",
+      "when": "最深档：深色文本/图标",
+      "never": "业务代码不直接引用色板阶，引用 --color-{语义}-{档位}（本通道是其底层值）；暗色模式下档位明度自动反转",
+      "aliases": [
+        "magenta色板"
+      ],
+      "consumers": []
+    },
+    "cyan-1": {
+      "group": "family",
+      "usage": "cyan色板第 1 级（用于 light-1 同档底色、Tag 浅底）",
+      "when": "极浅档：选中/hover 的浅色底",
+      "never": "业务代码不直接引用色板阶，引用 --color-{语义}-{档位}（本通道是其底层值）；暗色模式下档位明度自动反转",
+      "aliases": [
+        "cyan色板"
+      ],
+      "consumers": []
+    },
+    "cyan-2": {
+      "group": "family",
+      "usage": "cyan色板第 2 级（用于 light-2 同档底色）",
+      "when": "浅档：浅底色、hover 底",
+      "never": "业务代码不直接引用色板阶，引用 --color-{语义}-{档位}（本通道是其底层值）；暗色模式下档位明度自动反转",
+      "aliases": [
+        "cyan色板"
+      ],
+      "consumers": []
+    },
+    "cyan-3": {
+      "group": "family",
+      "usage": "cyan色板第 3 级（浅底强调，白字仍可读的临界档）",
+      "when": "浅中档：选中底色",
+      "never": "业务代码不直接引用色板阶，引用 --color-{语义}-{档位}（本通道是其底层值）；暗色模式下档位明度自动反转",
+      "aliases": [
+        "cyan色板"
+      ],
+      "consumers": []
+    },
+    "cyan-4": {
+      "group": "family",
+      "usage": "cyan色板第 4 级（大面积背景需对比度达标）",
+      "when": "浅深档：深色底上的浅色文字/装饰",
+      "never": "业务代码不直接引用色板阶，引用 --color-{语义}-{档位}（本通道是其底层值）；暗色模式下档位明度自动反转",
+      "aliases": [
+        "cyan色板"
+      ],
+      "consumers": []
+    },
+    "cyan-5": {
+      "group": "family",
+      "usage": "cyan色板第 5 级（功能色 hover 态（hover=5））",
+      "when": "hover 档：基准色提亮一级",
+      "never": "业务代码不直接引用色板阶，引用 --color-{语义}-{档位}（本通道是其底层值）；暗色模式下档位明度自动反转",
+      "aliases": [
+        "cyan色板"
+      ],
+      "consumers": []
+    },
+    "cyan-6": {
+      "group": "family",
+      "usage": "cyan色板第 6 级（主色/图标/描边强调）",
+      "when": "基准档：该色板的语义默认色；亦为 --color-data-5 底层",
+      "never": "业务代码不直接引用色板阶，引用 --color-{语义}-{档位}（本通道是其底层值）；暗色模式下档位明度自动反转",
+      "aliases": [
+        "青"
+      ],
+      "consumers": []
+    },
+    "cyan-7": {
+      "group": "family",
+      "usage": "cyan色板第 7 级（功能色按下态（active=7））",
+      "when": "active 档：基准色压暗一级",
+      "never": "业务代码不直接引用色板阶，引用 --color-{语义}-{档位}（本通道是其底层值）；暗色模式下档位明度自动反转",
+      "aliases": [
+        "cyan色板"
+      ],
+      "consumers": []
+    },
+    "cyan-8": {
+      "group": "family",
+      "usage": "cyan色板第 8 级（文本或图形强调，浅底上用）",
+      "when": "深档：hover 加深文本/图标",
+      "never": "业务代码不直接引用色板阶，引用 --color-{语义}-{档位}（本通道是其底层值）；暗色模式下档位明度自动反转",
+      "aliases": [
+        "cyan色板"
+      ],
+      "consumers": []
+    },
+    "cyan-9": {
+      "group": "family",
+      "usage": "cyan色板第 9 级（浅底上的深色强调文字）",
+      "when": "较深档：active 文本/图标",
+      "never": "业务代码不直接引用色板阶，引用 --color-{语义}-{档位}（本通道是其底层值）；暗色模式下档位明度自动反转",
+      "aliases": [
+        "cyan色板"
+      ],
+      "consumers": []
+    },
+    "cyan-10": {
+      "group": "family",
+      "usage": "cyan色板第 10 级（浅底上最高对比强调）",
+      "when": "最深档：深色文本/图标",
+      "never": "业务代码不直接引用色板阶，引用 --color-{语义}-{档位}（本通道是其底层值）；暗色模式下档位明度自动反转",
+      "aliases": [
+        "cyan色板"
+      ],
+      "consumers": []
+    },
+    "blue-1": {
+      "group": "family",
+      "usage": "blue色板第 1 级（用于 light-1 同档底色、Tag 浅底）",
+      "when": "极浅档：选中/hover 的浅色底",
+      "never": "业务代码不直接引用色板阶，引用 --color-{语义}-{档位}（本通道是其底层值）；暗色模式下档位明度自动反转",
+      "aliases": [
+        "blue色板"
+      ],
+      "consumers": []
+    },
+    "blue-2": {
+      "group": "family",
+      "usage": "blue色板第 2 级（用于 light-2 同档底色）",
+      "when": "浅档：浅底色、hover 底",
+      "never": "业务代码不直接引用色板阶，引用 --color-{语义}-{档位}（本通道是其底层值）；暗色模式下档位明度自动反转",
+      "aliases": [
+        "blue色板"
+      ],
+      "consumers": []
+    },
+    "blue-3": {
+      "group": "family",
+      "usage": "blue色板第 3 级（浅底强调，白字仍可读的临界档）",
+      "when": "浅中档：选中底色",
+      "never": "业务代码不直接引用色板阶，引用 --color-{语义}-{档位}（本通道是其底层值）；暗色模式下档位明度自动反转",
+      "aliases": [
+        "blue色板"
+      ],
+      "consumers": []
+    },
+    "blue-4": {
+      "group": "family",
+      "usage": "blue色板第 4 级（大面积背景需对比度达标）",
+      "when": "浅深档：深色底上的浅色文字/装饰",
+      "never": "业务代码不直接引用色板阶，引用 --color-{语义}-{档位}（本通道是其底层值）；暗色模式下档位明度自动反转",
+      "aliases": [
+        "blue色板"
+      ],
+      "consumers": []
+    },
+    "blue-5": {
+      "group": "family",
+      "usage": "blue色板第 5 级（功能色 hover 态（hover=5））",
+      "when": "hover 档：基准色提亮一级",
+      "never": "业务代码不直接引用色板阶，引用 --color-{语义}-{档位}（本通道是其底层值）；暗色模式下档位明度自动反转",
+      "aliases": [
+        "blue色板"
+      ],
+      "consumers": []
+    },
+    "blue-6": {
+      "group": "family",
+      "usage": "blue色板第 6 级（主色/图标/描边强调）",
+      "when": "基准档：该色板的语义默认色",
+      "never": "业务代码不直接引用色板阶，引用 --color-{语义}-{档位}（本通道是其底层值）；暗色模式下档位明度自动反转",
+      "aliases": [
+        "蓝（信息/数据）"
+      ],
+      "consumers": []
+    },
+    "blue-7": {
+      "group": "family",
+      "usage": "blue色板第 7 级（功能色按下态（active=7））",
+      "when": "active 档：基准色压暗一级",
+      "never": "业务代码不直接引用色板阶，引用 --color-{语义}-{档位}（本通道是其底层值）；暗色模式下档位明度自动反转",
+      "aliases": [
+        "blue色板"
+      ],
+      "consumers": []
+    },
+    "blue-8": {
+      "group": "family",
+      "usage": "blue色板第 8 级（文本或图形强调，浅底上用）",
+      "when": "深档：hover 加深文本/图标",
+      "never": "业务代码不直接引用色板阶，引用 --color-{语义}-{档位}（本通道是其底层值）；暗色模式下档位明度自动反转",
+      "aliases": [
+        "blue色板"
+      ],
+      "consumers": []
+    },
+    "blue-9": {
+      "group": "family",
+      "usage": "blue色板第 9 级（浅底上的深色强调文字）",
+      "when": "较深档：active 文本/图标",
+      "never": "业务代码不直接引用色板阶，引用 --color-{语义}-{档位}（本通道是其底层值）；暗色模式下档位明度自动反转",
+      "aliases": [
+        "blue色板"
+      ],
+      "consumers": []
+    },
+    "blue-10": {
+      "group": "family",
+      "usage": "blue色板第 10 级（浅底上最高对比强调）",
+      "when": "最深档：深色文本/图标",
+      "never": "业务代码不直接引用色板阶，引用 --color-{语义}-{档位}（本通道是其底层值）；暗色模式下档位明度自动反转",
+      "aliases": [
+        "blue色板"
+      ],
+      "consumers": []
+    },
+    "lime-1": {
+      "group": "family",
+      "usage": "lime色板第 1 级（用于 light-1 同档底色、Tag 浅底）",
+      "when": "极浅档：选中/hover 的浅色底",
+      "never": "业务代码不直接引用色板阶，引用 --color-{语义}-{档位}（本通道是其底层值）；暗色模式下档位明度自动反转",
+      "aliases": [
+        "lime色板"
+      ],
+      "consumers": []
+    },
+    "lime-2": {
+      "group": "family",
+      "usage": "lime色板第 2 级（用于 light-2 同档底色）",
+      "when": "浅档：浅底色、hover 底",
+      "never": "业务代码不直接引用色板阶，引用 --color-{语义}-{档位}（本通道是其底层值）；暗色模式下档位明度自动反转",
+      "aliases": [
+        "lime色板"
+      ],
+      "consumers": []
+    },
+    "lime-3": {
+      "group": "family",
+      "usage": "lime色板第 3 级（浅底强调，白字仍可读的临界档）",
+      "when": "浅中档：选中底色",
+      "never": "业务代码不直接引用色板阶，引用 --color-{语义}-{档位}（本通道是其底层值）；暗色模式下档位明度自动反转",
+      "aliases": [
+        "lime色板"
+      ],
+      "consumers": []
+    },
+    "lime-4": {
+      "group": "family",
+      "usage": "lime色板第 4 级（大面积背景需对比度达标）",
+      "when": "浅深档：深色底上的浅色文字/装饰",
+      "never": "业务代码不直接引用色板阶，引用 --color-{语义}-{档位}（本通道是其底层值）；暗色模式下档位明度自动反转",
+      "aliases": [
+        "lime色板"
+      ],
+      "consumers": []
+    },
+    "lime-5": {
+      "group": "family",
+      "usage": "lime色板第 5 级（功能色 hover 态（hover=5））",
+      "when": "hover 档：基准色提亮一级",
+      "never": "业务代码不直接引用色板阶，引用 --color-{语义}-{档位}（本通道是其底层值）；暗色模式下档位明度自动反转",
+      "aliases": [
+        "lime色板"
+      ],
+      "consumers": []
+    },
+    "lime-6": {
+      "group": "family",
+      "usage": "lime色板第 6 级（主色/图标/描边强调）",
+      "when": "基准档：该色板的语义默认色",
+      "never": "业务代码不直接引用色板阶，引用 --color-{语义}-{档位}（本通道是其底层值）；暗色模式下档位明度自动反转",
+      "aliases": [
+        "青柠"
+      ],
+      "consumers": []
+    },
+    "lime-7": {
+      "group": "family",
+      "usage": "lime色板第 7 级（功能色按下态（active=7））",
+      "when": "active 档：基准色压暗一级",
+      "never": "业务代码不直接引用色板阶，引用 --color-{语义}-{档位}（本通道是其底层值）；暗色模式下档位明度自动反转",
+      "aliases": [
+        "lime色板"
+      ],
+      "consumers": []
+    },
+    "lime-8": {
+      "group": "family",
+      "usage": "lime色板第 8 级（文本或图形强调，浅底上用）",
+      "when": "深档：hover 加深文本/图标",
+      "never": "业务代码不直接引用色板阶，引用 --color-{语义}-{档位}（本通道是其底层值）；暗色模式下档位明度自动反转",
+      "aliases": [
+        "lime色板"
+      ],
+      "consumers": []
+    },
+    "lime-9": {
+      "group": "family",
+      "usage": "lime色板第 9 级（浅底上的深色强调文字）",
+      "when": "较深档：active 文本/图标",
+      "never": "业务代码不直接引用色板阶，引用 --color-{语义}-{档位}（本通道是其底层值）；暗色模式下档位明度自动反转",
+      "aliases": [
+        "lime色板"
+      ],
+      "consumers": []
+    },
+    "lime-10": {
+      "group": "family",
+      "usage": "lime色板第 10 级（浅底上最高对比强调）",
+      "when": "最深档：深色文本/图标",
+      "never": "业务代码不直接引用色板阶，引用 --color-{语义}-{档位}（本通道是其底层值）；暗色模式下档位明度自动反转",
+      "aliases": [
+        "lime色板"
+      ],
+      "consumers": []
+    },
+    "gray-1": {
+      "group": "family",
+      "usage": "灰阶第 1 级：纯灰度零色偏（10 阶体系，1 最浅 → 10 最深）",
+      "when": "hover 最浅底、disabled 底（fill-1/secondary-disabled 的底层值）",
+      "never": "业务代码一律引用语义别名 --color-text-*/--color-fill-*/--color-border-*；直接写 gray 阶会绕过暗色自动反转",
+      "aliases": [
+        "灰色",
+        "中性色"
+      ],
+      "consumers": []
+    },
+    "gray-2": {
+      "group": "family",
+      "usage": "灰阶第 2 级：纯灰度零色偏（10 阶体系，1 最浅 → 10 最深）",
+      "when": "分割线、次级按钮底（border-1/secondary 的底层值）",
+      "never": "业务代码一律引用语义别名 --color-text-*/--color-fill-*/--color-border-*；直接写 gray 阶会绕过暗色自动反转",
+      "aliases": [
+        "灰色",
+        "中性色"
+      ],
+      "consumers": []
+    },
+    "gray-3": {
+      "group": "family",
+      "usage": "灰阶第 3 级：纯灰度零色偏（10 阶体系，1 最浅 → 10 最深）",
+      "when": "默认输入框边框、fill-3（border-2 的底层值）",
+      "never": "业务代码一律引用语义别名 --color-text-*/--color-fill-*/--color-border-*；直接写 gray 阶会绕过暗色自动反转",
+      "aliases": [
+        "灰色",
+        "中性色"
+      ],
+      "consumers": []
+    },
+    "gray-4": {
+      "group": "family",
+      "usage": "灰阶第 4 级：纯灰度零色偏（10 阶体系，1 最浅 → 10 最深）",
+      "when": "禁用文字、fill-4、border-3（border-3 的底层值）",
+      "never": "业务代码一律引用语义别名 --color-text-*/--color-fill-*/--color-border-*；直接写 gray 阶会绕过暗色自动反转",
+      "aliases": [
+        "灰色",
+        "中性色"
+      ],
+      "consumers": []
+    },
+    "gray-5": {
+      "group": "family",
+      "usage": "灰阶第 5 级：纯灰度零色偏（10 阶体系，1 最浅 → 10 最深）",
+      "when": "中灰（仅个别图表/装饰直接引用）",
+      "never": "业务代码一律引用语义别名 --color-text-*/--color-fill-*/--color-border-*；直接写 gray 阶会绕过暗色自动反转",
+      "aliases": [
+        "灰色",
+        "中性色"
+      ],
+      "consumers": []
+    },
+    "gray-6": {
+      "group": "family",
+      "usage": "灰阶第 6 级：纯灰度零色偏（10 阶体系，1 最浅 → 10 最深）",
+      "when": "次要说明文字 text-3、深色边框 border-4",
+      "never": "业务代码一律引用语义别名 --color-text-*/--color-fill-*/--color-border-*；直接写 gray 阶会绕过暗色自动反转",
+      "aliases": [
+        "灰色",
+        "中性色"
+      ],
+      "consumers": []
+    },
+    "gray-7": {
+      "group": "family",
+      "usage": "灰阶第 7 级：纯灰度零色偏（10 阶体系，1 最浅 → 10 最深）",
+      "when": "次中灰（暗色模式装饰档）",
+      "never": "业务代码一律引用语义别名 --color-text-*/--color-fill-*/--color-border-*；直接写 gray 阶会绕过暗色自动反转",
+      "aliases": [
+        "灰色",
+        "中性色"
+      ],
+      "consumers": []
+    },
+    "gray-8": {
+      "group": "family",
+      "usage": "灰阶第 8 级：纯灰度零色偏（10 阶体系，1 最浅 → 10 最深）",
+      "when": "次级文字 text-2",
+      "never": "业务代码一律引用语义别名 --color-text-*/--color-fill-*/--color-border-*；直接写 gray 阶会绕过暗色自动反转",
+      "aliases": [
+        "灰色",
+        "中性色"
+      ],
+      "consumers": []
+    },
+    "gray-9": {
+      "group": "family",
+      "usage": "灰阶第 9 级：纯灰度零色偏（10 阶体系，1 最浅 → 10 最深）",
+      "when": "标题文字候选（暗色模式高亮档）",
+      "never": "业务代码一律引用语义别名 --color-text-*/--color-fill-*/--color-border-*；直接写 gray 阶会绕过暗色自动反转",
+      "aliases": [
+        "灰色",
+        "中性色"
+      ],
+      "consumers": []
+    },
+    "gray-10": {
+      "group": "family",
+      "usage": "灰阶第 10 级：纯灰度零色偏（10 阶体系，1 最浅 → 10 最深）",
+      "when": "标题/正文最高层文字 text-1、Tooltip 底色",
+      "never": "业务代码一律引用语义别名 --color-text-*/--color-fill-*/--color-border-*；直接写 gray 阶会绕过暗色自动反转",
+      "aliases": [
+        "灰色",
+        "中性色"
+      ],
+      "consumers": []
+    },
+    "color-primary-1": {
+      "group": "semantic",
+      "usage": "主色/弧蓝第 1 档（底层 cecoderblue）",
+      "when": "浅底（light-1 同值）",
+      "never": "不得硬编码等价 hex；深色底/暗色主题下不得直接当文字色（用更高档位并验证对比度）",
+      "aliases": [
+        "主色浅底",
+        "选中底色"
+      ],
+      "consumers": [
+        "table",
+        "tree"
+      ]
+    },
+    "color-primary-2": {
+      "group": "semantic",
+      "usage": "主色/弧蓝第 2 档（底层 cecoderblue）",
+      "when": "浅底（light-2 同值）",
+      "never": "不得硬编码等价 hex；深色底/暗色主题下不得直接当文字色（用更高档位并验证对比度）",
+      "aliases": [],
+      "consumers": [
+        "spin"
+      ]
+    },
+    "color-primary-3": {
+      "group": "semantic",
+      "usage": "主色/弧蓝第 3 档（底层 cecoderblue）",
+      "when": "选中浅底",
+      "never": "不得硬编码等价 hex；深色底/暗色主题下不得直接当文字色（用更高档位并验证对比度）",
+      "aliases": [],
+      "consumers": []
+    },
+    "color-primary-4": {
+      "group": "semantic",
+      "usage": "主色/弧蓝第 4 档（底层 cecoderblue）",
+      "when": "深一档浅底",
+      "never": "不得硬编码等价 hex；深色底/暗色主题下不得直接当文字色（用更高档位并验证对比度）",
+      "aliases": [],
+      "consumers": [
+        "spin"
+      ]
+    },
+    "color-primary-5": {
+      "group": "semantic",
+      "usage": "主色/弧蓝第 5 档（底层 cecoderblue）",
+      "when": "主按钮 hover 态（hover=5）",
+      "never": "不得硬编码等价 hex；深色底/暗色主题下不得直接当文字色（用更高档位并验证对比度）",
+      "aliases": [],
+      "consumers": [
+        "back-top",
+        "button",
+        "checkbox",
+        "spin"
+      ]
+    },
+    "color-primary-6": {
+      "group": "semantic",
+      "usage": "主色基准（弧蓝 #3770F7）：主按钮底色、选中态、焦点环、进度条、链接的主操作色",
+      "when": "主操作（primary）按钮、当前选中项、焦点环、进度/数据强调",
+      "never": "不得硬编码等价 hex；深色底/暗色主题下不得直接当文字色（用更高档位并验证对比度）",
+      "aliases": [
+        "主色",
+        "品牌蓝",
+        "主按钮",
+        "选中色"
+      ],
+      "consumers": [
+        "alert",
+        "anchor",
+        "auto-complete",
+        "avatar",
+        "back-top",
+        "badge",
+        "button",
+        "calendar",
+        "cascader",
+        "checkbox",
+        "collapse",
+        "color-picker",
+        "comment",
+        "date-picker",
+        "dropdown",
+        "icon",
+        "input-number",
+        "input-tag",
+        "input",
+        "mentions",
+        "menu",
+        "message",
+        "notification",
+        "pagination",
+        "popconfirm",
+        "progress",
+        "radio",
+        "result",
+        "select",
+        "slider",
+        "spin",
+        "statistic",
+        "steps",
+        "switch",
+        "table",
+        "tabs",
+        "tag",
+        "time-picker",
+        "timeline",
+        "transfer",
+        "tree-select",
+        "tree",
+        "typography",
+        "upload",
+        "verification-code"
+      ]
+    },
+    "color-primary-7": {
+      "group": "semantic",
+      "usage": "主色/弧蓝第 7 档（底层 cecoderblue）",
+      "when": "主按钮 active/按下态（active=7）",
+      "never": "不得硬编码等价 hex；深色底/暗色主题下不得直接当文字色（用更高档位并验证对比度）",
+      "aliases": [],
+      "consumers": [
+        "button",
+        "switch"
+      ]
+    },
+    "color-primary-8": {
+      "group": "semantic",
+      "usage": "主色/弧蓝第 8 档（底层 cecoderblue）",
+      "when": "hover 文本加深",
+      "never": "不得硬编码等价 hex；深色底/暗色主题下不得直接当文字色（用更高档位并验证对比度）",
+      "aliases": [],
+      "consumers": []
+    },
+    "color-primary-9": {
+      "group": "semantic",
+      "usage": "主色/弧蓝第 9 档（底层 cecoderblue）",
+      "when": "active 文本加深",
+      "never": "不得硬编码等价 hex；深色底/暗色主题下不得直接当文字色（用更高档位并验证对比度）",
+      "aliases": [],
+      "consumers": []
+    },
+    "color-primary-10": {
+      "group": "semantic",
+      "usage": "主色/弧蓝第 10 档（底层 cecoderblue）",
+      "when": "深色文本强调",
+      "never": "不得硬编码等价 hex；深色底/暗色主题下不得直接当文字色（用更高档位并验证对比度）",
+      "aliases": [],
+      "consumers": []
+    },
+    "color-success-6": {
+      "group": "semantic",
+      "usage": "成功/绿第 6 档（底层 green）",
+      "when": "基准/默认态",
+      "never": "不得硬编码等价 hex；深色底/暗色主题下不得直接当文字色（用更高档位并验证对比度）",
+      "aliases": [
+        "成功色",
+        "通过",
+        "绿色状态"
+      ],
+      "consumers": [
+        "alert",
+        "badge",
+        "form",
+        "message",
+        "notification",
+        "progress",
+        "result",
+        "statistic",
+        "steps",
+        "tag",
+        "upload"
+      ]
+    },
+    "color-success-5": {
+      "group": "semantic",
+      "usage": "成功/绿第 5 档（底层 green）",
+      "when": "hover 态",
+      "never": "不得硬编码等价 hex；深色底/暗色主题下不得直接当文字色（用更高档位并验证对比度）",
+      "aliases": [],
+      "consumers": []
+    },
+    "color-warning-10": {
+      "group": "semantic",
+      "usage": "警告/橙第 10 档（底层 orange）",
+      "when": "深色文本强调",
+      "never": "不得硬编码等价 hex；深色底/暗色主题下不得直接当文字色（用更高档位并验证对比度）",
+      "aliases": [],
+      "consumers": []
+    },
+    "color-warning-9": {
+      "group": "semantic",
+      "usage": "警告/橙第 9 档（底层 orange）",
+      "when": "active 文本加深",
+      "never": "不得硬编码等价 hex；深色底/暗色主题下不得直接当文字色（用更高档位并验证对比度）",
+      "aliases": [],
+      "consumers": []
+    },
+    "color-warning-8": {
+      "group": "semantic",
+      "usage": "警告/橙第 8 档（底层 orange）",
+      "when": "hover 文本加深",
+      "never": "不得硬编码等价 hex；深色底/暗色主题下不得直接当文字色（用更高档位并验证对比度）",
+      "aliases": [],
+      "consumers": []
+    },
+    "color-warning-7": {
+      "group": "semantic",
+      "usage": "警告/橙第 7 档（底层 orange）",
+      "when": "active/按下态",
+      "never": "不得硬编码等价 hex；深色底/暗色主题下不得直接当文字色（用更高档位并验证对比度）",
+      "aliases": [],
+      "consumers": []
+    },
+    "color-warning-6": {
+      "group": "semantic",
+      "usage": "警告/橙第 6 档（底层 orange）",
+      "when": "基准/默认态",
+      "never": "不得硬编码等价 hex；深色底/暗色主题下不得直接当文字色（用更高档位并验证对比度）",
+      "aliases": [
+        "警告色",
+        "提醒橙"
+      ],
+      "consumers": [
+        "alert",
+        "badge",
+        "message",
+        "notification",
+        "progress",
+        "rate",
+        "result",
+        "statistic",
+        "tag"
+      ]
+    },
+    "color-warning-5": {
+      "group": "semantic",
+      "usage": "警告/橙第 5 档（底层 orange）",
+      "when": "hover 态",
+      "never": "不得硬编码等价 hex；深色底/暗色主题下不得直接当文字色（用更高档位并验证对比度）",
+      "aliases": [],
+      "consumers": []
+    },
+    "color-warning-4": {
+      "group": "semantic",
+      "usage": "警告/橙第 4 档（底层 orange）",
+      "when": "深一档浅底",
+      "never": "不得硬编码等价 hex；深色底/暗色主题下不得直接当文字色（用更高档位并验证对比度）",
+      "aliases": [],
+      "consumers": []
+    },
+    "color-warning-3": {
+      "group": "semantic",
+      "usage": "警告/橙第 3 档（底层 orange）",
+      "when": "选中浅底",
+      "never": "不得硬编码等价 hex；深色底/暗色主题下不得直接当文字色（用更高档位并验证对比度）",
+      "aliases": [],
+      "consumers": []
+    },
+    "color-warning-2": {
+      "group": "semantic",
+      "usage": "警告/橙第 2 档（底层 orange）",
+      "when": "浅底（light-2 同值）",
+      "never": "不得硬编码等价 hex；深色底/暗色主题下不得直接当文字色（用更高档位并验证对比度）",
+      "aliases": [],
+      "consumers": []
+    },
+    "color-warning-1": {
+      "group": "semantic",
+      "usage": "警告/橙第 1 档（底层 orange）",
+      "when": "浅底（light-1 同值）",
+      "never": "不得硬编码等价 hex；深色底/暗色主题下不得直接当文字色（用更高档位并验证对比度）",
+      "aliases": [],
+      "consumers": []
+    },
+    "color-danger-6": {
+      "group": "semantic",
+      "usage": "危险/红第 6 档（底层 red）",
+      "when": "基准/默认态",
+      "never": "不得硬编码等价 hex；深色底/暗色主题下不得直接当文字色（用更高档位并验证对比度）",
+      "aliases": [
+        "危险色",
+        "删除",
+        "错误红"
+      ],
+      "consumers": [
+        "alert",
+        "badge",
+        "date-picker",
+        "form",
+        "input-number",
+        "input-tag",
+        "input",
+        "message",
+        "notification",
+        "popconfirm",
+        "progress",
+        "result",
+        "statistic",
+        "steps",
+        "tag",
+        "upload",
+        "verification-code"
+      ]
+    },
+    "color-danger-5": {
+      "group": "semantic",
+      "usage": "危险/红第 5 档（底层 red）",
+      "when": "hover 态",
+      "never": "不得硬编码等价 hex；深色底/暗色主题下不得直接当文字色（用更高档位并验证对比度）",
+      "aliases": [],
+      "consumers": []
+    },
+    "color-link-6": {
+      "group": "semantic",
+      "usage": "链接/弧蓝第 6 档（底层 cecoderblue）",
+      "when": "基准/默认态",
+      "never": "仅用于文本链接与可点击文字；按钮主操作请用 --color-primary-6",
+      "aliases": [],
+      "consumers": [
+        "breadcrumb",
+        "link",
+        "typography"
+      ]
+    },
+    "color-link": {
+      "group": "semantic",
+      "usage": "链接/弧蓝默认色（等价 color-link-6）",
+      "when": "文字/图标/边框等需要 链接/弧蓝 强调而不确定档位时",
+      "never": "仅用于文本链接与可点击文字；按钮主操作请用 --color-primary-6",
+      "aliases": [
+        "链接色",
+        "超链接"
+      ],
+      "consumers": []
+    },
+    "color-link-hover": {
+      "group": "semantic",
+      "usage": "链接 hover 态色（等价 link-5）",
+      "when": "文本链接悬停提亮",
+      "never": "按钮主操作 hover 用 --color-primary-5",
+      "aliases": [
+        "链接hover"
+      ],
+      "consumers": []
+    },
+    "color-success": {
+      "group": "semantic",
+      "usage": "成功/绿默认色（等价 color-success-6）",
+      "when": "文字/图标/边框等需要 成功/绿 强调而不确定档位时",
+      "never": "不得硬编码等价 hex；深色底/暗色主题下不得直接当文字色（用更高档位并验证对比度）",
+      "aliases": [
+        "成功/绿色"
+      ],
+      "consumers": []
+    },
+    "color-warning": {
+      "group": "semantic",
+      "usage": "警告/橙默认色（等价 color-warning-6）",
+      "when": "文字/图标/边框等需要 警告/橙 强调而不确定档位时",
+      "never": "不得硬编码等价 hex；深色底/暗色主题下不得直接当文字色（用更高档位并验证对比度）",
+      "aliases": [
+        "警告/橙色"
+      ],
+      "consumers": []
+    },
+    "color-danger": {
+      "group": "semantic",
+      "usage": "危险/红默认色（等价 color-danger-6）",
+      "when": "文字/图标/边框等需要 危险/红 强调而不确定档位时",
+      "never": "不得硬编码等价 hex；深色底/暗色主题下不得直接当文字色（用更高档位并验证对比度）",
+      "aliases": [
+        "危险/红色"
+      ],
+      "consumers": []
+    },
+    "color-purple-6": {
+      "group": "semantic",
+      "usage": "紫色语义基准（purple-6）",
+      "when": "紫色 Tag/图例/强调（数据语义之外的固定紫）",
+      "never": "不得当主色用；数据序列紫色走 --color-data-*",
+      "aliases": [
+        "紫色"
+      ],
+      "consumers": []
+    },
+    "color-primary-light-1": {
+      "group": "semantic",
+      "usage": "主色/弧蓝浅色背景第 1 档（Alert/Tag 底色、选中底色）",
+      "when": "需要 主色/弧蓝 语义的成块浅底时（Alert 背景、Tag 面底色、菜单选中底）",
+      "never": "不得当作页面/卡片背景（那是 --color-bg-*）；配文字用 color-primary-6 以上深色档保证对比度",
+      "aliases": [
+        "主色/弧蓝浅底",
+        "主色/弧蓝底色"
+      ],
+      "consumers": [
+        "alert",
+        "tag"
+      ]
+    },
+    "color-primary-light-2": {
+      "group": "semantic",
+      "usage": "主色/弧蓝浅色背景第 2 档（Alert/Tag 底色、选中底色）",
+      "when": "需要 主色/弧蓝 语义的成块浅底时（Alert 背景、Tag 面底色、菜单选中底）",
+      "never": "不得当作页面/卡片背景（那是 --color-bg-*）；配文字用 color-primary-6 以上深色档保证对比度",
+      "aliases": [
+        "主色/弧蓝浅底",
+        "主色/弧蓝底色"
+      ],
+      "consumers": [
+        "select"
+      ]
+    },
+    "color-primary-light-3": {
+      "group": "semantic",
+      "usage": "主色/弧蓝浅色背景第 3 档（Alert/Tag 底色、选中底色）",
+      "when": "需要 主色/弧蓝 语义的成块浅底时（Alert 背景、Tag 面底色、菜单选中底）",
+      "never": "不得当作页面/卡片背景（那是 --color-bg-*）；配文字用 color-primary-6 以上深色档保证对比度",
+      "aliases": [
+        "主色/弧蓝浅底",
+        "主色/弧蓝底色"
+      ],
+      "consumers": [
+        "back-top"
+      ]
+    },
+    "color-primary-light-4": {
+      "group": "semantic",
+      "usage": "主色/弧蓝浅色背景第 4 档（Alert/Tag 底色、选中底色）",
+      "when": "需要 主色/弧蓝 语义的成块浅底时（Alert 背景、Tag 面底色、菜单选中底）",
+      "never": "不得当作页面/卡片背景（那是 --color-bg-*）；配文字用 color-primary-6 以上深色档保证对比度",
+      "aliases": [
+        "主色/弧蓝浅底",
+        "主色/弧蓝底色"
+      ],
+      "consumers": []
+    },
+    "color-success-light-1": {
+      "group": "semantic",
+      "usage": "成功/绿浅色背景第 1 档（Alert/Tag 底色、选中底色）",
+      "when": "需要 成功/绿 语义的成块浅底时（Alert 背景、Tag 面底色、菜单选中底）",
+      "never": "不得当作页面/卡片背景（那是 --color-bg-*）；配文字用 color-success-6 以上深色档保证对比度",
+      "aliases": [
+        "成功/绿浅底",
+        "成功/绿底色"
+      ],
+      "consumers": [
+        "alert",
+        "tag"
+      ]
+    },
+    "color-success-light-2": {
+      "group": "semantic",
+      "usage": "成功/绿浅色背景第 2 档（Alert/Tag 底色、选中底色）",
+      "when": "需要 成功/绿 语义的成块浅底时（Alert 背景、Tag 面底色、菜单选中底）",
+      "never": "不得当作页面/卡片背景（那是 --color-bg-*）；配文字用 color-success-6 以上深色档保证对比度",
+      "aliases": [
+        "成功/绿浅底",
+        "成功/绿底色"
+      ],
+      "consumers": []
+    },
+    "color-warning-light-1": {
+      "group": "semantic",
+      "usage": "警告/橙浅色背景第 1 档（Alert/Tag 底色、选中底色）",
+      "when": "需要 警告/橙 语义的成块浅底时（Alert 背景、Tag 面底色、菜单选中底）",
+      "never": "不得当作页面/卡片背景（那是 --color-bg-*）；配文字用 color-warning-6 以上深色档保证对比度",
+      "aliases": [
+        "警告/橙浅底",
+        "警告/橙底色"
+      ],
+      "consumers": [
+        "alert",
+        "tag"
+      ]
+    },
+    "color-warning-light-2": {
+      "group": "semantic",
+      "usage": "警告/橙浅色背景第 2 档（Alert/Tag 底色、选中底色）",
+      "when": "需要 警告/橙 语义的成块浅底时（Alert 背景、Tag 面底色、菜单选中底）",
+      "never": "不得当作页面/卡片背景（那是 --color-bg-*）；配文字用 color-warning-6 以上深色档保证对比度",
+      "aliases": [
+        "警告/橙浅底",
+        "警告/橙底色"
+      ],
+      "consumers": []
+    },
+    "color-danger-light-1": {
+      "group": "semantic",
+      "usage": "危险/红浅色背景第 1 档（Alert/Tag 底色、选中底色）",
+      "when": "需要 危险/红 语义的成块浅底时（Alert 背景、Tag 面底色、菜单选中底）",
+      "never": "不得当作页面/卡片背景（那是 --color-bg-*）；配文字用 color-danger-6 以上深色档保证对比度",
+      "aliases": [
+        "危险/红浅底",
+        "危险/红底色"
+      ],
+      "consumers": [
+        "alert",
+        "tag"
+      ]
+    },
+    "color-danger-light-2": {
+      "group": "semantic",
+      "usage": "危险/红浅色背景第 2 档（Alert/Tag 底色、选中底色）",
+      "when": "需要 危险/红 语义的成块浅底时（Alert 背景、Tag 面底色、菜单选中底）",
+      "never": "不得当作页面/卡片背景（那是 --color-bg-*）；配文字用 color-danger-6 以上深色档保证对比度",
+      "aliases": [
+        "危险/红浅底",
+        "危险/红底色"
+      ],
+      "consumers": []
+    },
+    "color-link-light-1": {
+      "group": "semantic",
+      "usage": "链接/弧蓝浅色背景第 1 档（Alert/Tag 底色、选中底色）",
+      "when": "需要 链接/弧蓝 语义的成块浅底时（Alert 背景、Tag 面底色、菜单选中底）",
+      "never": "不得当作页面/卡片背景（那是 --color-bg-*）；配文字用 color-link-6 以上深色档保证对比度",
+      "aliases": [
+        "链接/弧蓝浅底",
+        "链接/弧蓝底色"
+      ],
+      "consumers": []
+    },
+    "color-link-light-2": {
+      "group": "semantic",
+      "usage": "链接/弧蓝浅色背景第 2 档（Alert/Tag 底色、选中底色）",
+      "when": "需要 链接/弧蓝 语义的成块浅底时（Alert 背景、Tag 面底色、菜单选中底）",
+      "never": "不得当作页面/卡片背景（那是 --color-bg-*）；配文字用 color-link-6 以上深色档保证对比度",
+      "aliases": [
+        "链接/弧蓝浅底",
+        "链接/弧蓝底色"
+      ],
+      "consumers": []
+    },
+    "color-success-1": {
+      "group": "semantic",
+      "usage": "成功/绿第 1 档（底层 green）",
+      "when": "浅底（light-1 同值）",
+      "never": "不得硬编码等价 hex；深色底/暗色主题下不得直接当文字色（用更高档位并验证对比度）",
+      "aliases": [],
+      "consumers": []
+    },
+    "color-success-2": {
+      "group": "semantic",
+      "usage": "成功/绿第 2 档（底层 green）",
+      "when": "浅底（light-2 同值）",
+      "never": "不得硬编码等价 hex；深色底/暗色主题下不得直接当文字色（用更高档位并验证对比度）",
+      "aliases": [],
+      "consumers": []
+    },
+    "color-success-3": {
+      "group": "semantic",
+      "usage": "成功/绿第 3 档（底层 green）",
+      "when": "选中浅底",
+      "never": "不得硬编码等价 hex；深色底/暗色主题下不得直接当文字色（用更高档位并验证对比度）",
+      "aliases": [],
+      "consumers": []
+    },
+    "color-success-4": {
+      "group": "semantic",
+      "usage": "成功/绿第 4 档（底层 green）",
+      "when": "深一档浅底",
+      "never": "不得硬编码等价 hex；深色底/暗色主题下不得直接当文字色（用更高档位并验证对比度）",
+      "aliases": [],
+      "consumers": []
+    },
+    "color-success-7": {
+      "group": "semantic",
+      "usage": "成功/绿第 7 档（底层 green）",
+      "when": "active/按下态",
+      "never": "不得硬编码等价 hex；深色底/暗色主题下不得直接当文字色（用更高档位并验证对比度）",
+      "aliases": [],
+      "consumers": []
+    },
+    "color-success-8": {
+      "group": "semantic",
+      "usage": "成功/绿第 8 档（底层 green）",
+      "when": "hover 文本加深",
+      "never": "不得硬编码等价 hex；深色底/暗色主题下不得直接当文字色（用更高档位并验证对比度）",
+      "aliases": [],
+      "consumers": []
+    },
+    "color-success-9": {
+      "group": "semantic",
+      "usage": "成功/绿第 9 档（底层 green）",
+      "when": "active 文本加深",
+      "never": "不得硬编码等价 hex；深色底/暗色主题下不得直接当文字色（用更高档位并验证对比度）",
+      "aliases": [],
+      "consumers": []
+    },
+    "color-success-10": {
+      "group": "semantic",
+      "usage": "成功/绿第 10 档（底层 green）",
+      "when": "深色文本强调",
+      "never": "不得硬编码等价 hex；深色底/暗色主题下不得直接当文字色（用更高档位并验证对比度）",
+      "aliases": [],
+      "consumers": []
+    },
+    "color-success-light-3": {
+      "group": "semantic",
+      "usage": "成功/绿浅色背景第 3 档（Alert/Tag 底色、选中底色）",
+      "when": "需要 成功/绿 语义的成块浅底时（Alert 背景、Tag 面底色、菜单选中底）",
+      "never": "不得当作页面/卡片背景（那是 --color-bg-*）；配文字用 color-success-6 以上深色档保证对比度",
+      "aliases": [
+        "成功/绿浅底",
+        "成功/绿底色"
+      ],
+      "consumers": []
+    },
+    "color-success-light-4": {
+      "group": "semantic",
+      "usage": "成功/绿浅色背景第 4 档（Alert/Tag 底色、选中底色）",
+      "when": "需要 成功/绿 语义的成块浅底时（Alert 背景、Tag 面底色、菜单选中底）",
+      "never": "不得当作页面/卡片背景（那是 --color-bg-*）；配文字用 color-success-6 以上深色档保证对比度",
+      "aliases": [
+        "成功/绿浅底",
+        "成功/绿底色"
+      ],
+      "consumers": []
+    },
+    "color-danger-1": {
+      "group": "semantic",
+      "usage": "危险/红第 1 档（底层 red）",
+      "when": "浅底（light-1 同值）",
+      "never": "不得硬编码等价 hex；深色底/暗色主题下不得直接当文字色（用更高档位并验证对比度）",
+      "aliases": [],
+      "consumers": []
+    },
+    "color-danger-2": {
+      "group": "semantic",
+      "usage": "危险/红第 2 档（底层 red）",
+      "when": "浅底（light-2 同值）",
+      "never": "不得硬编码等价 hex；深色底/暗色主题下不得直接当文字色（用更高档位并验证对比度）",
+      "aliases": [],
+      "consumers": []
+    },
+    "color-danger-3": {
+      "group": "semantic",
+      "usage": "危险/红第 3 档（底层 red）",
+      "when": "选中浅底",
+      "never": "不得硬编码等价 hex；深色底/暗色主题下不得直接当文字色（用更高档位并验证对比度）",
+      "aliases": [],
+      "consumers": []
+    },
+    "color-danger-4": {
+      "group": "semantic",
+      "usage": "危险/红第 4 档（底层 red）",
+      "when": "深一档浅底",
+      "never": "不得硬编码等价 hex；深色底/暗色主题下不得直接当文字色（用更高档位并验证对比度）",
+      "aliases": [],
+      "consumers": []
+    },
+    "color-danger-7": {
+      "group": "semantic",
+      "usage": "危险/红第 7 档（底层 red）",
+      "when": "active/按下态",
+      "never": "不得硬编码等价 hex；深色底/暗色主题下不得直接当文字色（用更高档位并验证对比度）",
+      "aliases": [],
+      "consumers": []
+    },
+    "color-danger-8": {
+      "group": "semantic",
+      "usage": "危险/红第 8 档（底层 red）",
+      "when": "hover 文本加深",
+      "never": "不得硬编码等价 hex；深色底/暗色主题下不得直接当文字色（用更高档位并验证对比度）",
+      "aliases": [],
+      "consumers": []
+    },
+    "color-danger-9": {
+      "group": "semantic",
+      "usage": "危险/红第 9 档（底层 red）",
+      "when": "active 文本加深",
+      "never": "不得硬编码等价 hex；深色底/暗色主题下不得直接当文字色（用更高档位并验证对比度）",
+      "aliases": [],
+      "consumers": []
+    },
+    "color-danger-10": {
+      "group": "semantic",
+      "usage": "危险/红第 10 档（底层 red）",
+      "when": "深色文本强调",
+      "never": "不得硬编码等价 hex；深色底/暗色主题下不得直接当文字色（用更高档位并验证对比度）",
+      "aliases": [],
+      "consumers": []
+    },
+    "color-danger-light-3": {
+      "group": "semantic",
+      "usage": "危险/红浅色背景第 3 档（Alert/Tag 底色、选中底色）",
+      "when": "需要 危险/红 语义的成块浅底时（Alert 背景、Tag 面底色、菜单选中底）",
+      "never": "不得当作页面/卡片背景（那是 --color-bg-*）；配文字用 color-danger-6 以上深色档保证对比度",
+      "aliases": [
+        "危险/红浅底",
+        "危险/红底色"
+      ],
+      "consumers": []
+    },
+    "color-danger-light-4": {
+      "group": "semantic",
+      "usage": "危险/红浅色背景第 4 档（Alert/Tag 底色、选中底色）",
+      "when": "需要 危险/红 语义的成块浅底时（Alert 背景、Tag 面底色、菜单选中底）",
+      "never": "不得当作页面/卡片背景（那是 --color-bg-*）；配文字用 color-danger-6 以上深色档保证对比度",
+      "aliases": [
+        "危险/红浅底",
+        "危险/红底色"
+      ],
+      "consumers": []
+    },
+    "color-link-1": {
+      "group": "semantic",
+      "usage": "链接/弧蓝第 1 档（底层 cecoderblue）",
+      "when": "浅底（light-1 同值）",
+      "never": "仅用于文本链接与可点击文字；按钮主操作请用 --color-primary-6",
+      "aliases": [],
+      "consumers": [
+        "link"
+      ]
+    },
+    "color-link-2": {
+      "group": "semantic",
+      "usage": "链接/弧蓝第 2 档（底层 cecoderblue）",
+      "when": "浅底（light-2 同值）",
+      "never": "仅用于文本链接与可点击文字；按钮主操作请用 --color-primary-6",
+      "aliases": [],
+      "consumers": []
+    },
+    "color-link-3": {
+      "group": "semantic",
+      "usage": "链接/弧蓝第 3 档（底层 cecoderblue）",
+      "when": "选中浅底",
+      "never": "仅用于文本链接与可点击文字；按钮主操作请用 --color-primary-6",
+      "aliases": [],
+      "consumers": []
+    },
+    "color-link-4": {
+      "group": "semantic",
+      "usage": "链接/弧蓝第 4 档（底层 cecoderblue）",
+      "when": "深一档浅底",
+      "never": "仅用于文本链接与可点击文字；按钮主操作请用 --color-primary-6",
+      "aliases": [],
+      "consumers": []
+    },
+    "color-link-5": {
+      "group": "semantic",
+      "usage": "链接/弧蓝第 5 档（底层 cecoderblue）",
+      "when": "hover 态",
+      "never": "仅用于文本链接与可点击文字；按钮主操作请用 --color-primary-6",
+      "aliases": [],
+      "consumers": [
+        "link"
+      ]
+    },
+    "color-link-7": {
+      "group": "semantic",
+      "usage": "链接/弧蓝第 7 档（底层 cecoderblue）",
+      "when": "active/按下态",
+      "never": "仅用于文本链接与可点击文字；按钮主操作请用 --color-primary-6",
+      "aliases": [],
+      "consumers": [
+        "link"
+      ]
+    },
+    "color-link-8": {
+      "group": "semantic",
+      "usage": "链接/弧蓝第 8 档（底层 cecoderblue）",
+      "when": "hover 文本加深",
+      "never": "仅用于文本链接与可点击文字；按钮主操作请用 --color-primary-6",
+      "aliases": [],
+      "consumers": []
+    },
+    "color-link-9": {
+      "group": "semantic",
+      "usage": "链接/弧蓝第 9 档（底层 cecoderblue）",
+      "when": "active 文本加深",
+      "never": "仅用于文本链接与可点击文字；按钮主操作请用 --color-primary-6",
+      "aliases": [],
+      "consumers": []
+    },
+    "color-link-10": {
+      "group": "semantic",
+      "usage": "链接/弧蓝第 10 档（底层 cecoderblue）",
+      "when": "深色文本强调",
+      "never": "仅用于文本链接与可点击文字；按钮主操作请用 --color-primary-6",
+      "aliases": [],
+      "consumers": []
+    },
+    "color-link-light-3": {
+      "group": "semantic",
+      "usage": "链接/弧蓝浅色背景第 3 档（Alert/Tag 底色、选中底色）",
+      "when": "需要 链接/弧蓝 语义的成块浅底时（Alert 背景、Tag 面底色、菜单选中底）",
+      "never": "不得当作页面/卡片背景（那是 --color-bg-*）；配文字用 color-link-6 以上深色档保证对比度",
+      "aliases": [
+        "链接/弧蓝浅底",
+        "链接/弧蓝底色"
+      ],
+      "consumers": []
+    },
+    "color-link-light-4": {
+      "group": "semantic",
+      "usage": "链接/弧蓝浅色背景第 4 档（Alert/Tag 底色、选中底色）",
+      "when": "需要 链接/弧蓝 语义的成块浅底时（Alert 背景、Tag 面底色、菜单选中底）",
+      "never": "不得当作页面/卡片背景（那是 --color-bg-*）；配文字用 color-link-6 以上深色档保证对比度",
+      "aliases": [
+        "链接/弧蓝浅底",
+        "链接/弧蓝底色"
+      ],
+      "consumers": []
+    },
+    "color-warning-light-3": {
+      "group": "semantic",
+      "usage": "警告/橙浅色背景第 3 档（Alert/Tag 底色、选中底色）",
+      "when": "需要 警告/橙 语义的成块浅底时（Alert 背景、Tag 面底色、菜单选中底）",
+      "never": "不得当作页面/卡片背景（那是 --color-bg-*）；配文字用 color-warning-6 以上深色档保证对比度",
+      "aliases": [
+        "警告/橙浅底",
+        "警告/橙底色"
+      ],
+      "consumers": []
+    },
+    "color-warning-light-4": {
+      "group": "semantic",
+      "usage": "警告/橙浅色背景第 4 档（Alert/Tag 底色、选中底色）",
+      "when": "需要 警告/橙 语义的成块浅底时（Alert 背景、Tag 面底色、菜单选中底）",
+      "never": "不得当作页面/卡片背景（那是 --color-bg-*）；配文字用 color-warning-6 以上深色档保证对比度",
+      "aliases": [
+        "警告/橙浅底",
+        "警告/橙底色"
+      ],
+      "consumers": []
+    },
+    "color-white": {
+      "group": "semantic",
+      "usage": "纯白（不随主题反转）",
+      "when": "Switch 圆点、深色底反白文字等需要恒定白色的场合",
+      "never": "普通背景/文字请用 --color-bg-* / --color-text-*，暗色主题下恒定白会刺眼或不可读",
+      "aliases": [
+        "白色"
+      ],
+      "consumers": [
+        "back-top",
+        "badge",
+        "calendar",
+        "checkbox",
+        "color-picker",
+        "date-picker",
+        "image"
+      ]
+    },
+    "color-black": {
+      "group": "semantic",
+      "usage": "纯黑（不随主题反转）",
+      "when": "阴影、遮罩、蒙层等需要恒定黑色的合成",
+      "never": "不得直接当文字色或背景色（用 text-1 / bg 系列）",
+      "aliases": [
+        "黑色"
+      ],
+      "consumers": []
+    },
+    "color-bg-1": {
+      "group": "bg",
+      "usage": "页面画布背景（一级背景）",
+      "when": "最底层页面背景 body、整页画布",
+      "never": "不得用于卡片/面板（那是 bg-2）；不得硬编码等价色",
+      "aliases": [
+        "页面背景",
+        "画布底色"
+      ],
+      "consumers": []
+    },
+    "color-bg-2": {
+      "group": "bg",
+      "usage": "一级容器背景：卡片、面板、表格主体、内容区",
+      "when": "Card、Table 行底、表单容器、白底内容区",
+      "never": "不得用作页面整体背景（那是 bg-1）；嵌套层级从 bg-2 起逐级升档",
+      "aliases": [
+        "卡片背景",
+        "容器底色"
+      ],
+      "consumers": [
+        "button",
+        "calendar",
+        "card",
+        "collapse",
+        "descriptions",
+        "drawer",
+        "layout",
+        "list",
+        "modal",
+        "notification",
+        "page-header",
+        "pagination",
+        "table",
+        "tabs",
+        "transfer",
+        "typography",
+        "upload"
+      ]
+    },
+    "color-bg-3": {
+      "group": "bg",
+      "usage": "二级容器背景：更深一层的嵌套区、hover 行底",
+      "when": "卡片内的子分区、表格 hover 行",
+      "never": "不得跨档使用（bg-1→bg-3 跳档会丢失层级语义）",
+      "aliases": [
+        "内嵌区底色"
+      ],
+      "consumers": [
+        "button"
+      ]
+    },
+    "color-bg-4": {
+      "group": "bg",
+      "usage": "三级容器背景：更高对比填充面",
+      "when": "特殊强调面板",
+      "never": "常见页面用不到 bg-4/5，勿为“更深”随意升档",
+      "aliases": [
+        "深面板底色"
+      ],
+      "consumers": [
+        "button"
+      ]
+    },
+    "color-bg-5": {
+      "group": "bg",
+      "usage": "浮层背景：下拉面板、Tooltip 浅色浮层",
+      "when": "与页面拉开层次的浮层底",
+      "never": "弹层通用底请用 --color-bg-popup（等价本 token，语义更明确）",
+      "aliases": [
+        "浮层背景"
+      ],
+      "consumers": [
+        "auto-complete",
+        "button",
+        "cascader",
+        "color-picker",
+        "date-picker",
+        "mentions",
+        "popconfirm",
+        "popover",
+        "radio",
+        "select",
+        "slider",
+        "time-picker",
+        "tree-select",
+        "trigger"
+      ]
+    },
+    "color-bg-white": {
+      "group": "bg",
+      "usage": "恒定白色底（不随主题反转的组件内白）",
+      "when": "Radio 选点、Switch 滑块、Tag 内白等组件内部白底",
+      "never": "不得当页面/容器背景（用 bg 系列）",
+      "aliases": [
+        "组件白底"
+      ],
+      "consumers": [
+        "radio",
+        "switch"
+      ]
+    },
+    "color-bg-popup": {
+      "group": "bg",
+      "usage": "弹层通用背景（等价 bg-5）",
+      "when": "Modal / Drawer / Dropdown / Popover / Select 面板",
+      "never": "必须配 --shadow3-down 投影以拉开层级",
+      "aliases": [
+        "弹层背景",
+        "弹窗底色"
+      ],
+      "consumers": [
+        "breadcrumb",
+        "dropdown",
+        "message",
+        "trigger"
+      ]
+    },
+    "color-text-1": {
+      "group": "text",
+      "usage": "最高层级文字色：标题与正文默认色",
+      "when": "页面标题、一级正文、强调数据",
+      "never": "不得用于禁用态（那是 text-4）；行内次要描述降 text-2",
+      "aliases": [
+        "标题色",
+        "正文色",
+        "主文字"
+      ],
+      "consumers": [
+        "alert",
+        "auto-complete",
+        "avatar",
+        "breadcrumb",
+        "button",
+        "calendar",
+        "card",
+        "cascader",
+        "checkbox",
+        "collapse",
+        "color-picker",
+        "comment",
+        "date-picker",
+        "descriptions",
+        "divider",
+        "dropdown",
+        "form",
+        "icon",
+        "image",
+        "input-number",
+        "input-tag",
+        "input",
+        "layout",
+        "list",
+        "mentions",
+        "menu",
+        "message",
+        "notification",
+        "page-header",
+        "popconfirm",
+        "popover",
+        "progress",
+        "radio",
+        "result",
+        "select",
+        "slider",
+        "statistic",
+        "steps",
+        "switch",
+        "table",
+        "tabs",
+        "tag",
+        "time-picker",
+        "timeline",
+        "transfer",
+        "tree-select",
+        "tree",
+        "typography",
+        "upload",
+        "verification-code"
+      ]
+    },
+    "color-text-2": {
+      "group": "text",
+      "usage": "次级文字色：普通描述、表头、标签",
+      "when": "说明句、表单 label、表格列头",
+      "never": "正文主段落用 text-1，勿降档造成阅读困难",
+      "aliases": [
+        "描述文字",
+        "表头文字"
+      ],
+      "consumers": [
+        "alert",
+        "anchor",
+        "button",
+        "card",
+        "cascader",
+        "checkbox",
+        "color-picker",
+        "comment",
+        "date-picker",
+        "divider",
+        "icon",
+        "input-number",
+        "layout",
+        "list",
+        "mentions",
+        "notification",
+        "page-header",
+        "pagination",
+        "popover",
+        "radio",
+        "rate",
+        "result",
+        "statistic",
+        "table",
+        "tabs",
+        "timeline",
+        "tree",
+        "typography"
+      ]
+    },
+    "color-text-3": {
+      "group": "text",
+      "usage": "第三级文字：次要信息、辅助说明、时间戳",
+      "when": "placeholder、caption、帮助文案",
+      "never": "不得用于正文段落（对比度仅够辅助信息）",
+      "aliases": [
+        "次要文字",
+        "说明文字",
+        "占位符文字"
+      ],
+      "consumers": [
+        "breadcrumb",
+        "button",
+        "descriptions",
+        "empty",
+        "form",
+        "icon",
+        "input",
+        "select",
+        "slider",
+        "time-picker",
+        "transfer",
+        "tree-select",
+        "typography",
+        "upload"
+      ]
+    },
+    "color-text-4": {
+      "group": "text",
+      "usage": "禁用态文字",
+      "when": "disabled 按钮/输入框文字、不可点内容",
+      "never": "不得用于任何需要阅读的可读内容（对比度不达标）",
+      "aliases": [
+        "禁用文字",
+        "不可点"
+      ],
+      "consumers": [
+        "auto-complete",
+        "button",
+        "calendar",
+        "cascader",
+        "checkbox",
+        "collapse",
+        "date-picker",
+        "dropdown",
+        "icon",
+        "input-number",
+        "input-tag",
+        "input",
+        "link",
+        "mentions",
+        "menu",
+        "pagination",
+        "radio",
+        "rate",
+        "select",
+        "steps",
+        "tabs",
+        "time-picker",
+        "transfer",
+        "tree-select",
+        "typography",
+        "watermark"
+      ]
+    },
+    "color-fill-1": {
+      "group": "fill",
+      "usage": "最浅填充：hover 底色、表头/标签浅灰面",
+      "when": "表格 hover 行、按钮次级底候选、hover 面",
+      "never": "不得当卡片背景（bg-2）；fill 与 bg 分族不可混用",
+      "aliases": [
+        "hover底色",
+        "浅灰底"
+      ],
+      "consumers": [
+        "button",
+        "card",
+        "collapse",
+        "list",
+        "select",
+        "skeleton",
+        "statistic",
+        "table",
+        "tabs",
+        "time-picker",
+        "transfer",
+        "tree-select",
+        "upload"
+      ]
+    },
+    "color-fill-2": {
+      "group": "fill",
+      "usage": "浅填充：表头底、骨架屏底、输入 disabled 底",
+      "when": "表头区、Skeleton 占位块",
+      "never": "同上：填充≠背景，容器底用 bg 系列",
+      "aliases": [
+        "表头底色",
+        "骨架屏底"
+      ],
+      "consumers": [
+        "alert",
+        "anchor",
+        "auto-complete",
+        "avatar",
+        "button",
+        "calendar",
+        "cascader",
+        "checkbox",
+        "color-picker",
+        "date-picker",
+        "dropdown",
+        "form",
+        "input-number",
+        "input-tag",
+        "input",
+        "mentions",
+        "menu",
+        "page-header",
+        "pagination",
+        "progress",
+        "radio",
+        "select",
+        "skeleton",
+        "statistic",
+        "tabs",
+        "timeline",
+        "tree-select",
+        "tree"
+      ]
+    },
+    "color-fill-3": {
+      "group": "fill",
+      "usage": "中填充：选中底色、激活槽位",
+      "when": "菜单选中项、Segmented 选中滑块底",
+      "never": "深色底上勿用（暗色主题走通道自动反转，勿手写覆盖）",
+      "aliases": [
+        "选中底色"
+      ],
+      "consumers": [
+        "input-number",
+        "input-tag",
+        "layout",
+        "rate",
+        "slider",
+        "switch",
+        "verification-code"
+      ]
+    },
+    "color-fill-4": {
+      "group": "fill",
+      "usage": "深填充：强调槽位、滚动滑块的加厚态",
+      "when": "特殊选中、轨道底",
+      "never": "不得用作大面积背景",
+      "aliases": [
+        "深填充"
+      ],
+      "consumers": []
+    },
+    "color-border-1": {
+      "group": "border",
+      "usage": "最浅边框：分割线",
+      "when": "列表分隔线、表格网格线",
+      "never": "输入框默认边框是 border-2，不要用本 token",
+      "aliases": [
+        "分割线",
+        "分隔线"
+      ],
+      "consumers": [
+        "button",
+        "divider",
+        "drawer",
+        "list",
+        "modal",
+        "table",
+        "transfer"
+      ]
+    },
+    "color-border-2": {
+      "group": "border",
+      "usage": "默认边框：输入框、卡片描边",
+      "when": "Input/Select 静止态边框、Card 描边",
+      "never": "focus 态换 --color-primary-6，不用 border-3 充数",
+      "aliases": [
+        "边框色",
+        "输入框边框"
+      ],
+      "consumers": [
+        "auto-complete",
+        "button",
+        "card",
+        "cascader",
+        "checkbox",
+        "collapse",
+        "color-picker",
+        "date-picker",
+        "descriptions",
+        "form",
+        "input-number",
+        "input-tag",
+        "input",
+        "mentions",
+        "message",
+        "notification",
+        "pagination",
+        "resize-box",
+        "select",
+        "slider",
+        "steps",
+        "table",
+        "tabs",
+        "time-picker",
+        "timeline",
+        "transfer",
+        "tree-select",
+        "tree",
+        "typography",
+        "upload",
+        "verification-code"
+      ]
+    },
+    "color-border-3": {
+      "group": "border",
+      "usage": "中边框：hover/强调边框",
+      "when": "输入框 hover 边框、强调描边",
+      "never": "不得用于分割线（那是 border-1）",
+      "aliases": [
+        "强调边框"
+      ],
+      "consumers": [
+        "auto-complete",
+        "button",
+        "cascader",
+        "checkbox",
+        "color-picker",
+        "date-picker",
+        "input-number",
+        "input-tag",
+        "input",
+        "mentions",
+        "radio"
+      ]
+    },
+    "color-border-4": {
+      "group": "border",
+      "usage": "深边框：最高强调描边",
+      "when": "特殊强调、错误辅助",
+      "never": "错误态主色用 --color-danger-6，本 token 仅做深描边",
+      "aliases": [
+        "深色边框"
+      ],
+      "consumers": []
+    },
+    "color-neutral-1": {
+      "group": "semantic",
+      "usage": "中性色阶别名（第 1 档，等价 gray-1）",
+      "when": "需要中性灰阶但语义不属于 text/fill/border 家族时（如装饰、图表灰）",
+      "never": "能落到 text/fill/border/bg 语义家族时必须用语义 token，不用 neutral 别名",
+      "aliases": [
+        "中性色阶"
+      ],
+      "consumers": []
+    },
+    "color-neutral-2": {
+      "group": "semantic",
+      "usage": "中性色阶别名（第 2 档，等价 gray-2）",
+      "when": "需要中性灰阶但语义不属于 text/fill/border 家族时（如装饰、图表灰）",
+      "never": "能落到 text/fill/border/bg 语义家族时必须用语义 token，不用 neutral 别名",
+      "aliases": [
+        "中性色阶"
+      ],
+      "consumers": []
+    },
+    "color-neutral-3": {
+      "group": "semantic",
+      "usage": "中性色阶别名（第 3 档，等价 gray-3）",
+      "when": "需要中性灰阶但语义不属于 text/fill/border 家族时（如装饰、图表灰）",
+      "never": "能落到 text/fill/border/bg 语义家族时必须用语义 token，不用 neutral 别名",
+      "aliases": [
+        "中性色阶"
+      ],
+      "consumers": []
+    },
+    "color-neutral-4": {
+      "group": "semantic",
+      "usage": "中性色阶别名（第 4 档，等价 gray-4）",
+      "when": "需要中性灰阶但语义不属于 text/fill/border 家族时（如装饰、图表灰）",
+      "never": "能落到 text/fill/border/bg 语义家族时必须用语义 token，不用 neutral 别名",
+      "aliases": [
+        "中性色阶"
+      ],
+      "consumers": []
+    },
+    "color-neutral-5": {
+      "group": "semantic",
+      "usage": "中性色阶别名（第 5 档，等价 gray-5）",
+      "when": "需要中性灰阶但语义不属于 text/fill/border 家族时（如装饰、图表灰）",
+      "never": "能落到 text/fill/border/bg 语义家族时必须用语义 token，不用 neutral 别名",
+      "aliases": [
+        "中性色阶"
+      ],
+      "consumers": []
+    },
+    "color-neutral-6": {
+      "group": "semantic",
+      "usage": "中性色阶别名（第 6 档，等价 gray-6）",
+      "when": "需要中性灰阶但语义不属于 text/fill/border 家族时（如装饰、图表灰）",
+      "never": "能落到 text/fill/border/bg 语义家族时必须用语义 token，不用 neutral 别名",
+      "aliases": [
+        "中性色阶"
+      ],
+      "consumers": []
+    },
+    "color-neutral-7": {
+      "group": "semantic",
+      "usage": "中性色阶别名（第 7 档，等价 gray-7）",
+      "when": "需要中性灰阶但语义不属于 text/fill/border 家族时（如装饰、图表灰）",
+      "never": "能落到 text/fill/border/bg 语义家族时必须用语义 token，不用 neutral 别名",
+      "aliases": [
+        "中性色阶"
+      ],
+      "consumers": []
+    },
+    "color-neutral-8": {
+      "group": "semantic",
+      "usage": "中性色阶别名（第 8 档，等价 gray-8）",
+      "when": "需要中性灰阶但语义不属于 text/fill/border 家族时（如装饰、图表灰）",
+      "never": "能落到 text/fill/border/bg 语义家族时必须用语义 token，不用 neutral 别名",
+      "aliases": [
+        "中性色阶"
+      ],
+      "consumers": []
+    },
+    "color-neutral-9": {
+      "group": "semantic",
+      "usage": "中性色阶别名（第 9 档，等价 gray-9）",
+      "when": "需要中性灰阶但语义不属于 text/fill/border 家族时（如装饰、图表灰）",
+      "never": "能落到 text/fill/border/bg 语义家族时必须用语义 token，不用 neutral 别名",
+      "aliases": [
+        "中性色阶"
+      ],
+      "consumers": []
+    },
+    "color-neutral-10": {
+      "group": "semantic",
+      "usage": "中性色阶别名（第 10 档，等价 gray-10）",
+      "when": "需要中性灰阶但语义不属于 text/fill/border 家族时（如装饰、图表灰）",
+      "never": "能落到 text/fill/border/bg 语义家族时必须用语义 token，不用 neutral 别名",
+      "aliases": [
+        "中性色阶"
+      ],
+      "consumers": []
+    },
+    "color-secondary": {
+      "group": "semantic",
+      "usage": "次级按钮底色（gray-2）",
+      "when": "Button secondary 变体背景",
+      "never": "仅服务次级按钮；普通容器底用 bg/fill 系列",
+      "aliases": [
+        "次级按钮底"
+      ],
+      "consumers": [
+        "button"
+      ]
+    },
+    "color-secondary-hover": {
+      "group": "semantic",
+      "usage": "次级按钮 hover 底",
+      "when": "Button secondary hover 态",
+      "never": "不得用于其他组件 hover",
+      "aliases": [
+        "次级按钮hover"
+      ],
+      "consumers": []
+    },
+    "color-secondary-active": {
+      "group": "semantic",
+      "usage": "次级按钮按下底",
+      "when": "Button secondary active 态",
+      "never": "不得用于其他组件按下态",
+      "aliases": [
+        "次级按钮active"
+      ],
+      "consumers": []
+    },
+    "color-secondary-disabled": {
+      "group": "semantic",
+      "usage": "次级按钮禁用底",
+      "when": "Button secondary disabled 态",
+      "never": "不得用于其他禁用面",
+      "aliases": [
+        "次级按钮禁用"
+      ],
+      "consumers": []
+    },
+    "color-tooltip-bg": {
+      "group": "semantic",
+      "usage": "Tooltip 深色底",
+      "when": "Tooltip / 深色轻提示背景",
+      "never": "普通弹层用 bg-popup + 投影，不用本 token",
+      "aliases": [
+        "tooltip底色"
+      ],
+      "consumers": [
+        "tooltip"
+      ]
+    },
+    "color-spin-layer-bg": {
+      "group": "semantic",
+      "usage": "Spin 局部遮罩底色（半透明）",
+      "when": "加载中局部遮罩",
+      "never": "整页遮罩用 --color-mask-bg",
+      "aliases": [
+        "加载遮罩"
+      ],
+      "consumers": [
+        "spin"
+      ]
+    },
+    "color-menu-light-bg": {
+      "group": "semantic",
+      "usage": "浅色菜单背景",
+      "when": "Sidenav/Menu 亮色模式",
+      "never": "暗色菜单用 menu-dark-bg",
+      "aliases": [
+        "菜单底色"
+      ],
+      "consumers": [
+        "menu"
+      ]
+    },
+    "color-menu-dark-bg": {
+      "group": "semantic",
+      "usage": "暗色菜单背景",
+      "when": "深色侧导航",
+      "never": "不得当页面背景",
+      "aliases": [
+        "暗菜单底"
+      ],
+      "consumers": [
+        "layout",
+        "menu"
+      ]
+    },
+    "color-menu-dark-hover": {
+      "group": "semantic",
+      "usage": "暗色菜单 hover 层（半透明叠加）",
+      "when": "深色侧导航 hover",
+      "never": "亮色菜单 hover 用 fill 系列",
+      "aliases": [
+        "暗菜单hover"
+      ],
+      "consumers": [
+        "menu"
+      ]
+    },
+    "color-mask-bg": {
+      "group": "semantic",
+      "usage": "Modal/Drawer 遮罩底色（亮 40% / 暗 60% 黑）",
+      "when": "弹层遮罩",
+      "never": "必须配 backdrop-filter: blur(10px)（见 tokens.md §暗色）",
+      "aliases": [
+        "遮罩"
+      ],
+      "consumers": [
+        "drawer",
+        "image",
+        "modal"
+      ]
+    },
+    "color-border": {
+      "group": "border",
+      "usage": "默认边框别名（= border-2）",
+      "when": "新代码优先写 --color-border-2 明确档位",
+      "never": "与 border-2 同值；不要发明 border-0/border-5 档位",
+      "aliases": [
+        "边框"
+      ],
+      "consumers": []
+    },
+    "color-data-1": {
+      "group": "data",
+      "usage": "图表/数据可视化配色序列第 1 色（多色板轮询编排）",
+      "when": "折线/柱状/饼图系列色、状态图例，按序取色",
+      "never": "不得用于非数据可视化的界面装饰；超过序列长度需设计师补色板",
+      "aliases": [
+        "图表配色",
+        "数据色"
+      ],
+      "consumers": []
+    },
+    "color-data-2": {
+      "group": "data",
+      "usage": "图表/数据可视化配色序列第 2 色（多色板轮询编排）",
+      "when": "折线/柱状/饼图系列色、状态图例，按序取色",
+      "never": "不得用于非数据可视化的界面装饰；超过序列长度需设计师补色板",
+      "aliases": [
+        "图表配色",
+        "数据色"
+      ],
+      "consumers": []
+    },
+    "color-data-3": {
+      "group": "data",
+      "usage": "图表/数据可视化配色序列第 3 色（多色板轮询编排）",
+      "when": "折线/柱状/饼图系列色、状态图例，按序取色",
+      "never": "不得用于非数据可视化的界面装饰；超过序列长度需设计师补色板",
+      "aliases": [
+        "图表配色",
+        "数据色"
+      ],
+      "consumers": []
+    },
+    "color-data-4": {
+      "group": "data",
+      "usage": "图表/数据可视化配色序列第 4 色（多色板轮询编排）",
+      "when": "折线/柱状/饼图系列色、状态图例，按序取色",
+      "never": "不得用于非数据可视化的界面装饰；超过序列长度需设计师补色板",
+      "aliases": [
+        "图表配色",
+        "数据色"
+      ],
+      "consumers": []
+    },
+    "color-data-5": {
+      "group": "data",
+      "usage": "图表/数据可视化配色序列第 5 色（多色板轮询编排）",
+      "when": "折线/柱状/饼图系列色、状态图例，按序取色",
+      "never": "不得用于非数据可视化的界面装饰；超过序列长度需设计师补色板",
+      "aliases": [
+        "图表配色",
+        "数据色"
+      ],
+      "consumers": []
+    },
+    "border-radius-none": {
+      "group": "radius",
+      "usage": "0 圆角：贴边元素、表格单元格",
+      "when": "按尺寸档位就近取档，禁止表外半径值",
+      "never": "不得给按钮/卡片用直角；禁止写 3px/5px/6px 等表外值",
+      "aliases": [
+        "圆角"
+      ],
+      "consumers": []
+    },
+    "border-radius-small": {
+      "group": "radius",
+      "usage": "2px：最小控件（Checkbox 内衬、Tag 描边细节）",
+      "when": "按尺寸档位就近取档，禁止表外半径值",
+      "never": "普通控件勿用（默认档是 medium）；禁止写 3px/5px/6px 等表外值",
+      "aliases": [
+        "圆角"
+      ],
+      "consumers": [
+        "alert",
+        "button",
+        "message",
+        "pagination",
+        "skeleton",
+        "tree"
+      ]
+    },
+    "border-radius-medium": {
+      "group": "radius",
+      "usage": "4px 默认档：按钮、输入框、下拉项、小卡片",
+      "when": "按尺寸档位就近取档，禁止表外半径值",
+      "never": "大容器勿用（升 large）；禁止写 3px/5px/6px 等表外值",
+      "aliases": [
+        "圆角"
+      ],
+      "consumers": [
+        "dropdown",
+        "list",
+        "modal",
+        "notification",
+        "popconfirm",
+        "popover",
+        "radio",
+        "select",
+        "skeleton",
+        "tag",
+        "time-picker",
+        "tooltip",
+        "transfer",
+        "tree-select",
+        "trigger",
+        "upload",
+        "verification-code"
+      ]
+    },
+    "border-radius-large": {
+      "group": "radius",
+      "usage": "8px 大档：卡片、面板、模态内区块、页面阶段区",
+      "when": "按尺寸档位就近取档，禁止表外半径值",
+      "never": "控件级勿用 8px（会显臃肿）；禁止写 3px/5px/6px 等表外值",
+      "aliases": [
+        "圆角"
+      ],
+      "consumers": [
+        "statistic",
+        "tabs"
+      ]
+    },
+    "border-radius-xl": {
+      "group": "radius",
+      "usage": "12px 高档：Modal 面板等大容器",
+      "when": "按尺寸档位就近取档，禁止表外半径值",
+      "never": "仅限大容器；不得用于普通输入/按钮；禁止写 3px/5px/6px 等表外值",
+      "aliases": [
+        "圆角"
+      ],
+      "consumers": []
+    },
+    "border-radius-circle": {
+      "group": "radius",
+      "usage": "50% 圆形：头像、状态圆点、圆形图标按钮",
+      "when": "按尺寸档位就近取档，禁止表外半径值",
+      "never": "方形内容勿裁圆；禁止写 3px/5px/6px 等表外值",
+      "aliases": [
+        "圆角"
+      ],
+      "consumers": [
+        "back-top",
+        "slider",
+        "switch"
+      ]
+    },
+    "radius-sm": {
+      "group": "radius",
+      "usage": "兼容别名 = border-radius-small（2px）",
+      "when": "存量代码可读；新代码写全称",
+      "never": "不得再指向其他档位（历史错位已修正）",
+      "aliases": [
+        "小圆角"
+      ],
+      "consumers": []
+    },
+    "radius-md": {
+      "group": "radius",
+      "usage": "兼容别名 = border-radius-medium（4px）",
+      "when": "存量代码可读；新代码写全称",
+      "never": "不得再指向其他档位（历史错位已修正）",
+      "aliases": [
+        "中圆角"
+      ],
+      "consumers": []
+    },
+    "shadow-none": {
+      "group": "shadow",
+      "usage": "无投影",
+      "when": "取消投影的显式声明",
+      "never": "不用 transparent 伪造",
+      "aliases": [],
+      "consumers": []
+    },
+    "shadow-special": {
+      "group": "shadow",
+      "usage": "1px 特殊微描影（贴合边界的极轻抬起）",
+      "when": "特殊设计稿实测场景",
+      "never": "常规浮层勿用（就近 1/2/3-down）",
+      "aliases": [],
+      "consumers": []
+    },
+    "shadow1-center": {
+      "group": "shadow",
+      "usage": "轻投影·center方向（0 0 5/10/20px 黑 10% 的第 1 档）",
+      "when": "静态浮边、微抬起（tabs 条、贴边卡片候选）；按浮层运动/遮挡方向选朝向",
+      "never": "不得混档（弹层必须 3-down）；不得自写 box-shadow 值",
+      "aliases": [
+        "投影",
+        "阴影"
+      ],
+      "consumers": []
+    },
+    "shadow1-up": {
+      "group": "shadow",
+      "usage": "轻投影·up方向（0 0 5/10/20px 黑 10% 的第 1 档）",
+      "when": "静态浮边、微抬起（tabs 条、贴边卡片候选）；按浮层运动/遮挡方向选朝向",
+      "never": "不得混档（弹层必须 3-down）；不得自写 box-shadow 值",
+      "aliases": [
+        "投影",
+        "阴影"
+      ],
+      "consumers": []
+    },
+    "shadow1-down": {
+      "group": "shadow",
+      "usage": "轻投影·down方向（0 0 5/10/20px 黑 10% 的第 1 档）",
+      "when": "静态浮边、微抬起（tabs 条、贴边卡片候选）；按浮层运动/遮挡方向选朝向",
+      "never": "不得混档（弹层必须 3-down）；不得自写 box-shadow 值",
+      "aliases": [
+        "投影",
+        "阴影",
+        "浮层投影"
+      ],
+      "consumers": [
+        "card"
+      ]
+    },
+    "shadow1-left": {
+      "group": "shadow",
+      "usage": "轻投影·left方向（0 0 5/10/20px 黑 10% 的第 1 档）",
+      "when": "静态浮边、微抬起（tabs 条、贴边卡片候选）；按浮层运动/遮挡方向选朝向",
+      "never": "不得混档（弹层必须 3-down）；不得自写 box-shadow 值",
+      "aliases": [
+        "投影",
+        "阴影"
+      ],
+      "consumers": []
+    },
+    "shadow1-right": {
+      "group": "shadow",
+      "usage": "轻投影·right方向（0 0 5/10/20px 黑 10% 的第 1 档）",
+      "when": "静态浮边、微抬起（tabs 条、贴边卡片候选）；按浮层运动/遮挡方向选朝向",
+      "never": "不得混档（弹层必须 3-down）；不得自写 box-shadow 值",
+      "aliases": [
+        "投影",
+        "阴影"
+      ],
+      "consumers": []
+    },
+    "shadow2-center": {
+      "group": "shadow",
+      "usage": "中投影·center方向（0 0 5/10/20px 黑 10% 的第 2 档）",
+      "when": "下拉浮层（Select/Dropdown/Popover/Cascader 面板）与 hover 卡片；按浮层运动/遮挡方向选朝向",
+      "never": "不得混档（弹层必须 3-down）；不得自写 box-shadow 值",
+      "aliases": [
+        "投影",
+        "阴影"
+      ],
+      "consumers": []
+    },
+    "shadow2-up": {
+      "group": "shadow",
+      "usage": "中投影·up方向（0 0 5/10/20px 黑 10% 的第 2 档）",
+      "when": "下拉浮层（Select/Dropdown/Popover/Cascader 面板）与 hover 卡片；按浮层运动/遮挡方向选朝向",
+      "never": "不得混档（弹层必须 3-down）；不得自写 box-shadow 值",
+      "aliases": [
+        "投影",
+        "阴影"
+      ],
+      "consumers": []
+    },
+    "shadow2-down": {
+      "group": "shadow",
+      "usage": "中投影·down方向（0 0 5/10/20px 黑 10% 的第 2 档）",
+      "when": "下拉浮层（Select/Dropdown/Popover/Cascader 面板）与 hover 卡片；按浮层运动/遮挡方向选朝向",
+      "never": "不得混档（弹层必须 3-down）；不得自写 box-shadow 值",
+      "aliases": [
+        "投影",
+        "阴影",
+        "浮层投影"
+      ],
+      "consumers": [
+        "auto-complete",
+        "breadcrumb",
+        "card",
+        "cascader",
+        "color-picker",
+        "date-picker",
+        "dropdown",
+        "mentions",
+        "message",
+        "popconfirm",
+        "time-picker",
+        "tree-select",
+        "trigger"
+      ]
+    },
+    "shadow2-left": {
+      "group": "shadow",
+      "usage": "中投影·left方向（0 0 5/10/20px 黑 10% 的第 2 档）",
+      "when": "下拉浮层（Select/Dropdown/Popover/Cascader 面板）与 hover 卡片；按浮层运动/遮挡方向选朝向",
+      "never": "不得混档（弹层必须 3-down）；不得自写 box-shadow 值",
+      "aliases": [
+        "投影",
+        "阴影"
+      ],
+      "consumers": []
+    },
+    "shadow2-right": {
+      "group": "shadow",
+      "usage": "中投影·right方向（0 0 5/10/20px 黑 10% 的第 2 档）",
+      "when": "下拉浮层（Select/Dropdown/Popover/Cascader 面板）与 hover 卡片；按浮层运动/遮挡方向选朝向",
+      "never": "不得混档（弹层必须 3-down）；不得自写 box-shadow 值",
+      "aliases": [
+        "投影",
+        "阴影"
+      ],
+      "consumers": []
+    },
+    "shadow3-center": {
+      "group": "shadow",
+      "usage": "重投影·center方向（0 0 5/10/20px 黑 10% 的第 3 档）",
+      "when": "Modal / Drawer / Notification / 弹出菜单等最高层浮体；按浮层运动/遮挡方向选朝向",
+      "never": "不得混档（弹层必须 3-down）；不得自写 box-shadow 值",
+      "aliases": [
+        "投影",
+        "阴影"
+      ],
+      "consumers": []
+    },
+    "shadow3-up": {
+      "group": "shadow",
+      "usage": "重投影·up方向（0 0 5/10/20px 黑 10% 的第 3 档）",
+      "when": "Modal / Drawer / Notification / 弹出菜单等最高层浮体；按浮层运动/遮挡方向选朝向",
+      "never": "不得混档（弹层必须 3-down）；不得自写 box-shadow 值",
+      "aliases": [
+        "投影",
+        "阴影"
+      ],
+      "consumers": []
+    },
+    "shadow3-down": {
+      "group": "shadow",
+      "usage": "重投影·down方向（0 0 5/10/20px 黑 10% 的第 3 档）",
+      "when": "Modal / Drawer / Notification / 弹出菜单等最高层浮体；按浮层运动/遮挡方向选朝向",
+      "never": "不得混档（弹层必须 3-down）；不得自写 box-shadow 值",
+      "aliases": [
+        "投影",
+        "阴影",
+        "浮层投影"
+      ],
+      "consumers": [
+        "drawer",
+        "modal",
+        "notification",
+        "popover",
+        "select"
+      ]
+    },
+    "shadow3-left": {
+      "group": "shadow",
+      "usage": "重投影·left方向（0 0 5/10/20px 黑 10% 的第 3 档）",
+      "when": "Modal / Drawer / Notification / 弹出菜单等最高层浮体；按浮层运动/遮挡方向选朝向",
+      "never": "不得混档（弹层必须 3-down）；不得自写 box-shadow 值",
+      "aliases": [
+        "投影",
+        "阴影"
+      ],
+      "consumers": []
+    },
+    "shadow3-right": {
+      "group": "shadow",
+      "usage": "重投影·right方向（0 0 5/10/20px 黑 10% 的第 3 档）",
+      "when": "Modal / Drawer / Notification / 弹出菜单等最高层浮体；按浮层运动/遮挡方向选朝向",
+      "never": "不得混档（弹层必须 3-down）；不得自写 box-shadow 值",
+      "aliases": [
+        "投影",
+        "阴影"
+      ],
+      "consumers": []
+    },
+    "avatar-bg-1": {
+      "group": "component",
+      "usage": "字符/成员头像底色第 1 号（按成员序号取模循环分配）",
+      "when": "成员头像、协作者列表、责任人圆形字符底",
+      "never": "前景统一 --color-white；不得自造头像配色",
+      "aliases": [
+        "头像底色",
+        "成员色"
+      ],
+      "consumers": []
+    },
+    "avatar-bg-2": {
+      "group": "component",
+      "usage": "字符/成员头像底色第 2 号（按成员序号取模循环分配）",
+      "when": "成员头像、协作者列表、责任人圆形字符底",
+      "never": "前景统一 --color-white；不得自造头像配色",
+      "aliases": [
+        "头像底色",
+        "成员色"
+      ],
+      "consumers": []
+    },
+    "avatar-bg-3": {
+      "group": "component",
+      "usage": "字符/成员头像底色第 3 号（按成员序号取模循环分配）",
+      "when": "成员头像、协作者列表、责任人圆形字符底",
+      "never": "前景统一 --color-white；不得自造头像配色",
+      "aliases": [
+        "头像底色",
+        "成员色"
+      ],
+      "consumers": []
+    },
+    "avatar-bg-4": {
+      "group": "component",
+      "usage": "字符/成员头像底色第 4 号（按成员序号取模循环分配）",
+      "when": "成员头像、协作者列表、责任人圆形字符底",
+      "never": "前景统一 --color-white；不得自造头像配色",
+      "aliases": [
+        "头像底色",
+        "成员色"
+      ],
+      "consumers": []
+    },
+    "avatar-bg-5": {
+      "group": "component",
+      "usage": "字符/成员头像底色第 5 号（按成员序号取模循环分配）",
+      "when": "成员头像、协作者列表、责任人圆形字符底",
+      "never": "前景统一 --color-white；不得自造头像配色",
+      "aliases": [
+        "头像底色",
+        "成员色"
+      ],
+      "consumers": []
+    },
+    "avatar-bg-6": {
+      "group": "component",
+      "usage": "字符/成员头像底色第 6 号（按成员序号取模循环分配）",
+      "when": "成员头像、协作者列表、责任人圆形字符底",
+      "never": "前景统一 --color-white；不得自造头像配色",
+      "aliases": [
+        "头像底色",
+        "成员色"
+      ],
+      "consumers": []
+    },
+    "avatar-bg-7": {
+      "group": "component",
+      "usage": "字符/成员头像底色第 7 号（按成员序号取模循环分配）",
+      "when": "成员头像、协作者列表、责任人圆形字符底",
+      "never": "前景统一 --color-white；不得自造头像配色",
+      "aliases": [
+        "头像底色",
+        "成员色"
+      ],
+      "consumers": []
+    },
+    "scrollbar-size": {
+      "group": "component",
+      "usage": "细滚动条宽度（overlay 风格 6px）",
+      "when": "自定义滚动容器（浮窗内列表）",
+      "never": "全局默认走 colors_and_type.css 的 scrollbar 规则，勿重复实现",
+      "aliases": [
+        "滚动条宽"
+      ],
+      "consumers": []
+    },
+    "scrollbar-thumb-bg": {
+      "group": "component",
+      "usage": "滚动条滑块底色",
+      "when": "同上",
+      "never": "不得改透明度制造“更明显”的滚动条",
+      "aliases": [
+        "滚动条滑块"
+      ],
+      "consumers": []
+    },
+    "scrollbar-thumb-bg-hover": {
+      "group": "component",
+      "usage": "滚动条滑块 hover 底色",
+      "when": "同上",
+      "never": "active 态加深由全局规则处理（rgba .32）",
+      "aliases": [],
+      "consumers": []
+    },
+    "spacing-1": {
+      "group": "spacing",
+      "usage": "间距档位 1：2px 步进体系第 1 档",
+      "when": "图标与文字的最小间距（值为 2px×1，复述于此仅为对账）",
+      "never": "禁止非档位魔法数；就近取档而非相加组合",
+      "aliases": [
+        "间距",
+        "最小间距"
+      ],
+      "consumers": [
+        "space"
+      ]
+    },
+    "spacing-2": {
+      "group": "spacing",
+      "usage": "间距档位 2：2px 步进体系第 2 档",
+      "when": "紧凑间隙：label 与输入框、图标按钮内边距（值为 2px×2，复述于此仅为对账）",
+      "never": "禁止非档位魔法数；就近取档而非相加组合",
+      "aliases": [
+        "间距",
+        "gap",
+        "padding",
+        "margin"
+      ],
+      "consumers": [
+        "divider",
+        "space"
+      ]
+    },
+    "spacing-3": {
+      "group": "spacing",
+      "usage": "间距档位 3：2px 步进体系第 3 档",
+      "when": "Tag/Badge 内边距、小控件高度补偿（值为 2px×3，复述于此仅为对账）",
+      "never": "禁止非档位魔法数；就近取档而非相加组合",
+      "aliases": [
+        "间距",
+        "gap",
+        "padding",
+        "margin"
+      ],
+      "consumers": [
+        "spin"
+      ]
+    },
+    "spacing-4": {
+      "group": "spacing",
+      "usage": "间距档位 4（8px）：默认间隙——主按钮左右内边距、表单项纵向间距、卡片区块间距离",
+      "when": "8px 默认档：按钮内边距、表单纵向堆叠、工具栏间隙",
+      "never": "禁止非档位魔法数；就近取档而非相加组合",
+      "aliases": [
+        "间距",
+        "gap",
+        "padding",
+        "margin"
+      ],
+      "consumers": [
+        "space"
+      ]
+    },
+    "spacing-5": {
+      "group": "spacing",
+      "usage": "间距档位 5：2px 步进体系第 5 档",
+      "when": "组件内中等留白（如 checkbox 组行距）（值为 2px×5，复述于此仅为对账）",
+      "never": "禁止非档位魔法数；就近取档而非相加组合",
+      "aliases": [
+        "间距",
+        "gap",
+        "padding",
+        "margin"
+      ],
+      "consumers": []
+    },
+    "spacing-6": {
+      "group": "spacing",
+      "usage": "间距档位 6：2px 步进体系第 6 档",
+      "when": "表单 label-控件间距、卡片内小 padding（值为 2px×6，复述于此仅为对账）",
+      "never": "禁止非档位魔法数；就近取档而非相加组合",
+      "aliases": [
+        "间距",
+        "gap",
+        "padding",
+        "margin"
+      ],
+      "consumers": [
+        "drawer",
+        "space"
+      ]
+    },
+    "spacing-7": {
+      "group": "spacing",
+      "usage": "间距档位 7：2px 步进体系第 7 档",
+      "when": "区块级 padding：卡片内边距、表格单元格的宽松态（值为 2px×7，复述于此仅为对账）",
+      "never": "禁止非档位魔法数；就近取档而非相加组合",
+      "aliases": [
+        "间距",
+        "gap",
+        "padding",
+        "margin"
+      ],
+      "consumers": [
+        "alert",
+        "drawer",
+        "statistic"
+      ]
+    },
+    "spacing-8": {
+      "group": "spacing",
+      "usage": "间距档位 8：2px 步进体系第 8 档",
+      "when": "卡片/面板内边距（值为 2px×8，复述于此仅为对账）",
+      "never": "禁止非档位魔法数；就近取档而非相加组合",
+      "aliases": [
+        "间距",
+        "gap",
+        "padding",
+        "margin"
+      ],
+      "consumers": [
+        "modal"
+      ]
+    },
+    "spacing-9": {
+      "group": "spacing",
+      "usage": "间距档位 9：2px 步进体系第 9 档",
+      "when": "页面级区块间距、Modal 内边距（值为 2px×9，复述于此仅为对账）",
+      "never": "禁止非档位魔法数；就近取档而非相加组合",
+      "aliases": [
+        "间距",
+        "gap",
+        "padding",
+        "margin"
+      ],
+      "consumers": [
+        "back-top",
+        "modal",
+        "result"
+      ]
+    },
+    "spacing-10": {
+      "group": "spacing",
+      "usage": "间距档位 10：2px 步进体系第 10 档",
+      "when": "大区块分隔、空态上下留白（值为 2px×10，复述于此仅为对账）",
+      "never": "禁止非档位魔法数；就近取档而非相加组合",
+      "aliases": [
+        "间距",
+        "gap",
+        "padding",
+        "margin"
+      ],
+      "consumers": [
+        "result"
+      ]
+    },
+    "spacing-11": {
+      "group": "spacing",
+      "usage": "间距档位 11：2px 步进体系第 11 档",
+      "when": "较大展示区留白（值为 2px×11，复述于此仅为对账）",
+      "never": "禁止非档位魔法数；就近取档而非相加组合",
+      "aliases": [
+        "间距",
+        "gap",
+        "padding",
+        "margin"
+      ],
+      "consumers": []
+    },
+    "spacing-12": {
+      "group": "spacing",
+      "usage": "间距档位 12：2px 步进体系第 12 档",
+      "when": "页面主区块间距离（值为 2px×12，复述于此仅为对账）",
+      "never": "禁止非档位魔法数；就近取档而非相加组合",
+      "aliases": [
+        "间距",
+        "gap",
+        "padding",
+        "margin"
+      ],
+      "consumers": []
+    },
+    "spacing-13": {
+      "group": "spacing",
+      "usage": "间距档位 13：2px 步进体系第 13 档",
+      "when": "Result/Empty 图文间距（值为 2px×13，复述于此仅为对账）",
+      "never": "禁止非档位魔法数；就近取档而非相加组合",
+      "aliases": [
+        "间距",
+        "gap",
+        "padding",
+        "margin"
+      ],
+      "consumers": []
+    },
+    "spacing-14": {
+      "group": "spacing",
+      "usage": "间距档位 14：2px 步进体系第 14 档",
+      "when": "大留白展示区（值为 2px×14，复述于此仅为对账）",
+      "never": "禁止非档位魔法数；就近取档而非相加组合",
+      "aliases": [
+        "间距",
+        "gap",
+        "padding",
+        "margin"
+      ],
+      "consumers": []
+    },
+    "spacing-15": {
+      "group": "spacing",
+      "usage": "间距档位 15：2px 步进体系第 15 档",
+      "when": "超大展示区上下留白（值为 2px×15，复述于此仅为对账）",
+      "never": "禁止非档位魔法数；就近取档而非相加组合",
+      "aliases": [
+        "间距",
+        "gap",
+        "padding",
+        "margin"
+      ],
+      "consumers": []
+    },
+    "spacing-16": {
+      "group": "spacing",
+      "usage": "间距档位 16：2px 步进体系第 16 档",
+      "when": "整屏模块间距（值为 2px×16，复述于此仅为对账）",
+      "never": "禁止非档位魔法数；就近取档而非相加组合",
+      "aliases": [
+        "间距",
+        "gap",
+        "padding",
+        "margin"
+      ],
+      "consumers": []
+    },
+    "spacing-17": {
+      "group": "spacing",
+      "usage": "间距档位 17：2px 步进体系第 17 档",
+      "when": "超大模块间距（值为 2px×17，复述于此仅为对账）",
+      "never": "禁止非档位魔法数；就近取档而非相加组合",
+      "aliases": [
+        "间距",
+        "gap",
+        "padding",
+        "margin"
+      ],
+      "consumers": []
+    },
+    "spacing-18": {
+      "group": "spacing",
+      "usage": "间距档位 18：2px 步进体系第 18 档",
+      "when": "落地页级留白（值为 2px×18，复述于此仅为对账）",
+      "never": "禁止非档位魔法数；就近取档而非相加组合",
+      "aliases": [
+        "间距",
+        "gap",
+        "padding",
+        "margin"
+      ],
+      "consumers": []
+    },
+    "spacing-19": {
+      "group": "spacing",
+      "usage": "间距档位 19：2px 步进体系第 19 档",
+      "when": "落地页级留白微调档（值为 2px×19，复述于此仅为对账）",
+      "never": "禁止非档位魔法数；就近取档而非相加组合",
+      "aliases": [
+        "间距",
+        "gap",
+        "padding",
+        "margin"
+      ],
+      "consumers": []
+    },
+    "spacing-20": {
+      "group": "spacing",
+      "usage": "间距档位 20：2px 步进体系第 20 档",
+      "when": "大屏展示留白（值为 2px×20，复述于此仅为对账）",
+      "never": "禁止非档位魔法数；就近取档而非相加组合",
+      "aliases": [
+        "间距",
+        "gap",
+        "padding",
+        "margin"
+      ],
+      "consumers": []
+    },
+    "spacing-21": {
+      "group": "spacing",
+      "usage": "间距档位 21：2px 步进体系第 21 档",
+      "when": "大屏展示留白（值为 2px×21，复述于此仅为对账）",
+      "never": "禁止非档位魔法数；就近取档而非相加组合",
+      "aliases": [
+        "间距",
+        "gap",
+        "padding",
+        "margin"
+      ],
+      "consumers": []
+    },
+    "spacing-22": {
+      "group": "spacing",
+      "usage": "间距档位 22：2px 步进体系第 22 档",
+      "when": "最大档留白（营销页/首屏）（值为 2px×22，复述于此仅为对账）",
+      "never": "禁止非档位魔法数；就近取档而非相加组合",
+      "aliases": [
+        "间距",
+        "gap",
+        "padding",
+        "margin"
+      ],
+      "consumers": []
+    },
+    "font-size-display-3": {
+      "group": "font",
+      "usage": "56px 特大展示字",
+      "when": "数据大屏核心数字",
+      "never": "普通中后台页面用不到，勿为“大气”滥用",
+      "aliases": [
+        "展示字号",
+        "大数字"
+      ],
+      "consumers": []
+    },
+    "font-size-display-2": {
+      "group": "font",
+      "usage": "48px 大展示字",
+      "when": "大屏标题、Result 大数字",
+      "never": "同上",
+      "aliases": [
+        "展示字号",
+        "大数字"
+      ],
+      "consumers": []
+    },
+    "font-size-display-1": {
+      "group": "font",
+      "usage": "36px 展示字",
+      "when": "欢迎页/结果页大标题",
+      "never": "页面常规标题用 title 系列",
+      "aliases": [
+        "展示字号",
+        "大数字"
+      ],
+      "consumers": []
+    },
+    "font-size-title-3": {
+      "group": "font",
+      "usage": "24px 一级标题",
+      "when": "页面主标题（少用）、模块级大标",
+      "never": "不得用作正文放大",
+      "aliases": [
+        "标题字号"
+      ],
+      "consumers": [
+        "typography"
+      ]
+    },
+    "font-size-title-2": {
+      "group": "font",
+      "usage": "20px 标题",
+      "when": "页面标题（PageHeader）、分区标题",
+      "never": "卡片内标题降为 title-1",
+      "aliases": [
+        "标题字号"
+      ],
+      "consumers": [
+        "page-header",
+        "typography"
+      ]
+    },
+    "font-size-title-1": {
+      "group": "font",
+      "usage": "16px 小标题",
+      "when": "卡片标题、表单分组标题",
+      "never": "正文不得升 16px 以示“重要”",
+      "aliases": [
+        "标题字号"
+      ],
+      "consumers": [
+        "alert",
+        "drawer",
+        "modal",
+        "statistic",
+        "typography"
+      ]
+    },
+    "font-size-body-3": {
+      "group": "font",
+      "usage": "14px 正文基准",
+      "when": "全局默认字号：正文、表格、表单控件",
+      "never": "中后台不得整体改基准",
+      "aliases": [
+        "正文字号"
+      ],
+      "consumers": [
+        "alert",
+        "list",
+        "modal",
+        "result",
+        "spin",
+        "table",
+        "typography"
+      ]
+    },
+    "font-size-body-2": {
+      "group": "font",
+      "usage": "13px 次级正文",
+      "when": "密集表格、辅助说明（谨慎使用）",
+      "never": "不得用于长段落",
+      "aliases": [
+        "正文字号"
+      ],
+      "consumers": [
+        "typography"
+      ]
+    },
+    "font-size-body-1": {
+      "group": "font",
+      "usage": "12px 辅助文字",
+      "when": "说明、时间戳、图注",
+      "never": "不得低于 12px",
+      "aliases": [
+        "正文字号"
+      ],
+      "consumers": [
+        "back-top",
+        "typography"
+      ]
+    },
+    "font-size-caption": {
+      "group": "font",
+      "usage": "12px 注释",
+      "when": "caption 脚注",
+      "never": "不得低于 12px",
+      "aliases": [
+        "字号",
+        "字体"
+      ],
+      "consumers": []
+    },
+    "font-size-body": {
+      "group": "font",
+      "usage": "14px 基准别名",
+      "when": "声明基准处",
+      "never": "与 body-3 同值；新代码优先 body-3 明确档位",
+      "aliases": [
+        "字号",
+        "字体"
+      ],
+      "consumers": []
+    },
+    "line-height-base": {
+      "group": "font",
+      "usage": "基准行高 1.5715",
+      "when": "正文默认行高",
+      "never": "展示型大字用 .type-* 工具类的收紧行高，不手写 1.2",
+      "aliases": [
+        "字号",
+        "字体"
+      ],
+      "consumers": []
+    },
+    "font-family": {
+      "group": "font",
+      "usage": "全局字体族栈（系统字体栈 · 无 Web Font）",
+      "when": "正文",
+      "never": "不得局部另起字体族；回退栈勿删",
+      "aliases": [
+        "字号",
+        "字体"
+      ],
+      "consumers": []
+    },
+    "code-family": {
+      "group": "font",
+      "usage": "等宽字体栈（Consolas/Menlo）",
+      "when": "代码块、编号、版本号",
+      "never": "不得用于普通正文",
+      "aliases": [
+        "字号",
+        "字体"
+      ],
+      "consumers": []
+    },
+    "transition-duration-1": {
+      "group": "motion",
+      "usage": "0.1s 微过渡",
+      "when": "hover/active 颜色切换、小状态反馈；默认曲线 standard",
+      "never": "不得用于出入场（太急）；不得写毫秒魔法数",
+      "aliases": [
+        "动效时长",
+        "transition"
+      ],
+      "consumers": [
+        "button",
+        "checkbox",
+        "input-number",
+        "link",
+        "typography"
+      ]
+    },
+    "transition-duration-2": {
+      "group": "motion",
+      "usage": "0.2s 短过渡",
+      "when": "展开收起、折叠面板、tab 滑块；默认曲线 standard",
+      "never": "不得用于弹层主入场；不得写毫秒魔法数",
+      "aliases": [
+        "动效时长",
+        "transition"
+      ],
+      "consumers": [
+        "auto-complete",
+        "back-top",
+        "cascader",
+        "color-picker",
+        "date-picker",
+        "form",
+        "input-tag",
+        "input",
+        "mentions",
+        "trigger"
+      ]
+    },
+    "transition-duration-3": {
+      "group": "motion",
+      "usage": "0.3s 中过渡",
+      "when": "抽屉、Modal 出入场；默认曲线 standard",
+      "never": "不得用于微反馈（拖沓）；不得写毫秒魔法数",
+      "aliases": [
+        "动效时长",
+        "transition"
+      ],
+      "consumers": []
+    },
+    "transition-duration-4": {
+      "group": "motion",
+      "usage": "0.4s 长过渡",
+      "when": "大面积位移、页面级转场；默认曲线 standard",
+      "never": "普通组件勿用；不得写毫秒魔法数",
+      "aliases": [
+        "动效时长",
+        "transition"
+      ],
+      "consumers": []
+    },
+    "transition-duration-5": {
+      "group": "motion",
+      "usage": "0.5s 最长过渡",
+      "when": "特殊展示动效；默认曲线 standard",
+      "never": "常规交互禁用；不得写毫秒魔法数",
+      "aliases": [
+        "动效时长",
+        "transition"
+      ],
+      "consumers": []
+    },
+    "transition-timing-function-linear": {
+      "group": "motion",
+      "usage": "匀速曲线",
+      "when": "进度条循环、加载指示",
+      "never": "出入场勿用 linear（机械感）",
+      "aliases": [
+        "缓动",
+        "easing"
+      ],
+      "consumers": []
+    },
+    "transition-timing-function-standard": {
+      "group": "motion",
+      "usage": "标准曲线（默认）",
+      "when": "绝大多数过渡",
+      "never": "不确定就用它",
+      "aliases": [
+        "缓动",
+        "easing"
+      ],
+      "consumers": [
+        "auto-complete",
+        "cascader",
+        "checkbox",
+        "color-picker",
+        "date-picker",
+        "form",
+        "input-number",
+        "input-tag",
+        "input",
+        "mentions"
+      ]
+    },
+    "transition-timing-function-overshoot": {
+      "group": "motion",
+      "usage": "过冲曲线",
+      "when": "需要轻微冲出的到位动作",
+      "never": "文字色变化勿用",
+      "aliases": [
+        "缓动",
+        "easing"
+      ],
+      "consumers": []
+    },
+    "transition-timing-function-spring": {
+      "group": "motion",
+      "usage": "弹性曲线（过冲≈10%）",
+      "when": "弹层/浮层显示进入",
+      "never": "关闭退出不使用 spring",
+      "aliases": [
+        "缓动",
+        "easing"
+      ],
+      "consumers": []
+    },
+    "transition-timing-function-decelerate": {
+      "group": "motion",
+      "usage": "减速曲线（进场）",
+      "when": "元素进入视野",
+      "never": "退场勿用",
+      "aliases": [
+        "缓动",
+        "easing"
+      ],
+      "consumers": []
+    },
+    "transition-timing-function-accelerate": {
+      "group": "motion",
+      "usage": "加速曲线（退场）",
+      "when": "元素离开视野",
+      "never": "进场勿用",
+      "aliases": [
+        "缓动",
+        "easing"
+      ],
+      "consumers": []
+    },
+    "z-index-affix": {
+      "group": "z",
+      "usage": "层级档位（999）",
+      "when": "Affix 吸顶/吸边元素",
+      "never": "不得高于弹层；禁止裸写 z-index 数字",
+      "aliases": [
+        "层级",
+        "z-index"
+      ],
+      "consumers": [
+        "affix",
+        "anchor"
+      ]
+    },
+    "z-index-popup": {
+      "group": "z",
+      "usage": "层级档位（1000）",
+      "when": "Dropdown/Popover/Tooltip/Select 面板",
+      "never": "同层多个浮层按 DOM 顺序叠放；禁止裸写 z-index 数字",
+      "aliases": [
+        "层级",
+        "z-index"
+      ],
+      "consumers": [
+        "dropdown",
+        "popover",
+        "select",
+        "time-picker",
+        "tooltip",
+        "tree-select",
+        "trigger"
+      ]
+    },
+    "z-index-drawer": {
+      "group": "z",
+      "usage": "层级档位（1001）",
+      "when": "Drawer 抽屉",
+      "never": "不得低于 modal 语义；禁止裸写 z-index 数字",
+      "aliases": [
+        "层级",
+        "z-index"
+      ],
+      "consumers": [
+        "drawer"
+      ]
+    },
+    "z-index-modal": {
+      "group": "z",
+      "usage": "层级档位（1001）",
+      "when": "Modal 对话框",
+      "never": "与 drawer 同层互斥出现；禁止裸写 z-index 数字",
+      "aliases": [
+        "层级",
+        "z-index"
+      ],
+      "consumers": [
+        "modal"
+      ]
+    },
+    "z-index-message": {
+      "group": "z",
+      "usage": "层级档位（1003）",
+      "when": "Message 全局轻提示",
+      "never": "高于一切业务弹层；禁止裸写 z-index 数字",
+      "aliases": [
+        "层级",
+        "z-index"
+      ],
+      "consumers": [
+        "message"
+      ]
+    },
+    "z-index-notification": {
+      "group": "z",
+      "usage": "层级档位（1003）",
+      "when": "Notification 通知卡片",
+      "never": "同上；禁止裸写 z-index 数字",
+      "aliases": [
+        "层级",
+        "z-index"
+      ],
+      "consumers": [
+        "notification"
+      ]
+    },
+    "z-index-image-preview": {
+      "group": "z",
+      "usage": "层级档位（1001）",
+      "when": "图片预览层",
+      "never": "按遮罩上浮体处理；禁止裸写 z-index 数字",
+      "aliases": [
+        "层级",
+        "z-index"
+      ],
+      "consumers": []
+    }
+  }
+}

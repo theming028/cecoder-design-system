@@ -1,0 +1,96 @@
+{
+ "do_not_edit": true,
+ "generated_by": "scripts/gen-geometry.py",
+ "sources": [
+  "components.css"
+ ],
+ "slug": "upload",
+ "rules": [
+  {
+   "origin": "components.css",
+   "selector": ".cecoder-upload-list-item",
+   "local_vars": null,
+   "geometry": {
+    "height": {
+     "raw": "36px",
+     "computed": "36px"
+    }
+   }
+  },
+  {
+   "origin": "preview:inline-style",
+   "selector": "(各演示实例的 style=\"\"，按出现次数排序)",
+   "observed_inline": {
+    "border-radius": [
+     [
+      "4px",
+      5
+     ],
+     [
+      "2px",
+      1
+     ]
+    ],
+    "font-size": [
+     [
+      "14px",
+      6
+     ],
+     [
+      "12px",
+      6
+     ]
+    ],
+    "gap": [
+     [
+      "10px",
+      3
+     ],
+     [
+      "8px",
+      2
+     ]
+    ],
+    "height": [
+     [
+      "4px",
+      1
+     ],
+     [
+      "100%",
+      1
+     ]
+    ],
+    "padding": [
+     [
+      "0 12px",
+      3
+     ],
+     [
+      "20px 32px",
+      1
+     ],
+     [
+      "40px 20px",
+      1
+     ]
+    ],
+    "width": [
+     [
+      "100%",
+      2
+     ],
+     [
+      "100px",
+      1
+     ],
+     [
+      "60%",
+      1
+     ]
+    ]
+   },
+   "geometry": {}
+  }
+ ]
+}

@@ -1,0 +1,70 @@
+{
+  "component": "Link",
+  "aliases": [
+    "链接",
+    "超链接",
+    "跳转文字"
+  ],
+  "purpose": "以文本形式承载跳转意图，前往另一个页面、外部地址或页面内锚点。",
+  "use_when": [
+    "跳转到详情页、列表页或外部站点",
+    "表格内跳转到当前行的详情",
+    "正文中引用其他页面或文档",
+    "跳转到页面内某个锚点位置"
+  ],
+  "do_not_use_when": [
+    {
+      "condition": "触发一个动作而非跳转（保存/删除/提交）",
+      "instead": "Button 的 text 变体"
+    },
+    {
+      "condition": "需要在同一区域做多个层级的操作",
+      "instead": "Dropdown 收纳次级操作"
+    },
+    {
+      "condition": "内容是一段可复制的地址文本",
+      "instead": "Typography 的可复制文本"
+    },
+    {
+      "condition": "表单内的提交行为",
+      "instead": "Button 的 primary 变体"
+    }
+  ],
+  "states": [
+    "default",
+    "hover",
+    "active",
+    "focus",
+    "disabled"
+  ],
+  "variants": {
+    "hierarchy": [
+      "default",
+      "with-icon",
+      "hoverable-off"
+    ]
+  },
+  "rules": [
+    "外链必须加 target=\"_blank\" 与 rel=\"noopener noreferrer\"",
+    "禁用态保留可读文字，不隐藏链接",
+    "链接文案必须描述目的地，禁止\"点击这里\"",
+    "同段落内链接不超过 3 个，避免跳转分叉"
+  ],
+  "pairs_with": [
+    "Breadcrumb: 各级层级用 Link，当前页用纯文本",
+    "Table: 首列名称用 Link 跳详情",
+    "Typography: 正文内联 Link，行高与正文一致",
+    "Menu: 菜单项导航语义优先用 Menu 而非 Link 堆叠"
+  ],
+  "decision_priority": [
+    "若触发动作 → Button 优先于 Link",
+    "若为页内导航结构 → Menu/Breadcrumb 优先于散落 Link",
+    "若目标不可达（无权限）→ 禁用并说明原因，不隐藏"
+  ],
+  "anti_patterns": [
+    "用 Link 挂 click 做提交动作",
+    "链接文案\"点击这里\"\"更多\"缺乏目的地信息",
+    "外链不加 rel=\"noopener\"，存在安全风险",
+    "用带下划线的文字冒充 Link 却不能点击"
+  ]
+}

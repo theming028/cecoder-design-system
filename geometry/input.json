@@ -1,0 +1,257 @@
+{
+ "do_not_edit": true,
+ "generated_by": "scripts/gen-geometry.py",
+ "sources": [
+  "components.css"
+ ],
+ "slug": "input",
+ "rules": [
+  {
+   "origin": "components.css",
+   "selector": ".cecoder-input-wrapper",
+   "local_vars": null,
+   "geometry": {
+    "border": {
+     "raw": "1px solid var(--color-border-2)",
+     "computed": "1px solid rgb(229, 229, 229)"
+    },
+    "border-radius": {
+     "raw": "var(--border-radius-medium)",
+     "computed": "4px"
+    },
+    "padding": {
+     "raw": "0 12px",
+     "computed": "0 12px"
+    },
+    "min-width": {
+     "raw": "120px",
+     "computed": "120px"
+    },
+    "height": {
+     "raw": "32px",
+     "computed": "32px"
+    }
+   }
+  },
+  {
+   "origin": "components.css",
+   "selector": ".cecoder-input-wrapper:focus-within",
+   "local_vars": null,
+   "geometry": {
+    "box-shadow": {
+     "raw": "0 0 0 2px var(--color-primary-light-2)",
+     "computed": "0 0 0 2px rgb(218, 228, 254)"
+    }
+   }
+  },
+  {
+   "origin": "components.css",
+   "selector": ".cecoder-input",
+   "local_vars": null,
+   "geometry": {
+    "border": {
+     "raw": "none",
+     "computed": "none"
+    },
+    "height": {
+     "raw": "100%",
+     "computed": "100%"
+    },
+    "min-width": {
+     "raw": "0",
+     "computed": "0"
+    },
+    "font-size": {
+     "raw": "var(--font-size-body-3)",
+     "computed": "14px"
+    },
+    "width": {
+     "raw": "100%",
+     "computed": "100%"
+    }
+   }
+  },
+  {
+   "origin": "components.css",
+   "selector": ".cecoder-input-wrapper[data-size=\"mini\"]",
+   "local_vars": null,
+   "geometry": {
+    "height": {
+     "raw": "24px",
+     "computed": "24px"
+    },
+    "padding": {
+     "raw": "0 8px",
+     "computed": "0 8px"
+    }
+   }
+  },
+  {
+   "origin": "components.css",
+   "selector": ".cecoder-input-wrapper[data-size=\"small\"]",
+   "local_vars": null,
+   "geometry": {
+    "height": {
+     "raw": "28px",
+     "computed": "28px"
+    }
+   }
+  },
+  {
+   "origin": "components.css",
+   "selector": ".cecoder-input-wrapper[data-size=\"medium\"]",
+   "local_vars": null,
+   "geometry": {
+    "height": {
+     "raw": "32px",
+     "computed": "32px"
+    }
+   }
+  },
+  {
+   "origin": "components.css",
+   "selector": ".cecoder-input-wrapper[data-size=\"large\"]",
+   "local_vars": null,
+   "geometry": {
+    "height": {
+     "raw": "36px",
+     "computed": "36px"
+    }
+   }
+  },
+  {
+   "origin": "components.css",
+   "selector": ".cecoder-input-wrapper.cecoder-input-error:focus-within",
+   "local_vars": null,
+   "geometry": {
+    "box-shadow": {
+     "raw": "0 0 0 2px var(--color-danger-light-2)",
+     "computed": "0 0 0 2px rgb(253, 197, 197)"
+    }
+   }
+  },
+  {
+   "origin": "components.css",
+   "selector": ".cecoder-input-wrapper.cecoder-input-disabled",
+   "local_vars": null,
+   "geometry": {
+    "box-shadow": {
+     "raw": "none",
+     "computed": "none"
+    }
+   }
+  },
+  {
+   "origin": "components.css",
+   "selector": ".cecoder-input-prefix, .cecoder-input-suffix",
+   "local_vars": null,
+   "geometry": {
+    "margin-right": {
+     "raw": "8px",
+     "computed": "8px"
+    }
+   }
+  },
+  {
+   "origin": "components.css",
+   "selector": ".cecoder-input-suffix",
+   "local_vars": null,
+   "geometry": {
+    "margin-right": {
+     "raw": "0",
+     "computed": "0"
+    },
+    "margin-left": {
+     "raw": "8px",
+     "computed": "8px"
+    }
+   }
+  },
+  {
+   "origin": "components.css",
+   "selector": ".cecoder-input-clear-btn",
+   "local_vars": null,
+   "geometry": {
+    "border": {
+     "raw": "none",
+     "computed": "none"
+    },
+    "padding": {
+     "raw": "0",
+     "computed": "0"
+    }
+   }
+  },
+  {
+   "origin": "components.css",
+   "selector": ".cecoder-textarea-wrapper",
+   "local_vars": null,
+   "geometry": {
+    "width": {
+     "raw": "100%",
+     "computed": "100%"
+    }
+   }
+  },
+  {
+   "origin": "components.css",
+   "selector": ".cecoder-textarea",
+   "local_vars": null,
+   "geometry": {
+    "width": {
+     "raw": "100%",
+     "computed": "100%"
+    },
+    "border": {
+     "raw": "1px solid var(--color-border-2)",
+     "computed": "1px solid rgb(229, 229, 229)"
+    },
+    "border-radius": {
+     "raw": "var(--border-radius-medium)",
+     "computed": "4px"
+    },
+    "padding": {
+     "raw": "6px 12px",
+     "computed": "6px 12px"
+    },
+    "font-size": {
+     "raw": "var(--font-size-body-3)",
+     "computed": "14px"
+    }
+   }
+  },
+  {
+   "origin": "components.css",
+   "selector": ".cecoder-textarea:focus",
+   "local_vars": null,
+   "geometry": {
+    "box-shadow": {
+     "raw": "0 0 0 2px var(--color-primary-light-2)",
+     "computed": "0 0 0 2px rgb(218, 228, 254)"
+    }
+   }
+  },
+  {
+   "origin": "components.css",
+   "selector": ".cecoder-textarea:disabled",
+   "local_vars": null,
+   "geometry": {
+    "box-shadow": {
+     "raw": "none",
+     "computed": "none"
+    }
+   }
+  },
+  {
+   "origin": "components.css",
+   "selector": ".cecoder-pagination-jumper .cecoder-input-wrapper",
+   "local_vars": null,
+   "geometry": {
+    "min-width": {
+     "raw": "0",
+     "computed": "0"
+    }
+   }
+  }
+ ]
+}

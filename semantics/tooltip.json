@@ -1,0 +1,73 @@
+{
+  "component": "Tooltip",
+  "aliases": [
+    "文字提示",
+    "hover 说明",
+    "气泡注释"
+  ],
+  "purpose": "在元素旁浮出一句简短说明，解释含义或补充被截断的完整文本，不承载交互。",
+  "use_when": [
+    "图标或缩写需要解释含义",
+    "文本被省略需要展示全文",
+    "表单字段需要补充说明",
+    "禁用按钮需要说明禁用原因"
+  ],
+  "do_not_use_when": [
+    {
+      "condition": "浮层内需要点击按钮或输入",
+      "instead": "Popover"
+    },
+    {
+      "condition": "需要在操作前确认",
+      "instead": "Popconfirm"
+    },
+    {
+      "condition": "说明文字超过两行",
+      "instead": "Popover 或直接在页面展示"
+    },
+    {
+      "condition": "提示需要用户必须看到（非悬停可得）",
+      "instead": "Alert"
+    }
+  ],
+  "states": [
+    "default",
+    "hover",
+    "focus"
+  ],
+  "variants": {
+    "hierarchy": [
+      "default",
+      "mini",
+      "click"
+    ],
+    "size": [
+      "default",
+      "mini"
+    ]
+  },
+  "rules": [
+    "必须同时支持 hover 与键盘 focus 触发",
+    "浮层内禁止放可交互元素",
+    "说明文字控制在两行以内",
+    "触屏设备必须有 click 触发兜底"
+  ],
+  "pairs_with": [
+    "Icon: 图标含义说明",
+    "Typography: 省略文本展示全文",
+    "Button: 禁用按钮说明原因",
+    "Form: 字段旁说明图标",
+    "Menu: 折叠态菜单项文字"
+  ],
+  "decision_priority": [
+    "若含交互 → Popover 优先于 Tooltip",
+    "若需确认 → Popconfirm 优先",
+    "若必须被看到 → Alert 优先于 Tooltip"
+  ],
+  "anti_patterns": [
+    "浮层内放按钮，用户无法移过去点击",
+    "只支持鼠标悬停，键盘用户看不到",
+    "说明文字长到十行，失去提示意义",
+    "把关键提示只放在 Tooltip 里，移动端永远看不到"
+  ]
+}

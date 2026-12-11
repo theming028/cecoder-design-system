@@ -1,0 +1,213 @@
+{
+ "do_not_edit": true,
+ "generated_by": "scripts/gen-geometry.py",
+ "sources": [
+  "components.css"
+ ],
+ "slug": "steps",
+ "rules": [
+  {
+   "origin": "components.css",
+   "selector": ".cecoder-steps-item:not(:last-child)::after",
+   "local_vars": null,
+   "geometry": {
+    "top": {
+     "raw": "15px",
+     "computed": "15px"
+    },
+    "left": {
+     "raw": "34px",
+     "computed": "34px"
+    },
+    "right": {
+     "raw": "8px",
+     "computed": "8px"
+    },
+    "height": {
+     "raw": "1px",
+     "computed": "1px"
+    }
+   }
+  },
+  {
+   "origin": "components.css",
+   "selector": ".cecoder-steps-horizontal .cecoder-steps-item:not(:last-child)::after",
+   "local_vars": null,
+   "geometry": {
+    "left": {
+     "raw": "0",
+     "computed": "0"
+    },
+    "right": {
+     "raw": "0",
+     "computed": "0"
+    }
+   }
+  },
+  {
+   "origin": "components.css",
+   "selector": ".cecoder-steps-horizontal .cecoder-steps-item:last-child::after",
+   "local_vars": null,
+   "geometry": {
+    "top": {
+     "raw": "15px",
+     "computed": "15px"
+    },
+    "left": {
+     "raw": "0",
+     "computed": "0"
+    },
+    "right": {
+     "raw": "calc(50% + 16px)",
+     "computed": "calc(50% + 16px)"
+    },
+    "height": {
+     "raw": "1px",
+     "computed": "1px"
+    }
+   }
+  },
+  {
+   "origin": "components.css",
+   "selector": ".cecoder-steps-vertical .cecoder-steps-item:not(:last-child)",
+   "local_vars": null,
+   "geometry": {
+    "min-height": {
+     "raw": "48px",
+     "computed": "48px"
+    }
+   }
+  },
+  {
+   "origin": "components.css",
+   "selector": ".cecoder-steps-vertical .cecoder-steps-item:not(:last-child)::after",
+   "local_vars": null,
+   "geometry": {
+    "top": {
+     "raw": "0",
+     "computed": "0"
+    },
+    "left": {
+     "raw": "15px",
+     "computed": "15px"
+    },
+    "right": {
+     "raw": "auto",
+     "computed": "auto"
+    },
+    "bottom": {
+     "raw": "0",
+     "computed": "0"
+    },
+    "width": {
+     "raw": "1px",
+     "computed": "1px"
+    },
+    "height": {
+     "raw": "auto",
+     "computed": "auto"
+    }
+   }
+  },
+  {
+   "origin": "components.css",
+   "selector": ".cecoder-steps-head",
+   "local_vars": null,
+   "geometry": {
+    "margin-right": {
+     "raw": "10px",
+     "computed": "10px"
+    }
+   }
+  },
+  {
+   "origin": "components.css",
+   "selector": ".cecoder-steps-horizontal .cecoder-steps-head",
+   "local_vars": null,
+   "geometry": {
+    "margin-right": {
+     "raw": "0",
+     "computed": "0"
+    },
+    "margin-bottom": {
+     "raw": "8px",
+     "computed": "8px"
+    }
+   }
+  },
+  {
+   "origin": "components.css",
+   "selector": ".cecoder-steps-icon",
+   "local_vars": null,
+   "geometry": {
+    "width": {
+     "raw": "32px",
+     "computed": "32px"
+    },
+    "height": {
+     "raw": "32px",
+     "computed": "32px"
+    },
+    "border-radius": {
+     "raw": "50%",
+     "computed": "50%"
+    },
+    "font-size": {
+     "raw": "var(--font-size-body-3)",
+     "computed": "14px"
+    },
+    "font-weight": {
+     "raw": "500",
+     "computed": "500"
+    }
+   }
+  },
+  {
+   "origin": "components.css",
+   "selector": ".cecoder-steps-title",
+   "local_vars": null,
+   "geometry": {
+    "font-size": {
+     "raw": "var(--font-size-body-3)",
+     "computed": "14px"
+    },
+    "font-weight": {
+     "raw": "500",
+     "computed": "500"
+    }
+   }
+  },
+  {
+   "origin": "components.css",
+   "selector": ".cecoder-steps-description",
+   "local_vars": null,
+   "geometry": {
+    "font-size": {
+     "raw": "var(--font-size-body-1)",
+     "computed": "12px"
+    },
+    "margin-top": {
+     "raw": "2px",
+     "computed": "2px"
+    }
+   }
+  },
+  {
+   "origin": "preview:inline-style",
+   "selector": "(各演示实例的 style=\"\"，按出现次数排序)",
+   "observed_inline": {
+    "width": [
+     [
+      "100%",
+      2
+     ],
+     [
+      "280px",
+      1
+     ]
+    ]
+   },
+   "geometry": {}
+  }
+ ]
+}

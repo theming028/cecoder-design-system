@@ -1,0 +1,135 @@
+/* ═══════════════════════════════════════════════════════════════
+ * ui-kits 共享控件样式（Select / DatePicker）
+ * 来源：组件标准实现（cecoder/preview/component-select.html、
+ *       cecoder/preview/component-date-picker.html），仅收敛动效与
+ *       面板样式供模板页复用；基础组件样式见 components.css
+ * 规则：仅用 Design Token，禁止硬编码 hex
+ * ═══════════════════════════════════════════════════════════════ */
+
+/* ---- Select 弹层展开/收起动效（.cecoder-popup-open）---- */
+.cecoder-select-popup {
+  opacity: 0;
+  visibility: hidden;
+  translate: 0 4px;
+  scale: 0.96;
+  transform-origin: top center;
+  transition: opacity .15s cubic-bezier(0.34, 0.69, 0.1, 1), translate .15s cubic-bezier(0.34, 0.69, 0.1, 1), scale .15s cubic-bezier(0.34, 0.69, 0.1, 1), visibility 0s .15s;
+}
+.cecoder-select-popup.cecoder-popup-open {
+  opacity: 1;
+  visibility: visible;
+  translate: 0 0;
+  scale: 1;
+  transition: opacity .2s cubic-bezier(0.34, 0.69, 0.1, 1), translate .2s var(--transition-timing-function-spring), scale .2s var(--transition-timing-function-spring), visibility 0s;
+}
+
+/* ---- DatePicker 面板与日历（.cecoder-panel-open）---- */
+.cecoder-date-picker { position: relative; display: inline-block; }
+.cecoder-date-picker-popup {
+  position: absolute; top: calc(100% + 4px); left: 0; z-index: 10;
+  background: var(--color-bg-popup); border: 1px solid var(--color-border-2);
+  border-radius: var(--border-radius-large); box-shadow: var(--shadow1-down);
+  padding: var(--spacing-6);
+}
+.cecoder-date-picker-panels { display: flex; gap: var(--spacing-9); }
+.cecoder-calendar { width: 224px; }
+.cecoder-calendar-header {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: var(--spacing-4);
+}
+.cecoder-calendar-title { font-size: var(--font-size-body-3); font-weight: 600; color: var(--color-text-1); }
+.cecoder-calendar-nav {
+  border: none; background: none; cursor: pointer; color: var(--color-text-3);
+  width: 24px; height: 24px; border-radius: var(--border-radius-small);
+  display: inline-flex; align-items: center; justify-content: center; padding: 0;
+}
+.cecoder-calendar-nav:hover { background: var(--color-fill-1); color: var(--color-text-1); }
+.cecoder-calendar-weekdays, .cecoder-calendar-grid {
+  display: grid; grid-template-columns: repeat(7, 32px); gap: 0;
+}
+.cecoder-calendar-weekdays span {
+  width: 32px; height: 28px; display: inline-flex; align-items: center; justify-content: center;
+  font-size: var(--font-size-body-1); color: var(--color-text-3);
+}
+.cecoder-calendar-cell {
+  width: 32px; height: 32px; display: inline-flex; align-items: center; justify-content: center;
+  border-radius: 50%; font-size: var(--font-size-body-2); color: var(--color-text-1);
+  cursor: pointer; box-sizing: border-box;
+}
+.cecoder-calendar-cell:hover { background: var(--color-fill-1); }
+.cecoder-calendar-cell-other { color: var(--color-text-4); }
+.cecoder-calendar-cell-today { border: 1px solid var(--color-primary-6); color: var(--color-primary-6); }
+.cecoder-calendar-cell-selected { background: var(--color-primary-6); color: var(--color-white); }
+.cecoder-calendar-cell-in-range { background: var(--color-primary-1); border-radius: 0; }
+.cecoder-calendar-cell-range-start, .cecoder-calendar-cell-range-end {
+  background: var(--color-primary-6); color: var(--color-white); border-radius: 50%;
+}
+.cecoder-calendar-cell-empty { visibility: hidden; }
+
+/* DatePicker 面板展开/收起动效 */
+.cecoder-date-picker-popup {
+  opacity: 0; visibility: hidden;
+  transform: scale(0.97) translateY(4px);
+  transition: opacity var(--transition-duration-2) var(--transition-timing-function-standard),
+              transform var(--transition-duration-2) var(--transition-timing-function-spring),
+              visibility var(--transition-duration-2) var(--transition-timing-function-standard);
+  will-change: opacity, transform;
+}
+.cecoder-date-picker-popup.cecoder-panel-open {
+  opacity: 1; visibility: visible;
+  transform: scale(1) translateY(0);
+}
+
+/* ---- Image 预览层：全屏遮罩定位 + 开合动效（.cecoder-image-preview）----
+   契约 anatomy 的「预览层 = div.cecoder-image-preview」。静态结构见 components.css，
+   动效按约定不进 components.css；与 Select 弹层一样收敛到本文件。
+   参考实现：preview/component-image.html（.cecoder-image-preview-overlay + pv-* 类，
+   此处统一改成契约类名 + is-* 状态类）。 */
+.cecoder-image-preview {
+  position: fixed; inset: 0; z-index: 1000;
+  display: none; align-items: center; justify-content: center;
+  background: var(--color-mask-bg);
+  opacity: 0;
+  transition: opacity var(--transition-duration-3) var(--transition-timing-function-standard);
+}
+.cecoder-image-preview.is-open { opacity: 1; }
+.cecoder-image-preview.is-closing { transition-duration: var(--transition-duration-2); }
+/* 大图按视口自适应（四周各留 80px：让右上关闭、左下缩放在图外仍可点） */
+.cecoder-image-preview .cecoder-image-preview-img {
+  max-width: calc(100vw - 160px); max-height: calc(100vh - 160px);
+}
+@keyframes cecoder-image-in { from { transform: scale(0.95); } to { transform: scale(var(--cecoder-image-scale, 1)); } }
+@keyframes cecoder-image-out { from { transform: scale(var(--cecoder-image-scale, 1)); } to { transform: scale(0.95); } }
+.cecoder-image-preview-img.is-opening {
+  animation: cecoder-image-in var(--transition-duration-3) var(--transition-timing-function-spring) both;
+}
+.cecoder-image-preview-img.is-closing {
+  animation: cecoder-image-out var(--transition-duration-2) var(--transition-timing-function-standard) both;
+}
+
+/* ---- Popover 弹层：定位 + 开合动效（.cecoder-popup-open）----
+   契约 anatomy 的 popup = div.cecoder-popover（渲染到 popupContainer，默认 body）；
+   静态结构见 components.css，开合动效按约定收敛到本文件。
+   参数与 Select 弹层完全一致（淡入 .2s / 收起 .15s + translateY(4px) + scale(.96)，origin top center）。
+   ★ 第 32 轮：投影由 --shadow2-down(0 4px 10px) 改为 **--shadow3-down(0 8px 20px)**，
+     与 Select 弹层保持一致（产品页编译产物实测 .cecoder-select-popup 为
+     `box-shadow: 0 8px 20px #0000001a`；components.css 里原先标的 shadow2-down 是遗留偏差，已同步）。 */
+.cecoder-popover {
+  position: absolute; z-index: var(--z-index-popup);
+  box-sizing: border-box; min-width: 240px;
+  background: var(--color-bg-popup); border: 1px solid var(--color-border-2);
+  border-radius: var(--border-radius-large); box-shadow: var(--shadow3-down);
+  opacity: 0;
+  visibility: hidden;
+  translate: 0 4px;
+  scale: 0.96;
+  transform-origin: top center;
+  transition: opacity .15s cubic-bezier(0.34, 0.69, 0.1, 1), translate .15s cubic-bezier(0.34, 0.69, 0.1, 1), scale .15s cubic-bezier(0.34, 0.69, 0.1, 1), visibility 0s .15s;
+}
+.cecoder-popover.cecoder-popup-open {
+  opacity: 1;
+  visibility: visible;
+  translate: 0 0;
+  scale: 1;
+  transition: opacity .2s cubic-bezier(0.34, 0.69, 0.1, 1), translate .2s var(--transition-timing-function-spring), scale .2s var(--transition-timing-function-spring), visibility 0s;
+}

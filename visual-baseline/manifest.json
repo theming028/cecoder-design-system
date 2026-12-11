@@ -1,0 +1,49 @@
+{
+ "version": 1,
+ "entries": {
+  "templates__config-page__index": {
+   "source": "templates/config-page/index.html",
+   "sha_source": "d233de58d479"
+  },
+  "templates__dashboard__index": {
+   "source": "templates/dashboard/index.html",
+   "sha_source": "9481b4e208fe"
+  },
+  "templates__detail-page__index": {
+   "source": "templates/detail-page/index.html",
+   "sha_source": "00b9340ef98e"
+  },
+  "templates__form-page__index": {
+   "source": "templates/form-page/index.html",
+   "sha_source": "5652796dee64"
+  },
+  "templates__list-page__index": {
+   "source": "templates/list-page/index.html",
+   "sha_source": "61ceb6a8a15b"
+  },
+  "templates__result-page__index": {
+   "source": "templates/result-page/index.html",
+   "sha_source": "2b0f5c8e73b6"
+  },
+  "dsl__output__demo-form-detail": {
+   "source": "dsl/output/demo-form-detail.html",
+   "sha_source": "675a40244c63"
+  },
+  "dsl__output__resource-list": {
+   "source": "dsl/output/resource-list.html",
+   "sha_source": "a3ca6ad9b034"
+  },
+  "dsl__output__task-list": {
+   "source": "dsl/output/task-list.html",
+   "sha_source": "eb86670e6a9d"
+  },
+  "mobile": {
+   "source": "../mobile.html",
+   "sha_source": "70e8e4fb90e1"
+  },
+  "templates__workbench__index": {
+   "source": "templates/workbench/index.html",
+   "sha_source": "122c6ed5da1e"
+  }
+ }
+}

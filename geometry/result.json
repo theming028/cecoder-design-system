@@ -1,0 +1,112 @@
+{
+ "do_not_edit": true,
+ "generated_by": "scripts/gen-geometry.py",
+ "sources": [
+  "components.css"
+ ],
+ "slug": "result",
+ "rules": [
+  {
+   "origin": "components.css",
+   "selector": ".cecoder-result",
+   "local_vars": null,
+   "geometry": {
+    "padding": {
+     "raw": "40px 0",
+     "computed": "40px 0"
+    }
+   }
+  },
+  {
+   "origin": "components.css",
+   "selector": ".cecoder-result-icon",
+   "local_vars": null,
+   "geometry": {
+    "margin-bottom": {
+     "raw": "16px",
+     "computed": "16px"
+    }
+   }
+  },
+  {
+   "origin": "components.css",
+   "selector": ".cecoder-result-title",
+   "local_vars": null,
+   "geometry": {
+    "font-size": {
+     "raw": "var(--font-size-title-2)",
+     "computed": "20px"
+    },
+    "font-weight": {
+     "raw": "600",
+     "computed": "600"
+    }
+   }
+  },
+  {
+   "origin": "components.css",
+   "selector": ".cecoder-result-subtitle",
+   "local_vars": null,
+   "geometry": {
+    "font-size": {
+     "raw": "var(--font-size-body-3)",
+     "computed": "14px"
+    },
+    "margin-top": {
+     "raw": "8px",
+     "computed": "8px"
+    }
+   }
+  },
+  {
+   "origin": "components.css",
+   "selector": ".cecoder-result-extra",
+   "local_vars": null,
+   "geometry": {
+    "margin-top": {
+     "raw": "24px",
+     "computed": "24px"
+    },
+    "gap": {
+     "raw": "12px",
+     "computed": "12px"
+    }
+   }
+  },
+  {
+   "origin": "preview:inline-style",
+   "selector": "(各演示实例的 style=\"\"，按出现次数排序)",
+   "observed_inline": {
+    "font-size": [
+     [
+      "20px",
+      3
+     ],
+     [
+      "14px",
+      3
+     ]
+    ],
+    "gap": [
+     [
+      "12px",
+      3
+     ]
+    ],
+    "padding": [
+     [
+      "48px 0",
+      3
+     ]
+    ],
+    "width": [
+     [
+      "100%",
+      3
+     ]
+    ]
+   },
+   "geometry": {}
+  }
+ ]
+}

@@ -1,0 +1,141 @@
+{
+ "do_not_edit": true,
+ "generated_by": "scripts/gen-geometry.py",
+ "sources": [
+  "components.css"
+ ],
+ "slug": "modal",
+ "rules": [
+  {
+   "origin": "components.css",
+   "selector": ".cecoder-modal",
+   "local_vars": null,
+   "geometry": {
+    "border-radius": {
+     "raw": "var(--border-radius-xl)",
+     "computed": "12px"
+    }
+   }
+  },
+  {
+   "origin": "components.css",
+   "selector": ".cecoder-modal-header, .cecoder-drawer-header",
+   "local_vars": null,
+   "geometry": {
+    "padding": {
+     "raw": "14px 20px",
+     "computed": "14px 20px"
+    }
+   }
+  },
+  {
+   "origin": "components.css",
+   "selector": ".cecoder-modal-title, .cecoder-drawer-title",
+   "local_vars": null,
+   "geometry": {
+    "font-size": {
+     "raw": "var(--font-size-title-1)",
+     "computed": "16px"
+    },
+    "font-weight": {
+     "raw": "600",
+     "computed": "600"
+    }
+   }
+  },
+  {
+   "origin": "components.css",
+   "selector": ".cecoder-modal-close-btn, .cecoder-drawer-close-btn",
+   "local_vars": null,
+   "geometry": {
+    "border": {
+     "raw": "none",
+     "computed": "none"
+    },
+    "padding": {
+     "raw": "4px",
+     "computed": "4px"
+    },
+    "border-radius": {
+     "raw": "var(--border-radius-medium)",
+     "computed": "4px"
+    }
+   }
+  },
+  {
+   "origin": "components.css",
+   "selector": ".cecoder-modal-content, .cecoder-drawer-content",
+   "local_vars": null,
+   "geometry": {
+    "padding": {
+     "raw": "20px",
+     "computed": "20px"
+    },
+    "font-size": {
+     "raw": "var(--font-size-body-3)",
+     "computed": "14px"
+    }
+   }
+  },
+  {
+   "origin": "components.css",
+   "selector": ".cecoder-modal-footer, .cecoder-drawer-footer",
+   "local_vars": null,
+   "geometry": {
+    "padding": {
+     "raw": "12px 20px",
+     "computed": "12px 20px"
+    },
+    "gap": {
+     "raw": "12px",
+     "computed": "12px"
+    }
+   }
+  },
+  {
+   "origin": "preview:inline-style",
+   "selector": "(各演示实例的 style=\"\"，按出现次数排序)",
+   "observed_inline": {
+    "border-radius": [
+     [
+      "4px",
+      2
+     ]
+    ],
+    "gap": [
+     [
+      "8px",
+      1
+     ]
+    ],
+    "height": [
+     [
+      "320px",
+      1
+     ],
+     [
+      "280px",
+      1
+     ]
+    ],
+    "padding": [
+     [
+      "48px",
+      2
+     ]
+    ],
+    "width": [
+     [
+      "480px",
+      1
+     ],
+     [
+      "420px",
+      1
+     ]
+    ]
+   },
+   "geometry": {}
+  }
+ ]
+}

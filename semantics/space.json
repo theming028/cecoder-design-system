@@ -1,0 +1,70 @@
+{
+  "component": "Space",
+  "aliases": [
+    "间距容器",
+    "按钮组排列",
+    "统一间隙"
+  ],
+  "purpose": "为一组同级元素提供统一的横向或纵向间距，避免逐个子元素手写 margin。",
+  "use_when": [
+    "一组按钮横向排列",
+    "表单项纵向堆叠需要统一间距",
+    "标签组、徽标组需要等距排列",
+    "需要自动换行的元素组"
+  ],
+  "do_not_use_when": [
+    {
+      "condition": "需要按栅格比例分配宽度",
+      "instead": "Grid 的 Row/Col"
+    },
+    {
+      "condition": "元素之间需要有分隔线",
+      "instead": "Divider"
+    },
+    {
+      "condition": "单个元素的间距微调",
+      "instead": "非组件: 直接使用间距 Token，不引入容器组件"
+    },
+    {
+      "condition": "需要固定侧栏与自适应主区的结构",
+      "instead": "Layout"
+    }
+  ],
+  "states": [
+    "default"
+  ],
+  "variants": {
+    "hierarchy": [
+      "horizontal",
+      "vertical",
+      "with-split"
+    ],
+    "size": [
+      "mini",
+      "small",
+      "medium",
+      "large"
+    ]
+  },
+  "rules": [
+    "size 使用 Token 档位，不传自定义像素",
+    "wrap 在按钮组超过容器宽度时必须开启",
+    "纵向 Space 内不要再叠加子元素 margin-bottom",
+    "split 分隔符元素本身不计入间距计算"
+  ],
+  "pairs_with": [
+    "Button: 按钮组统一间距，配合 wrap 防溢出",
+    "Form: 表单项纵向间距统一",
+    "Tag: 标签组等距排列",
+    "Divider: 以 split 形式插入竖直分割线"
+  ],
+  "decision_priority": [
+    "若需要按比例分列 → Grid 优先于 Space",
+    "若需要视觉区隔 → Divider 优先于加大 Space"
+  ],
+  "anti_patterns": [
+    "Space 内子元素仍各写 margin，间距翻倍",
+    "按钮组不开启 wrap，窄屏溢出被裁切",
+    "用 Space 的 size 随手调值，导致同页间距不一致"
+  ]
+}

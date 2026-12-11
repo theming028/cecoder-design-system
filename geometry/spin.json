@@ -1,0 +1,163 @@
+{
+ "do_not_edit": true,
+ "generated_by": "scripts/gen-geometry.py",
+ "sources": [
+  "components.css"
+ ],
+ "slug": "spin",
+ "rules": [
+  {
+   "origin": "components.css",
+   "selector": ".cecoder-spin-loading",
+   "local_vars": null,
+   "geometry": {
+    "border-radius": {
+     "raw": "50%",
+     "computed": "50%"
+    },
+    "border": {
+     "raw": "2px solid var(--color-fill-3)",
+     "computed": "2px solid rgb(229, 229, 229)"
+    }
+   }
+  },
+  {
+   "origin": "components.css",
+   "selector": ".cecoder-spin-loading-mini",
+   "local_vars": null,
+   "geometry": {
+    "width": {
+     "raw": "14px",
+     "computed": "14px"
+    },
+    "height": {
+     "raw": "14px",
+     "computed": "14px"
+    }
+   }
+  },
+  {
+   "origin": "components.css",
+   "selector": ".cecoder-spin-loading-small",
+   "local_vars": null,
+   "geometry": {
+    "width": {
+     "raw": "18px",
+     "computed": "18px"
+    },
+    "height": {
+     "raw": "18px",
+     "computed": "18px"
+    }
+   }
+  },
+  {
+   "origin": "components.css",
+   "selector": ".cecoder-spin-loading-medium",
+   "local_vars": null,
+   "geometry": {
+    "width": {
+     "raw": "22px",
+     "computed": "22px"
+    },
+    "height": {
+     "raw": "22px",
+     "computed": "22px"
+    }
+   }
+  },
+  {
+   "origin": "components.css",
+   "selector": ".cecoder-spin-loading-large",
+   "local_vars": null,
+   "geometry": {
+    "width": {
+     "raw": "28px",
+     "computed": "28px"
+    },
+    "height": {
+     "raw": "28px",
+     "computed": "28px"
+    }
+   }
+  },
+  {
+   "origin": "components.css",
+   "selector": ".cecoder-spin-mask",
+   "local_vars": null,
+   "geometry": {
+    "inset": {
+     "raw": "0",
+     "computed": "0"
+    }
+   }
+  },
+  {
+   "origin": "preview:inline-style",
+   "selector": "(各演示实例的 style=\"\"，按出现次数排序)",
+   "observed_inline": {
+    "border-radius": [
+     [
+      "4px",
+      3
+     ]
+    ],
+    "font-size": [
+     [
+      "12px",
+      2
+     ],
+     [
+      "14px",
+      1
+     ]
+    ],
+    "gap": [
+     [
+      "24px",
+      2
+     ],
+     [
+      "8px",
+      2
+     ]
+    ],
+    "height": [
+     [
+      "14px",
+      3
+     ],
+     [
+      "180px",
+      1
+     ]
+    ],
+    "padding": [
+     [
+      "20px",
+      1
+     ]
+    ],
+    "width": [
+     [
+      "360px",
+      1
+     ],
+     [
+      "80%",
+      1
+     ],
+     [
+      "60%",
+      1
+     ],
+     [
+      "70%",
+      1
+     ]
+    ]
+   },
+   "geometry": {}
+  }
+ ]
+}

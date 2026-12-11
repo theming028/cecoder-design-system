@@ -1,0 +1,80 @@
+{
+  "component": "Tabs",
+  "aliases": [
+    "标签页",
+    "页签",
+    "选项卡",
+    "切换视图"
+  ],
+  "purpose": "在同一页面内切换多个并列的内容面板，只展示当前选中面板以节省空间。",
+  "use_when": [
+    "同一对象的不同维度信息需要分区展示",
+    "列表页需要在不同数据视图间切换",
+    "详情页需要在概览、日志、配置之间切换",
+    "内容分组并列且用户会频繁来回对比"
+  ],
+  "do_not_use_when": [
+    {
+      "condition": "内容之间存在先后顺序",
+      "instead": "Steps"
+    },
+    {
+      "condition": "不同页面之间的导航",
+      "instead": "Menu 或 Link"
+    },
+    {
+      "condition": "候选值中选一个用于提交",
+      "instead": "Radio 的 button 变体"
+    },
+    {
+      "condition": "只是少量可折叠内容",
+      "instead": "Collapse"
+    }
+  ],
+  "states": [
+    "default",
+    "hover",
+    "active",
+    "disabled"
+  ],
+  "variants": {
+    "hierarchy": [
+      "line",
+      "card",
+      "subtle",
+      "button",
+      "capsule",
+      "text"
+    ]
+  },
+  "rules": [
+    "标签数量控制在 2 至 7 个，超出收进更多菜单",
+    "每个标签必须对应真实存在的内容面板，不做空壳",
+    "切换标签不改变页面滚动位置语义，默认回到面板顶部",
+    "选中态必须与内容面板一一对应，禁止只切样式不切内容",
+    "标签文案控制在 6 字以内"
+  ],
+  "pairs_with": [
+    "PageHeader: 作为页头 footer 区承载视图切换",
+    "Table: 每个标签下是一个独立表格",
+    "Card: 卡片内用标签切换局部内容",
+    "Badge: 标签右侧挂数量提示"
+  ],
+  "decision_priority": [
+    "若有先后顺序 → Steps 优先于 Tabs",
+    "若为页面级导航 → Menu 优先于 Tabs",
+    "若内容可折叠且非并列 → Collapse 优先于 Tabs",
+    "视觉形态冲突时 → 契约实现过的变体优先，不新增 shape"
+  ],
+  "anti_patterns": [
+    "只切换标签样式不切换内容，点哪个都一样",
+    "用 Tabs 做页面跳转，刷新后丢失选中态",
+    "标签数量过多导致换行或横向滚动",
+    "自绘 capsule 等契约未实现的 shape 变体"
+  ],
+  "lint": {
+    "max_tabs": 7,
+    "forbid_capsule_variant": true,
+    "require_panel_per_tab": true
+  }
+}

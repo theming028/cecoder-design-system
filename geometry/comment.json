@@ -1,0 +1,181 @@
+{
+ "do_not_edit": true,
+ "generated_by": "scripts/gen-geometry.py",
+ "sources": [
+  "preview/component-comment.html"
+ ],
+ "slug": "comment",
+ "rules": [
+  {
+   "origin": "preview/component-comment.html",
+   "selector": ".cecoder-comment",
+   "local_vars": null,
+   "geometry": {
+    "font-size": {
+     "raw": "var(--font-size-body-3)",
+     "computed": "14px"
+    }
+   }
+  },
+  {
+   "origin": "preview/component-comment.html",
+   "selector": ".cecoder-comment-inner",
+   "local_vars": null,
+   "geometry": {
+    "gap": {
+     "raw": "var(--spacing-6)",
+     "computed": "12px"
+    }
+   }
+  },
+  {
+   "origin": "preview/component-comment.html",
+   "selector": ".cecoder-comment-content",
+   "local_vars": null,
+   "geometry": {
+    "min-width": {
+     "raw": "0",
+     "computed": "0"
+    }
+   }
+  },
+  {
+   "origin": "preview/component-comment.html",
+   "selector": ".cecoder-comment-meta",
+   "local_vars": null,
+   "geometry": {
+    "gap": {
+     "raw": "var(--spacing-3)",
+     "computed": "6px"
+    },
+    "margin-bottom": {
+     "raw": "var(--spacing-2)",
+     "computed": "4px"
+    }
+   }
+  },
+  {
+   "origin": "preview/component-comment.html",
+   "selector": ".cecoder-comment-author",
+   "local_vars": null,
+   "geometry": {
+    "font-weight": {
+     "raw": "500",
+     "computed": "500"
+    }
+   }
+  },
+  {
+   "origin": "preview/component-comment.html",
+   "selector": ".cecoder-comment-time",
+   "local_vars": null,
+   "geometry": {
+    "font-size": {
+     "raw": "var(--font-size-body-1)",
+     "computed": "12px"
+    }
+   }
+  },
+  {
+   "origin": "preview/component-comment.html",
+   "selector": ".cecoder-comment-text",
+   "local_vars": null,
+   "geometry": {
+    "line-height": {
+     "raw": "1.7",
+     "computed": "1.7"
+    }
+   }
+  },
+  {
+   "origin": "preview/component-comment.html",
+   "selector": ".cecoder-comment-actions",
+   "local_vars": null,
+   "geometry": {
+    "gap": {
+     "raw": "var(--spacing-6)",
+     "computed": "12px"
+    },
+    "margin-top": {
+     "raw": "var(--spacing-3)",
+     "computed": "6px"
+    }
+   }
+  },
+  {
+   "origin": "preview/component-comment.html",
+   "selector": ".cecoder-comment-action",
+   "local_vars": null,
+   "geometry": {
+    "gap": {
+     "raw": "var(--spacing-2)",
+     "computed": "4px"
+    },
+    "padding": {
+     "raw": "0",
+     "computed": "0"
+    },
+    "border": {
+     "raw": "none",
+     "computed": "none"
+    },
+    "font-size": {
+     "raw": "var(--font-size-body-2)",
+     "computed": "13px"
+    }
+   }
+  },
+  {
+   "origin": "preview/component-comment.html",
+   "selector": ".cecoder-comment-nested",
+   "local_vars": null,
+   "geometry": {
+    "margin-top": {
+     "raw": "var(--spacing-7)",
+     "computed": "16px"
+    },
+    "padding-left": {
+     "raw": "var(--spacing-7)",
+     "computed": "16px"
+    }
+   }
+  },
+  {
+   "origin": "preview/component-comment.html",
+   "selector": ".cecoder-comment-nested .cecoder-comment-inner + .cecoder-comment-inner",
+   "local_vars": null,
+   "geometry": {
+    "margin-top": {
+     "raw": "var(--spacing-7)",
+     "computed": "16px"
+    }
+   }
+  },
+  {
+   "origin": "preview/component-comment.html",
+   "selector": ".cecoder-comment-list",
+   "local_vars": null,
+   "geometry": {
+    "gap": {
+     "raw": "var(--spacing-7)",
+     "computed": "16px"
+    }
+   }
+  },
+  {
+   "origin": "preview/component-comment.html",
+   "selector": ".cecoder-comment-reply-box",
+   "local_vars": null,
+   "geometry": {
+    "gap": {
+     "raw": "8px",
+     "computed": "8px"
+    },
+    "margin-top": {
+     "raw": "12px",
+     "computed": "12px"
+    }
+   }
+  }
+ ]
+}

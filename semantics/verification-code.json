@@ -1,0 +1,76 @@
+{
+  "component": "VerificationCode",
+  "aliases": [
+    "验证码",
+    "短信校验",
+    "OTP"
+  ],
+  "purpose": "以固定长度的分格输入收集一次性验证码，自动推进焦点并支持粘贴填充。",
+  "use_when": [
+    "短信或邮箱验证码校验",
+    "双因素认证输入动态口令",
+    "需要防止一次性码被误输入到普通输入框",
+    "需要自动提交的短码场景"
+  ],
+  "do_not_use_when": [
+    {
+      "condition": "输入的是密码",
+      "instead": "Input 的 password 变体"
+    },
+    {
+      "condition": "输入的是普通编号或手机号",
+      "instead": "Input 配合 inputmode"
+    },
+    {
+      "condition": "需要输入长于 8 位的校验串",
+      "instead": "Input"
+    },
+    {
+      "condition": "输入内容需要用户反复核对修改",
+      "instead": "Input"
+    }
+  ],
+  "states": [
+    "default",
+    "focus",
+    "filled",
+    "error",
+    "disabled"
+  ],
+  "variants": {
+    "hierarchy": [
+      "default",
+      "masked",
+      "error",
+      "disabled"
+    ],
+    "size": [
+      "small",
+      "medium",
+      "large"
+    ]
+  },
+  "rules": [
+    "格数必须与验证码实际位数一致",
+    "必须支持整段粘贴自动分配",
+    "必须提供重新发送入口并带倒计时",
+    "输入错误时清空或保留需明确，且给出错误提示"
+  ],
+  "pairs_with": [
+    "Button: 发送验证码按钮，带倒计时禁用",
+    "Form: 挂在 FormItem 下校验",
+    "Message: 发送成功或失败的轻提示",
+    "Input: 手机号字段作为前置条件"
+  ],
+  "decision_priority": [
+    "若为密码 → Input password 优先",
+    "若为普通数字串 → Input 优先",
+    "若位数超过 8 → Input 优先"
+  ],
+  "anti_patterns": [
+    "格数与实际验证码位数不符，用户无法输入完整",
+    "不支持粘贴，用户需逐位手打",
+    "重新发送无倒计时，可被频繁点击",
+    "错误后清空但不提示，用户不知为何清空"
+  ]
+}

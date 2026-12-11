@@ -1,0 +1,66 @@
+{
+  "component": "Grid",
+  "aliases": [
+    "栅格",
+    "分栏",
+    "多列布局",
+    "响应式列"
+  ],
+  "purpose": "用 24 栅格把页面横向空间切成可组合的列，保证同页各区块左右边界对齐。",
+  "use_when": [
+    "表单字段需要两列或三列排布",
+    "仪表盘多个统计卡横向排布",
+    "详情页左右主次两栏布局",
+    "需要在不同断点切换列数"
+  ],
+  "do_not_use_when": [
+    {
+      "condition": "简单的等间距排列",
+      "instead": "Space"
+    },
+    {
+      "condition": "需要固定像素宽的侧栏与自适应主区",
+      "instead": "Layout 的 Sider + Content"
+    },
+    {
+      "condition": "内容本身是流式文本段落",
+      "instead": "Typography 的段落宽度约束"
+    },
+    {
+      "condition": "表格型对齐需求",
+      "instead": "Table"
+    }
+  ],
+  "states": [
+    "default"
+  ],
+  "variants": {
+    "hierarchy": [
+      "row",
+      "col",
+      "responsive-col"
+    ]
+  },
+  "rules": [
+    "同一 Row 内 Col 的 span 之和不超过 24",
+    "gutter 必须使用统一值，横向与纵向分开设置",
+    "响应式断点只用 xs/sm/md/lg/xl/xxl 六档",
+    "列内容宽度依赖父容器，禁止写死像素宽度"
+  ],
+  "pairs_with": [
+    "Card: 每个 Col 内放一张卡，卡高在同行内对齐",
+    "Form: 表单字段按栅格分列，label 对齐",
+    "Statistic: 指标卡按 4/6/8 栅格排布",
+    "Image: 图片墙按栅格等分"
+  ],
+  "decision_priority": [
+    "若只需间距 → Space 优先于 Grid",
+    "若需要固定侧栏 → Layout 优先于 Grid",
+    "若列数随视口变化 → responsive-col 优先于固定 span"
+  ],
+  "anti_patterns": [
+    "用 Grid 硬凑像素对齐，实际需求是固定侧栏",
+    "同行 Col 高度不一致导致卡片参差",
+    "嵌套过多层 Row/Col 导致间距叠加失控"
+  ]
+}

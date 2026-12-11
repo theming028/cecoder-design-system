@@ -1,0 +1,75 @@
+{
+  "component": "Alert",
+  "aliases": [
+    "提示条",
+    "警告横幅",
+    "通知栏",
+    "页面内提示",
+    "通栏提醒",
+    "顶部公告",
+    "通栏公告",
+    "页面顶部通栏提示"
+  ],
+  "purpose": "在页面内固定位置展示需要被告知的提示信息，可关闭、可带操作，与内容长期共存。",
+  "use_when": [
+    "表单或页面级的重要说明需要常驻提示",
+    "操作成功或失败的结果需要在页面内保留",
+    "需要提醒用户当前处于风险或受限状态",
+    "顶部公告需要长期展示"
+  ],
+  "do_not_use_when": [
+    {
+      "condition": "只需短暂反馈随后消失",
+      "instead": "Message"
+    },
+    {
+      "condition": "需要用户主动处理的提醒",
+      "instead": "Notification"
+    },
+    {
+      "condition": "需要打断流程让用户确认",
+      "instead": "Modal"
+    },
+    {
+      "condition": "只是字段级校验错误",
+      "instead": "Form 的字段错误提示"
+    }
+  ],
+  "states": [
+    "default",
+    "hover",
+    "focus"
+  ],
+  "variants": {
+    "hierarchy": [
+      "info",
+      "success",
+      "warning",
+      "error",
+      "banner"
+    ]
+  },
+  "rules": [
+    "必须区分 info/success/warning/error 四种语义色，不混用",
+    "可关闭的提示需明确关闭后何时再出现",
+    "同一页面内同类提示不超过 2 条",
+    "banner 变体用于页面顶部通栏，不用于区块内"
+  ],
+  "pairs_with": [
+    "Form: 表单级错误或说明汇总在顶部",
+    "Card: 卡片内的局部提示",
+    "Button: 提示内的操作入口",
+    "Result: 整页结果场景改用 Result"
+  ],
+  "decision_priority": [
+    "若短暂反馈 → Message 优先",
+    "若需用户处理待办 → Notification 优先",
+    "若需打断确认 → Modal 优先"
+  ],
+  "anti_patterns": [
+    "把错误用 info 蓝色展示，用户以为一切正常",
+    "每条提示都可关闭且关闭后不再提醒，风险提示失效",
+    "页面上同时堆 5 条提示，用户全部忽略",
+    "用 Alert 做一次性操作反馈，长期占据版面"
+  ]
+}

@@ -1,0 +1,106 @@
+{
+ "do_not_edit": true,
+ "generated_by": "scripts/gen-geometry.py",
+ "sources": [
+  "components.css"
+ ],
+ "slug": "skeleton",
+ "rules": [
+  {
+   "origin": "components.css",
+   "selector": ".cecoder-skeleton-line",
+   "local_vars": null,
+   "geometry": {
+    "height": {
+     "raw": "14px",
+     "computed": "14px"
+    },
+    "border-radius": {
+     "raw": "var(--border-radius-medium)",
+     "computed": "4px"
+    },
+    "margin-bottom": {
+     "raw": "12px",
+     "computed": "12px"
+    }
+   }
+  },
+  {
+   "origin": "components.css",
+   "selector": ".cecoder-skeleton-title",
+   "local_vars": null,
+   "geometry": {
+    "height": {
+     "raw": "20px",
+     "computed": "20px"
+    },
+    "border-radius": {
+     "raw": "var(--border-radius-medium)",
+     "computed": "4px"
+    },
+    "margin-bottom": {
+     "raw": "16px",
+     "computed": "16px"
+    }
+   }
+  },
+  {
+   "origin": "components.css",
+   "selector": ".cecoder-skeleton-avatar",
+   "local_vars": null,
+   "geometry": {
+    "width": {
+     "raw": "40px",
+     "computed": "40px"
+    },
+    "height": {
+     "raw": "40px",
+     "computed": "40px"
+    },
+    "border-radius": {
+     "raw": "50%",
+     "computed": "50%"
+    }
+   }
+  },
+  {
+   "origin": "preview:inline-style",
+   "selector": "(各演示实例的 style=\"\"，按出现次数排序)",
+   "observed_inline": {
+    "gap": [
+     [
+      "16px",
+      3
+     ]
+    ],
+    "width": [
+     [
+      "480px",
+      3
+     ],
+     [
+      "100%",
+      2
+     ],
+     [
+      "40%",
+      2
+     ],
+     [
+      "90%",
+      2
+     ],
+     [
+      "92%",
+      1
+     ],
+     [
+      "85%",
+      1
+     ]
+    ]
+   },
+   "geometry": {}
+  }
+ ]
+}

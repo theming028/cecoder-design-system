@@ -1,0 +1,76 @@
+{
+  "component": "List",
+  "aliases": [
+    "列表",
+    "条目流",
+    "信息流"
+  ],
+  "purpose": "以行或网格形式展示同构数据集合，让用户逐条浏览并进入详情或执行行内操作。",
+  "use_when": [
+    "展示同构条目集合，每条字段相似",
+    "条目需要承载较多自定义内容（非严格列结构）",
+    "需要滚动加载或加载更多",
+    "卡片式条目列表"
+  ],
+  "do_not_use_when": [
+    {
+      "condition": "数据需要按列严格对齐与排序",
+      "instead": "Table"
+    },
+    {
+      "condition": "条目数量很大且需要虚拟滚动",
+      "instead": "Table 的 virtualized 变体"
+    },
+    {
+      "condition": "条目之间没有共性",
+      "instead": "Card 各自独立"
+    },
+    {
+      "condition": "条目需要树形层级",
+      "instead": "Tree"
+    }
+  ],
+  "states": [
+    "default",
+    "hover",
+    "loading",
+    "empty"
+  ],
+  "variants": {
+    "hierarchy": [
+      "default",
+      "grid",
+      "hoverable",
+      "loading"
+    ],
+    "size": [
+      "small",
+      "default",
+      "large"
+    ]
+  },
+  "rules": [
+    "加载中必须展示骨架或加载态，不留空白",
+    "空数据必须展示空态并给下一步",
+    "分页或加载更多必须明确当前是否还有更多",
+    "条目内操作不超过 3 个，超出收进更多菜单"
+  ],
+  "pairs_with": [
+    "Pagination: 列表底部翻页",
+    "Empty: 无数据时展示",
+    "Skeleton: 首屏加载占位",
+    "Button: 条目内操作或加载更多",
+    "Avatar: 条目中的主体身份"
+  ],
+  "decision_priority": [
+    "若需列对齐与排序 → Table 优先于 List",
+    "若数据量极大 → Table virtualized 优先",
+    "若条目差异大 → Card 优先于 List"
+  ],
+  "anti_patterns": [
+    "用 List 装本应列对齐的表格数据",
+    "加载更多点击后无反馈，用户重复点击",
+    "空数据无提示，页面一片空白",
+    "条目内堆 6 个操作按钮"
+  ]
+}

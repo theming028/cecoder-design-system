@@ -1,0 +1,82 @@
+{
+  "component": "Tag",
+  "aliases": [
+    "标签",
+    "状态标记",
+    "分类",
+    "类型小标",
+    "已发布/草稿"
+  ],
+  "purpose": "以小面积标记承载状态、分类或类型信息，让用户在扫读时快速辨别对象属性。",
+  "use_when": [
+    "列表或详情中标记对象状态（已发布/草稿/停用）",
+    "标注分类、类型、来源等属性",
+    "多值属性以标签集合展示",
+    "需要可关闭的已选项回显"
+  ],
+  "do_not_use_when": [
+    {
+      "condition": "承载数量或未读提示",
+      "instead": "Badge"
+    },
+    {
+      "condition": "作为可点击的导航入口",
+      "instead": "Link 或 Menu"
+    },
+    {
+      "condition": "需要用户从中选择一个筛选值",
+      "instead": "Select 的 multiple 变体"
+    },
+    {
+      "condition": "表示流程所处阶段",
+      "instead": "Steps"
+    }
+  ],
+  "states": [
+    "default",
+    "hover",
+    "checked",
+    "disabled"
+  ],
+  "variants": {
+    "hierarchy": [
+      "default",
+      "bordered",
+      "solid",
+      "closable",
+      "checkable"
+    ],
+    "size": [
+      "small",
+      "default",
+      "large"
+    ]
+  },
+  "rules": [
+    "同一语义的状态必须用同一颜色，不逐页改动",
+    "状态色必须配套文字，禁止只用颜色区分",
+    "单行标签数量超过 5 个时折叠或换行",
+    "可关闭标签的关闭图标点击区域不小于 16px"
+  ],
+  "pairs_with": [
+    "Table: 状态列用 Tag 呈现",
+    "Card: 卡片标题旁标注类型",
+    "Select: 多选回显已选项",
+    "Typography: 标签与正文保持字号层级差",
+    "Descriptions: 属性值用标签"
+  ],
+  "decision_priority": [
+    "若为数量提示 → Badge 优先于 Tag",
+    "若可点击跳转 → Link 优先",
+    "若为流程阶段 → Steps 优先"
+  ],
+  "anti_patterns": [
+    "同一状态在不同页面用不同颜色",
+    "只用颜色区分状态且无文字",
+    "满屏彩色标签，重要状态被淹没",
+    "标签文案过长导致换行破坏行高"
+  ],
+  "lint": {
+    "forbid_color_only_status": true
+  }
+}

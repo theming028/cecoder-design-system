@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>Menu 菜单</title>
+  <link rel="stylesheet" href="preview-scaffold.css">
+  <link rel="stylesheet" href="../colors_and_type.css">
+  <link rel="stylesheet" href="../components.css">
+  <style>
+    /* 交互动效用：Menu 交互动效
+       菜单项选中/高亮：background 0.15s standard（预览内覆盖 components.css 的 0.1s 默认过渡）
+       子菜单展开：content opacity 0→1 + translateY(4px→0)，0.2s standard
+       子菜单收起：反向过渡 0.2s，由脚本 setTimeout 延迟隐藏 */
+    .cecoder-menu-item {
+      transition: background 0.15s var(--transition-timing-function-standard),
+                  color 0.15s var(--transition-timing-function-standard);
+    }
+    .cecoder-menu-submenu-content {
+      opacity: 0;
+      transform: translateY(4px);
+      transition: opacity var(--transition-duration-2) var(--transition-timing-function-standard),
+                  transform var(--transition-duration-2) var(--transition-timing-function-spring);
+    }
+    .cecoder-menu-submenu-open .cecoder-menu-submenu-content {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <div class="pv-layout">
+    <aside class="pv-sidebar">
+      <div class="pv-nav">
+        <div class="pv-menu-group">入口</div>
+        <a href="../home.html">首页</a>
+        <a href="../docs/GETTING-STARTED.html">使用说明书</a>
+        <div class="pv-menu-group">组件</div>
+        <a href="../index.html#general">通用</a>
+        <a href="../index.html#layout">布局</a>
+        <a href="../index.html#navigation" class="active">导航</a>
+        <a href="../index.html#data-entry">数据录入</a>
+        <a href="../index.html#data-display">数据展示</a>
+        <a href="../index.html#feedback">反馈</a>
+        <a href="../index.html#other">其他</a>
+        <div class="pv-menu-group">资源</div>
+        <a href="../index.html#uikits">页面样板</a>
+        <a href="../index.html#docs">规范文档</a>
+      </div>
+    </aside>
+    <main class="pv-content">
+  <a class="pv-back" href="../index.html#navigation">← 返回组件库</a>
+  <div class="pv-header">
+    <h1>Menu 菜单</h1>
+    <p>源启菜单：垂直/水平模式，子菜单、选中态、折叠。映射自既有导航菜单。</p>
+  </div>
+
+  <!-- ============ 变体：垂直菜单（对应既有 Sidenav 布局） ============ -->
+  <!-- @copyable-start -->
+  <div class="pv-section">
+    <div class="pv-section__title">Vertical 垂直菜单（映射自既有 Sidenav 布局）</div>
+    <div class="row">
+      <div class="cecoder-menu cecoder-menu-vertical" data-component="menu" data-variant="vertical" data-state="default" style="width:200px;">
+        <div class="cecoder-menu-group">
+          <div class="cecoder-menu-group-title">总览</div>
+          <div class="cecoder-menu-item cecoder-menu-item-selected">
+            <span class="cecoder-menu-icon">
+              <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="12" height="12" rx="2"/><path d="M2 7h12M7 2v12"/></svg>
+            </span>
+            工作台
+          </div>
+          <div class="cecoder-menu-item">
+            <span class="cecoder-menu-icon">
+              <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 4l6-2 6 2v8l-6 2-6-2V4z"/><path d="M2 4l6 2 6-2M8 6v8"/></svg>
+            </span>
+            资源管理
+          </div>
+          <div class="cecoder-menu-item">
+            <span class="cecoder-menu-icon">
+              <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="6"/><path d="M8 4v4l3 2"/></svg>
+            </span>
+            监控告警
+          </div>
+        </div>
+        <div class="cecoder-menu-group">
+          <div class="cecoder-menu-group-title">系统</div>
+          <div class="cecoder-menu-item cecoder-menu-item-disabled">
+            <span class="cecoder-menu-icon">
+              <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="2.5"/><path d="M8 1.5v2M8 12.5v2M1.5 8h2M12.5 8h2M3.4 3.4l1.4 1.4M11.2 11.2l1.4 1.4M12.6 3.4l-1.4 1.4M4.8 11.2l-1.4 1.4"/></svg>
+            </span>
+            系统设置
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ 变体：水平菜单（对应既有 TopNav 布局） ============ -->
+  <div class="pv-section">
+    <div class="pv-section__title">Horizontal 水平菜单（映射自既有 TopNav 布局）</div>
+    <div class="row">
+      <div class="cecoder-menu cecoder-menu-horizontal" data-component="menu" data-variant="horizontal" data-state="default">
+        <div class="cecoder-menu-item cecoder-menu-item-selected">首页</div>
+        <div class="cecoder-menu-item">产品</div>
+        <div class="cecoder-menu-item">
+          文档
+          <span class="cecoder-menu-arrow">
+            <svg viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M2 4l4 4 4-4"/></svg>
+          </span>
+        </div>
+        <div class="cecoder-menu-item">支持</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ 变体：子菜单 ============ -->
+  <div class="pv-section">
+    <div class="pv-section__title">SubMenu 子菜单（展开态）</div>
+    <div class="row">
+      <div class="cecoder-menu cecoder-menu-vertical" data-component="menu" data-variant="submenu" data-state="expanded" style="width:200px;">
+        <div class="cecoder-menu-submenu cecoder-menu-submenu-open">
+          <div class="cecoder-menu-submenu-title">
+            项目空间
+            <span class="cecoder-menu-arrow">
+              <svg viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M2 4l4 4 4-4"/></svg>
+            </span>
+          </div>
+          <div class="cecoder-menu-submenu-content">
+            <div class="cecoder-menu-item cecoder-menu-item-selected">项目列表</div>
+            <div class="cecoder-menu-item">成员管理</div>
+            <div class="cecoder-menu-item">数据报表</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+  (function () {
+    'use strict';
+    /* component-menu：交互清单
+       1. 点击菜单项：同菜单内互斥选中（.cecoder-menu-item-selected）；disabled 项（.cecoder-menu-item-disabled）无效果
+       2. 点击子菜单标题（.cecoder-menu-submenu-title）：展开/收起子菜单（.cecoder-menu-submenu-open 切换 + content display 切换，箭头旋转随 open 态自动生效） */
+    document.querySelectorAll('.cecoder-menu-item').forEach(function (item) {
+      item.addEventListener('click', function () {
+        if (item.classList.contains('cecoder-menu-item-disabled')) { return; }
+        var menu = item.closest('.cecoder-menu');
+        if (menu) {
+          menu.querySelectorAll('.cecoder-menu-item').forEach(function (other) {
+            other.classList.remove('cecoder-menu-item-selected');
+          });
+        }
+        item.classList.add('cecoder-menu-item-selected');
+      });
+    });
+    document.querySelectorAll('.cecoder-menu-submenu-title').forEach(function (title) {
+      title.addEventListener('click', function () {
+        var sub = title.closest('.cecoder-menu-submenu');
+        if (!sub) { return; }
+        var content = sub.querySelector('.cecoder-menu-submenu-content');
+        if (sub.classList.contains('cecoder-menu-submenu-open')) {
+          // 收起：移除 open class 触发 0.2s 过渡（opacity/translate 反向），过渡结束后再隐藏内容
+          sub.classList.remove('cecoder-menu-submenu-open');
+          if (sub._collapseTimer) clearTimeout(sub._collapseTimer);
+          sub._collapseTimer = setTimeout(function () {
+            sub._collapseTimer = null;
+            if (content && !sub.classList.contains('cecoder-menu-submenu-open')) {
+              content.style.display = 'none';
+            }
+          }, 200);
+        } else {
+          // 展开：恢复显示 → 强制回流确立起始态（opacity 0 / translateY 4px）→ rAF 加 open class 触发过渡
+          if (sub._collapseTimer) { clearTimeout(sub._collapseTimer); sub._collapseTimer = null; }
+          if (content) {
+            content.style.display = '';
+            void content.offsetWidth;
+          }
+          requestAnimationFrame(function () {
+            if (sub) sub.classList.add('cecoder-menu-submenu-open');
+          });
+        }
+      });
+    });
+  })();
+  </script>
+    <!-- @copyable-end -->
+    </main>
+  </div>
+<script src="preview-copy.js"></script>
+</body>
+</html>

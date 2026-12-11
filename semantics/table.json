@@ -1,0 +1,88 @@
+{
+  "component": "Table",
+  "aliases": [
+    "表格",
+    "列表页主体",
+    "数据列表",
+    "排序",
+    "列筛选"
+  ],
+  "purpose": "以行列结构展示并可操作结构化数据，支持排序、筛选、分页、行选择与固定列。",
+  "use_when": [
+    "数据字段结构统一，需要按列对齐比较",
+    "需要排序、列筛选等数据操作",
+    "需要批量选择行后统一操作",
+    "需要固定表头或固定首列以支持横向滚动"
+  ],
+  "do_not_use_when": [
+    {
+      "condition": "条目内容差异大，无需列对齐",
+      "instead": "List 或 Card"
+    },
+    {
+      "condition": "数据是树形层级只需要浏览",
+      "instead": "Tree"
+    },
+    {
+      "condition": "只需展示少量键值对",
+      "instead": "Descriptions"
+    },
+    {
+      "condition": "移动端窄屏展示多列数据",
+      "instead": "List 配合卡片式条目"
+    }
+  ],
+  "states": [
+    "default",
+    "hover",
+    "selected",
+    "loading",
+    "empty"
+  ],
+  "variants": {
+    "hierarchy": [
+      "default",
+      "borderless",
+      "stripe",
+      "sortable",
+      "filterable",
+      "fixed",
+      "row-selection",
+      "expanded",
+      "tree",
+      "virtualized"
+    ]
+  },
+  "rules": [
+    "列宽按内容分配，操作列固定在最右",
+    "排序必须给出当前排序字段与方向的视觉标识",
+    "行选择必须与表头全选联动，含半选态",
+    "数据超过一屏必须配合分页或虚拟滚动",
+    "空数据必须展示空态且区分筛选无结果"
+  ],
+  "pairs_with": [
+    "Pagination: 表格底部分页",
+    "Empty: 无数据时替换表体",
+    "Checkbox: 行选择列",
+    "Button: 表格上方新建与批量操作",
+    "Badge/Tag: 状态列用标签呈现",
+    "Skeleton: 首次加载骨架"
+  ],
+  "decision_priority": [
+    "若条目异构 → List/Card 优先于 Table",
+    "若为层级浏览 → Tree 优先",
+    "若数据量极大 → virtualized 优先于分页"
+  ],
+  "anti_patterns": [
+    "列数过多不固定首列，横向滚动后不知是哪一行",
+    "排序无视觉标识，用户不知当前按什么排",
+    "表头全选不带半选态",
+    "筛选无结果与真的没数据用同一文案",
+    "操作列塞 5 个文字按钮，列宽撑爆"
+  ],
+  "lint": {
+    "max_actions_per_cell": 3,
+    "require_sort_indicator": true,
+    "forbid_selection_without_header_checkbox": true
+  }
+}

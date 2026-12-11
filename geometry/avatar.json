@@ -1,0 +1,170 @@
+{
+ "do_not_edit": true,
+ "generated_by": "scripts/gen-geometry.py",
+ "sources": [
+  "components.css"
+ ],
+ "slug": "avatar",
+ "rules": [
+  {
+   "origin": "components.css",
+   "selector": ".cecoder-avatar-group .cecoder-avatar",
+   "local_vars": null,
+   "geometry": {
+    "border": {
+     "raw": "2px solid var(--color-bg-1)",
+     "computed": "2px solid #ffffff"
+    },
+    "margin-left": {
+     "raw": "-8px",
+     "computed": "-8px"
+    }
+   }
+  },
+  {
+   "origin": "components.css",
+   "selector": ".cecoder-avatar-group .cecoder-avatar:first-child",
+   "local_vars": null,
+   "geometry": {
+    "margin-left": {
+     "raw": "0",
+     "computed": "0"
+    }
+   }
+  },
+  {
+   "origin": "components.css",
+   "selector": ".cecoder-avatar-circle",
+   "local_vars": null,
+   "geometry": {
+    "border-radius": {
+     "raw": "var(--border-radius-circle)",
+     "computed": "50%"
+    }
+   }
+  },
+  {
+   "origin": "components.css",
+   "selector": ".cecoder-avatar-square",
+   "local_vars": null,
+   "geometry": {
+    "border-radius": {
+     "raw": "var(--border-radius-medium)",
+     "computed": "4px"
+    }
+   }
+  },
+  {
+   "origin": "components.css",
+   "selector": ".cecoder-avatar-text",
+   "local_vars": null,
+   "geometry": {
+    "font-size": {
+     "raw": "var(--avatar-font-size, 11px)",
+     "computed": "11px"
+    },
+    "line-height": {
+     "raw": "1",
+     "computed": "1"
+    },
+    "font-weight": {
+     "raw": "400",
+     "computed": "400"
+    }
+   }
+  },
+  {
+   "origin": "preview:inline-style",
+   "selector": "(各演示实例的 style=\"\"，按出现次数排序)",
+   "observed_inline": {
+    "border-radius": [
+     [
+      "50%",
+      11
+     ],
+     [
+      "4px",
+      1
+     ]
+    ],
+    "font-size": [
+     [
+      "10px",
+      4
+     ],
+     [
+      "12px",
+      4
+     ],
+     [
+      "14px",
+      2
+     ],
+     [
+      "11px",
+      1
+     ],
+     [
+      "15px",
+      1
+     ]
+    ],
+    "gap": [
+     [
+      "20px",
+      3
+     ],
+     [
+      "0",
+      1
+     ]
+    ],
+    "height": [
+     [
+      "32px",
+      5
+     ],
+     [
+      "40px",
+      5
+     ],
+     [
+      "100%",
+      2
+     ],
+     [
+      "24px",
+      1
+     ],
+     [
+      "48px",
+      1
+     ]
+    ],
+    "width": [
+     [
+      "32px",
+      5
+     ],
+     [
+      "40px",
+      5
+     ],
+     [
+      "100%",
+      2
+     ],
+     [
+      "24px",
+      1
+     ],
+     [
+      "48px",
+      1
+     ]
+    ]
+   },
+   "geometry": {}
+  }
+ ]
+}

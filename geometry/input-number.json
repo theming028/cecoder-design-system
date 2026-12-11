@@ -1,0 +1,87 @@
+{
+ "do_not_edit": true,
+ "generated_by": "scripts/gen-geometry.py",
+ "sources": [
+  "preview/component-input-number.html"
+ ],
+ "slug": "input-number",
+ "rules": [
+  {
+   "origin": "preview/component-input-number.html",
+   "selector": ".cecoder-input-number-stepper",
+   "local_vars": null,
+   "geometry": {
+    "margin-left": {
+     "raw": "var(--spacing-4)",
+     "computed": "8px"
+    }
+   }
+  },
+  {
+   "origin": "preview/component-input-number.html",
+   "selector": ".cecoder-input-number-btn",
+   "local_vars": null,
+   "geometry": {
+    "width": {
+     "raw": "18px",
+     "computed": "18px"
+    },
+    "height": {
+     "raw": "14px",
+     "computed": "14px"
+    },
+    "border": {
+     "raw": "none",
+     "computed": "none"
+    },
+    "border-radius": {
+     "raw": "var(--border-radius-small)",
+     "computed": "2px"
+    },
+    "padding": {
+     "raw": "0",
+     "computed": "0"
+    }
+   }
+  },
+  {
+   "origin": "preview/component-input-number.html",
+   "selector": ".cecoder-input-number-btn svg",
+   "local_vars": null,
+   "geometry": {
+    "width": {
+     "raw": "8px",
+     "computed": "8px"
+    },
+    "height": {
+     "raw": "8px",
+     "computed": "8px"
+    }
+   }
+  },
+  {
+   "origin": "preview/component-input-number.html",
+   "selector": ".cecoder-input-number-hint",
+   "local_vars": null,
+   "geometry": {
+    "font-size": {
+     "raw": "var(--font-size-body-1)",
+     "computed": "12px"
+    }
+   }
+  },
+  {
+   "origin": "preview:inline-style",
+   "selector": "(各演示实例的 style=\"\"，按出现次数排序)",
+   "observed_inline": {
+    "width": [
+     [
+      "180px",
+      3
+     ]
+    ]
+   },
+   "geometry": {}
+  }
+ ]
+}

@@ -1,0 +1,63 @@
+{
+  "component": "Divider",
+  "aliases": [
+    "分割线",
+    "分隔"
+  ],
+  "purpose": "在同一容器内区隔不同语义的内容组，用一条线降低视觉粘连。",
+  "use_when": [
+    "表单内不同字段组之间分区",
+    "列表或详情页不同信息块之间分隔",
+    "卡片内标题与内容区之间",
+    "横向工具栏中区隔不同功能组（垂直分割线）"
+  ],
+  "do_not_use_when": [
+    {
+      "condition": "通过留白即可区隔的内容",
+      "instead": "Space 或直接使用间距 Token"
+    },
+    {
+      "condition": "需要区隔的是可点击的导航层级",
+      "instead": "Tabs 或 Breadcrumb"
+    },
+    {
+      "condition": "内容本身是独立卡片",
+      "instead": "Card 各自的边框与间距"
+    },
+    {
+      "condition": "需要在分割线中央放操作按钮",
+      "instead": "Toolbar 区或 Button 组合"
+    }
+  ],
+  "states": [
+    "default"
+  ],
+  "variants": {
+    "hierarchy": [
+      "horizontal",
+      "vertical",
+      "with-text"
+    ]
+  },
+  "rules": [
+    "颜色使用 --color-border-1 或 border-2，不自定义",
+    "同一页面分割线层级最多两档粗细",
+    "带文字的分割线文字用次要色，字号小于相邻标题",
+    "竖直分割线必须显式设置高度，不依赖父容器撑开"
+  ],
+  "pairs_with": [
+    "Form: 区隔字段分组，配合分组小标题使用",
+    "Card: 卡头与卡体之间，随卡片内边距对齐",
+    "Descriptions: 区隔多段描述列表",
+    "Space: 垂直排列时以 split 形式插入"
+  ],
+  "decision_priority": [
+    "若仅需视觉呼吸 → 间距 Token 优先于 Divider",
+    "若区隔的是导航维度 → Tabs 优先于 Divider"
+  ],
+  "anti_patterns": [
+    "每个区块之间都画线，页面碎片化",
+    "分割线与卡片边框同时存在，形成双线",
+    "用分割线替代信息层级（应通过标题层级解决）"
+  ]
+}

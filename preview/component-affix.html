@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>固钉 Affix</title>
+  <link rel="stylesheet" href="preview-scaffold.css">
+  <link rel="stylesheet" href="../colors_and_type.css">
+  <link rel="stylesheet" href="../components.css">
+  <style>
+    /* Affix 预览局部样式（Token 驱动，无硬编码色值） */
+    .cecoder-affix-scroll { height: 260px; overflow: auto; border: 1px solid var(--color-border-2); border-radius: var(--border-radius-medium); background: var(--color-bg-2); }
+    .cecoder-affix { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 8px 16px; background: var(--color-bg-2); box-shadow: inset 0 -1px 0 var(--color-border-1, #eaedf1); font-size: var(--font-size-body-3); color: var(--color-text-1); }
+    .cecoder-affix-static { position: static; box-shadow: none; }
+    .cecoder-affix-content { padding: 16px; font-size: var(--font-size-body-3); color: var(--color-text-2); line-height: 1.9; }
+  </style>
+</head>
+<body>
+  <div class="pv-layout">
+    <aside class="pv-sidebar">
+      <div class="pv-nav">
+        <div class="pv-menu-group">入口</div>
+        <a href="../home.html">首页</a>
+        <a href="../docs/GETTING-STARTED.html">使用说明书</a>
+        <div class="pv-menu-group">组件</div>
+        <a href="../index.html#general">通用</a>
+        <a href="../index.html#layout">布局</a>
+        <a href="../index.html#navigation" class="active">导航</a>
+        <a href="../index.html#data-entry">数据录入</a>
+        <a href="../index.html#data-display">数据展示</a>
+        <a href="../index.html#feedback">反馈</a>
+        <a href="../index.html#other">其他</a>
+        <div class="pv-menu-group">资源</div>
+        <a href="../index.html#uikits">页面样板</a>
+        <a href="../index.html#docs">规范文档</a>
+      </div>
+    </aside>
+    <main class="pv-content">
+  <a class="pv-back" href="../index.html#navigation">← 返回组件库</a>
+  <div class="pv-header">
+    <h1>Affix 固钉</h1>
+    <p>源启固钉：滚动容器内嵌固定条（offsetTop 模拟），吸附于顶部时白底 + 阴影始终可见。</p>
+  </div>
+
+  <!-- ============ 变体：容器内固定顶部 ============ -->
+  <!-- @copyable-start -->
+  <div class="pv-section">
+    <div class="pv-section__title">Affixed 滚动容器内固定在顶部（position: sticky 模拟 offsetTop）</div>
+    <div class="row">
+      <div class="cecoder-affix-scroll" data-component="affix" data-variant="affixed" data-state="fixed">
+        <div class="cecoder-affix">
+          <span>筛选条件 · 快捷操作工具栏</span>
+          <button class="cecoder-btn cecoder-btn-primary cecoder-btn-size-small">应用筛选</button>
+        </div>
+        <div class="cecoder-affix-content">
+          <p>该容器模拟页面滚动区域。滚动容器时，上方工具栏会吸附在容器顶部（position: sticky + top: 0 模拟 Affix 的 offsetTop 阈值），始终保持可见。</p>
+          <p>1. 设置 offsetTop 阈值：滚动位置超过阈值后固钉生效；</p>
+          <p>2. 容器内嵌固钉：工具栏不随内容滚出可视区，方便随时操作；</p>
+          <p>3. 吸附样式：白底（--color-bg-2）+ 底边 1px 硬线（box-shadow: inset 0 -1px 0 模拟，--color-border-1），与页面内容清晰分层。</p>
+          <p>下方为占位说明文字，用于撑起可滚动区域，验证固钉吸附效果。可继续添加更多内容以观察滚动行为。</p>
+          <p>在实际业务中，固钉常用于长表单的提交栏、列表页的筛选区、详情页的页签工具条等高频操作场景。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ 变体：未达到偏移量 ============ -->
+  <div class="pv-section">
+    <div class="pv-section__title">Static 未达到 offsetTop（固钉不生效，条随内容滚动）</div>
+    <div class="row">
+      <div class="cecoder-affix-scroll" data-component="affix" data-variant="static" data-state="default" style="height:320px;">
+        <div class="cecoder-affix-content">
+          <p>滚动前（未达到 offsetTop 阈值）固钉不吸附，工具条位于内容流中，随内容一同滚动。</p>
+          <p>1. 该状态对应 Affix 的 affixed=false：条处于文档流普通位置；</p>
+          <p>2. 一旦滚动位置越过阈值，工具条切换为 fixed 吸附态；</p>
+          <p>3. 开发者可通过 offsetTop 控制触发时机，避免首屏即吸附造成的遮挡。</p>
+        </div>
+        <div class="cecoder-affix cecoder-affix-static">
+          <span>占位工具条（静态态）</span>
+          <button class="cecoder-btn cecoder-btn-secondary cecoder-btn-size-small">示例按钮</button>
+        </div>
+        <div class="cecoder-affix-content">
+          <p>占位说明文字：对比上方"吸附态"示例，本示例中工具条位于内容之后、无粘性定位，滚动时会随内容移出可视区。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+    <!-- @copyable-end -->
+    </main>
+  </div>
+<script src="preview-copy.js"></script>
+</body>
+</html>

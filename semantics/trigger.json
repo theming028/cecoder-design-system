@@ -1,0 +1,65 @@
+{
+  "component": "Trigger",
+  "aliases": [
+    "弹层定位",
+    "自定义浮层"
+  ],
+  "purpose": "为任意子元素附加触发方式、十二方位定位与显隐控制，是弹层类组件的基础设施。",
+  "use_when": [
+    "需要自定义浮层但语义不属于 Tooltip/Popover/Popconfirm",
+    "需要精确控制浮层出现的位置与对齐",
+    "需要自定义触发方式（hover/click/contextMenu/focus）",
+    "构建业务专用的复杂浮层"
+  ],
+  "do_not_use_when": [
+    {
+      "condition": "语义明确属于气泡提示",
+      "instead": "Tooltip"
+    },
+    {
+      "condition": "需要承载较丰富内容与交互",
+      "instead": "Popover"
+    },
+    {
+      "condition": "需要操作前确认",
+      "instead": "Popconfirm"
+    },
+    {
+      "condition": "标准下拉选择",
+      "instead": "Select"
+    }
+  ],
+  "states": [
+    "default",
+    "hover",
+    "focus",
+    "active"
+  ],
+  "variants": {
+    "hierarchy": [
+      "标准弹层",
+      "鼠标跟随"
+    ]
+  },
+  "rules": [
+    "必须实现 Esc 关闭与点击外部关闭",
+    "定位必须有边界翻转逻辑，避免超出视口",
+    "浮层挂载需配合 Portal 避免裁切",
+    "触发方式必须与用户预期一致（hover 不用于含交互内容）"
+  ],
+  "pairs_with": [
+    "Portal: 浮层挂载到 body",
+    "Popover: 标准气泡场景优先用 Popover",
+    "Tooltip: 简短说明场景优先用 Tooltip"
+  ],
+  "decision_priority": [
+    "若有现成语义组件 → 语义组件优先于 Trigger 自建",
+    "若只需文字说明 → Tooltip 优先",
+    "若含按钮交互 → Popover 优先"
+  ],
+  "anti_patterns": [
+    "本可用 Tooltip 却用 Trigger 自建一套",
+    "无边界翻转，浮层在屏幕边缘被裁切",
+    "hover 触发但内容可交互，鼠标一动就消失"
+  ]
+}

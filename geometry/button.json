@@ -1,0 +1,416 @@
+{
+ "do_not_edit": true,
+ "generated_by": "scripts/gen-geometry.py",
+ "sources": [
+  "components.css"
+ ],
+ "slug": "button",
+ "rules": [
+  {
+   "origin": "components.css",
+   "selector": ".cecoder-btn",
+   "local_vars": null,
+   "geometry": {
+    "gap": {
+     "raw": "4px",
+     "computed": "4px"
+    },
+    "border": {
+     "raw": "1px solid transparent",
+     "computed": "1px solid transparent"
+    },
+    "border-radius": {
+     "raw": "var(--border-radius-medium)",
+     "computed": "4px"
+    },
+    "font-size": {
+     "raw": "var(--font-size-body-3)",
+     "computed": "14px"
+    },
+    "line-height": {
+     "raw": "1.5715",
+     "computed": "1.5715"
+    },
+    "padding": {
+     "raw": "0 16px",
+     "computed": "0 16px"
+    }
+   }
+  },
+  {
+   "origin": "components.css",
+   "selector": ".cecoder-btn:focus-visible",
+   "local_vars": null,
+   "geometry": {
+    "box-shadow": {
+     "raw": "0 0 0 2px var(--color-primary-light-2)",
+     "computed": "0 0 0 2px rgb(218, 228, 254)"
+    }
+   }
+  },
+  {
+   "origin": "components.css",
+   "selector": ".cecoder-btn-size-large",
+   "local_vars": null,
+   "geometry": {
+    "height": {
+     "raw": "36px",
+     "computed": "36px"
+    },
+    "font-size": {
+     "raw": "var(--font-size-body-3)",
+     "computed": "14px"
+    },
+    "padding": {
+     "raw": "0 20px",
+     "computed": "0 20px"
+    }
+   }
+  },
+  {
+   "origin": "components.css",
+   "selector": ".cecoder-btn-size-default",
+   "local_vars": null,
+   "geometry": {
+    "height": {
+     "raw": "32px",
+     "computed": "32px"
+    }
+   }
+  },
+  {
+   "origin": "components.css",
+   "selector": ".cecoder-btn-size-small",
+   "local_vars": null,
+   "geometry": {
+    "height": {
+     "raw": "28px",
+     "computed": "28px"
+    },
+    "padding": {
+     "raw": "0 12px",
+     "computed": "0 12px"
+    }
+   }
+  },
+  {
+   "origin": "components.css",
+   "selector": ".cecoder-btn-size-mini",
+   "local_vars": null,
+   "geometry": {
+    "height": {
+     "raw": "24px",
+     "computed": "24px"
+    },
+    "padding": {
+     "raw": "0 8px",
+     "computed": "0 8px"
+    },
+    "font-size": {
+     "raw": "var(--font-size-body-1)",
+     "computed": "12px"
+    }
+   }
+  },
+  {
+   "origin": "components.css",
+   "selector": ".cecoder-btn-primary",
+   "local_vars": {
+    "btn-bg": "var(--color-primary-6)",
+    "btn-ring": "var(--btn-bg)"
+   },
+   "geometry": {
+    "font-weight": {
+     "raw": "500",
+     "computed": "500"
+    },
+    "box-shadow": {
+     "raw": "0 0 0 1px var(--btn-ring)",
+     "computed": "0 0 0 1px rgb(55, 112, 247)"
+    }
+   }
+  },
+  {
+   "origin": "components.css",
+   "selector": ".cecoder-btn-primary:active",
+   "local_vars": {
+    "btn-bg": "var(--color-primary-7)",
+    "btn-ring": "var(--btn-bg)"
+   },
+   "geometry": {
+    "box-shadow": {
+     "raw": "0 0 0 0 var(--btn-ring)",
+     "computed": "0 0 0 0 rgb(52, 106, 233)"
+    }
+   }
+  },
+  {
+   "origin": "components.css",
+   "selector": ".cecoder-btn-secondary",
+   "local_vars": {
+    "btn-bg": "var(--color-bg-5)",
+    "btn-ring": "var(--btn-bg)"
+   },
+   "geometry": {
+    "box-shadow": {
+     "raw": "0 1px 2px rgba(15, 23, 42, 0.04), 0 0 0 1px var(--btn-ring)",
+     "computed": "0 1px 2px rgba(15, 23, 42, 0.04), 0 0 0 1px #ffffff"
+    }
+   }
+  },
+  {
+   "origin": "components.css",
+   "selector": ".cecoder-btn-secondary:active",
+   "local_vars": {
+    "btn-bg": "var(--color-bg-5)",
+    "btn-ring": "var(--btn-bg)"
+   },
+   "geometry": {
+    "box-shadow": {
+     "raw": "0 1px 2px rgba(15, 23, 42, 0.04), 0 0 0 0 var(--btn-ring)",
+     "computed": "0 1px 2px rgba(15, 23, 42, 0.04), 0 0 0 0 #ffffff"
+    }
+   }
+  },
+  {
+   "origin": "components.css",
+   "selector": ".cecoder-btn-outline",
+   "local_vars": null,
+   "geometry": {
+    "box-shadow": {
+     "raw": "0 0 0 1px var(--color-primary-6), inset 0 0 0 0px var(--color-primary-6)",
+     "computed": "0 0 0 1px rgb(55, 112, 247), inset 0 0 0 0px rgb(55, 112, 247)"
+    }
+   }
+  },
+  {
+   "origin": "components.css",
+   "selector": ".cecoder-btn-outline:active",
+   "local_vars": null,
+   "geometry": {
+    "box-shadow": {
+     "raw": "0 0 0 0px var(--color-primary-6), inset 0 0 0 1px var(--color-primary-6)",
+     "computed": "0 0 0 0px rgb(55, 112, 247), inset 0 0 0 1px rgb(55, 112, 247)"
+    }
+   }
+  },
+  {
+   "origin": "components.css",
+   "selector": ".cecoder-btn-dashed",
+   "local_vars": {
+    "btn-ring": "transparent"
+   },
+   "geometry": {
+    "box-shadow": {
+     "raw": "0 0 0 1px var(--btn-ring)",
+     "computed": "0 0 0 1px transparent"
+    }
+   }
+  },
+  {
+   "origin": "components.css",
+   "selector": ".cecoder-btn-dashed:hover",
+   "local_vars": {
+    "btn-ring": "var(--color-primary-light-1)"
+   },
+   "geometry": {
+    "box-shadow": {
+     "raw": "0 0 0 1px var(--btn-ring)",
+     "computed": "0 0 0 1px rgb(245, 248, 255)"
+    }
+   }
+  },
+  {
+   "origin": "components.css",
+   "selector": ".cecoder-btn-dashed:active",
+   "local_vars": {
+    "btn-ring": "var(--color-primary-light-2)"
+   },
+   "geometry": {
+    "box-shadow": {
+     "raw": "0 0 0 0px var(--btn-ring)",
+     "computed": "0 0 0 0px rgb(218, 228, 254)"
+    }
+   }
+  },
+  {
+   "origin": "components.css",
+   "selector": ".cecoder-btn-text",
+   "local_vars": {
+    "btn-ring": "transparent"
+   },
+   "geometry": {
+    "box-shadow": {
+     "raw": "0 0 0 1px var(--btn-ring)",
+     "computed": "0 0 0 1px transparent"
+    }
+   }
+  },
+  {
+   "origin": "components.css",
+   "selector": ".cecoder-btn-text:hover",
+   "local_vars": {
+    "btn-ring": "var(--color-fill-1)"
+   },
+   "geometry": {
+    "box-shadow": {
+     "raw": "0 0 0 1px var(--btn-ring)",
+     "computed": "0 0 0 1px rgb(247, 247, 247)"
+    }
+   }
+  },
+  {
+   "origin": "components.css",
+   "selector": ".cecoder-btn-text:active",
+   "local_vars": {
+    "btn-ring": "var(--color-fill-2)"
+   },
+   "geometry": {
+    "box-shadow": {
+     "raw": "0 0 0 0px var(--btn-ring)",
+     "computed": "0 0 0 0px rgb(242, 242, 242)"
+    }
+   }
+  },
+  {
+   "origin": "components.css",
+   "selector": ".cecoder-btn-danger",
+   "local_vars": {
+    "btn-bg": "var(--color-danger-6)",
+    "btn-ring": "var(--btn-bg)"
+   },
+   "geometry": {
+    "font-weight": {
+     "raw": "500",
+     "computed": "500"
+    },
+    "box-shadow": {
+     "raw": "0 0 0 1px var(--btn-ring)",
+     "computed": "0 0 0 1px rgb(245, 63, 63)"
+    }
+   }
+  },
+  {
+   "origin": "components.css",
+   "selector": ".cecoder-btn-danger:active",
+   "local_vars": {
+    "btn-bg": "var(--color-danger-6)",
+    "btn-ring": "var(--btn-bg)"
+   },
+   "geometry": {
+    "box-shadow": {
+     "raw": "0 0 0 0 var(--btn-ring)",
+     "computed": "0 0 0 0 rgb(245, 63, 63)"
+    }
+   }
+  },
+  {
+   "origin": "components.css",
+   "selector": ".cecoder-btn-warning",
+   "local_vars": {
+    "btn-bg": "var(--color-warning-6)",
+    "btn-ring": "var(--btn-bg)"
+   },
+   "geometry": {
+    "font-weight": {
+     "raw": "500",
+     "computed": "500"
+    },
+    "box-shadow": {
+     "raw": "0 0 0 1px var(--btn-ring)",
+     "computed": "0 0 0 1px rgb(255, 125, 0)"
+    }
+   }
+  },
+  {
+   "origin": "components.css",
+   "selector": ".cecoder-btn-warning:active",
+   "local_vars": {
+    "btn-bg": "var(--color-warning-6)",
+    "btn-ring": "var(--btn-bg)"
+   },
+   "geometry": {
+    "box-shadow": {
+     "raw": "0 0 0 0 var(--btn-ring)",
+     "computed": "0 0 0 0 rgb(255, 125, 0)"
+    }
+   }
+  },
+  {
+   "origin": "components.css",
+   "selector": ".cecoder-btn-success",
+   "local_vars": {
+    "btn-bg": "var(--color-success-6)",
+    "btn-ring": "var(--btn-bg)"
+   },
+   "geometry": {
+    "font-weight": {
+     "raw": "500",
+     "computed": "500"
+    },
+    "box-shadow": {
+     "raw": "0 0 0 1px var(--btn-ring)",
+     "computed": "0 0 0 1px rgb(59, 179, 70)"
+    }
+   }
+  },
+  {
+   "origin": "components.css",
+   "selector": ".cecoder-btn-success:active",
+   "local_vars": {
+    "btn-bg": "var(--color-success-6)",
+    "btn-ring": "var(--btn-bg)"
+   },
+   "geometry": {
+    "box-shadow": {
+     "raw": "0 0 0 0 var(--btn-ring)",
+     "computed": "0 0 0 0 rgb(59, 179, 70)"
+    }
+   }
+  },
+  {
+   "origin": "components.css",
+   "selector": ".cecoder-btn-group .cecoder-btn + .cecoder-btn",
+   "local_vars": null,
+   "geometry": {
+    "margin-left": {
+     "raw": "-1px",
+     "computed": "-1px"
+    }
+   }
+  },
+  {
+   "origin": "components.css",
+   "selector": "td.cecoder-table-operation .cecoder-btn",
+   "local_vars": null,
+   "geometry": {
+    "font-size": {
+     "raw": "var(--font-size-body-3)",
+     "computed": "14px"
+    }
+   }
+  },
+  {
+   "origin": "components.css",
+   "selector": "td.cecoder-table-operation .cecoder-btn-size-mini",
+   "local_vars": null,
+   "geometry": {
+    "padding": {
+     "raw": "0 4px",
+     "computed": "0 4px"
+    }
+   }
+  },
+  {
+   "origin": "components.css",
+   "selector": ".cecoder-list-item-action .cecoder-btn",
+   "local_vars": null,
+   "geometry": {
+    "font-size": {
+     "raw": "var(--font-size-body-3)",
+     "computed": "14px"
+    }
+   }
+  }
+ ]
+}

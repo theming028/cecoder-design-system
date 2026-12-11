@@ -1,0 +1,79 @@
+{
+  "component": "TimePicker",
+  "aliases": [
+    "时间选择",
+    "时刻",
+    "时分秒"
+  ],
+  "purpose": "以面板或键入方式选择一天内的具体时刻，避免手工输入时间格式错误。",
+  "use_when": [
+    "需要设置具体时刻（如 09:30）",
+    "需要选择时间范围（工作时间段）",
+    "定时任务需要配置执行时间",
+    "需要 12 或 24 小时制展示"
+  ],
+  "do_not_use_when": [
+    {
+      "condition": "需要选择日期",
+      "instead": "DatePicker"
+    },
+    {
+      "condition": "需要选择日期时间的组合",
+      "instead": "DatePicker 配合 TimePicker 组合"
+    },
+    {
+      "condition": "时间取值来自固定班次枚举",
+      "instead": "Select"
+    },
+    {
+      "condition": "需要选择持续时长",
+      "instead": "InputNumber 配合单位"
+    }
+  ],
+  "states": [
+    "default",
+    "hover",
+    "focus",
+    "disabled",
+    "selected"
+  ],
+  "variants": {
+    "hierarchy": [
+      "panel",
+      "range",
+      "12hours",
+      "step",
+      "clearable",
+      "confirm"
+    ],
+    "size": [
+      "mini",
+      "small",
+      "medium",
+      "large"
+    ]
+  },
+  "rules": [
+    "必须明确 12 或 24 小时制，全站统一",
+    "时间范围时结束时间必须晚于开始时间",
+    "必须支持直接键入，不仅限面板点选",
+    "分钟步进按业务设置，避免出现 09:37 这类零碎值"
+  ],
+  "pairs_with": [
+    "DatePicker: 组合选择日期与时刻",
+    "Form: 挂在 FormItem 下校验",
+    "Select: 固定班次场景的替代方案",
+    "Table: 筛选栏的时间条件"
+  ],
+  "decision_priority": [
+    "若需日期 → DatePicker 优先",
+    "若为固定班次 → Select 优先于 TimePicker",
+    "若需时长 → InputNumber + 单位优先"
+  ],
+  "anti_patterns": [
+    "12/24 小时制混用，同一页面出现 2:00 PM 与 14:00",
+    "结束时间早于开始时间不报错",
+    "只能点选不能键入，效率极低",
+    "分钟不限步进，产生大量无意义时刻"
+  ]
+}

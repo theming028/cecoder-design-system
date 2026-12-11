@@ -1,0 +1,53 @@
+{
+ "do_not_edit": true,
+ "generated_by": "scripts/gen-geometry.py",
+ "sources": [],
+ "slug": "divider",
+ "rules": [
+  {
+   "origin": "preview:inline-style",
+   "selector": "(各演示实例的 style=\"\"，按出现次数排序)",
+   "observed_inline": {
+    "font-size": [
+     [
+      "var(--font-size-body-3)",
+      6
+     ]
+    ],
+    "gap": [
+     [
+      "16px",
+      4
+     ]
+    ],
+    "height": [
+     [
+      "1px",
+      5
+     ],
+     [
+      "1em",
+      3
+     ]
+    ],
+    "margin": [
+     [
+      "16px 0",
+      4
+     ],
+     [
+      "0",
+      2
+     ]
+    ],
+    "width": [
+     [
+      "1px",
+      3
+     ]
+    ]
+   },
+   "geometry": {}
+  }
+ ]
+}

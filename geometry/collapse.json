@@ -1,0 +1,21 @@
+{
+ "do_not_edit": true,
+ "generated_by": "scripts/gen-geometry.py",
+ "sources": [
+  "preview/component-collapse.html"
+ ],
+ "slug": "collapse",
+ "rules": [
+  {
+   "origin": "preview/component-collapse.html",
+   "selector": ".cecoder-collapse-item .cecoder-collapse-item-content",
+   "local_vars": null,
+   "geometry": {
+    "max-height": {
+     "raw": "0",
+     "computed": "0"
+    }
+   }
+  }
+ ]
+}

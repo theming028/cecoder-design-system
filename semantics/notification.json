@@ -1,0 +1,70 @@
+{
+  "component": "Notification",
+  "aliases": [
+    "通知卡片",
+    "系统通知",
+    "右上角提醒"
+  ],
+  "purpose": "在屏幕角落弹出卡片式通知，承载标题与正文，适合需要用户知晓但不必立即阻断的消息。",
+  "use_when": [
+    "异步任务完成需要告知用户",
+    "系统级公告或版本更新提醒",
+    "需要用户稍后处理的消息提醒",
+    "消息内容较多需要标题加正文"
+  ],
+  "do_not_use_when": [
+    {
+      "condition": "只是操作结果的轻量反馈",
+      "instead": "Message"
+    },
+    {
+      "condition": "需要长期保留在页面内",
+      "instead": "Alert"
+    },
+    {
+      "condition": "必须立即处理才能继续",
+      "instead": "Modal"
+    },
+    {
+      "condition": "需要在页面内标记未读",
+      "instead": "Badge 或 Message 中心"
+    }
+  ],
+  "states": [
+    "default",
+    "hover",
+    "focus"
+  ],
+  "variants": {
+    "hierarchy": [
+      "info",
+      "success",
+      "error",
+      "warning",
+      "normal"
+    ]
+  },
+  "rules": [
+    "必须支持手动关闭，且重要通知不自动消失",
+    "同屏最多 3 条，超出排队",
+    "标题控制在一行，正文不超过三行",
+    "可带一个操作按钮，不放多个"
+  ],
+  "pairs_with": [
+    "Button: 通知内的查看或处理入口",
+    "Avatar: 通知中的发起人",
+    "Message: 轻量反馈改用 Message",
+    "Alert: 需长期展示改用 Alert"
+  ],
+  "decision_priority": [
+    "若轻量即时反馈 → Message 优先",
+    "若需长期可见 → Alert 优先",
+    "若必须立即处理 → Modal 优先"
+  ],
+  "anti_patterns": [
+    "所有通知 3 秒自动消失，重要消息漏看",
+    "同时弹出十几条通知铺满屏幕",
+    "通知内放多个按钮，用户不知该点哪个",
+    "用通知替代页面内的消息中心"
+  ]
+}

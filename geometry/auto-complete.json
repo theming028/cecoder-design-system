@@ -1,0 +1,115 @@
+{
+ "do_not_edit": true,
+ "generated_by": "scripts/gen-geometry.py",
+ "sources": [
+  "preview/component-auto-complete.html"
+ ],
+ "slug": "auto-complete",
+ "rules": [
+  {
+   "origin": "preview/component-auto-complete.html",
+   "selector": ".cecoder-autocomplete-popup",
+   "local_vars": null,
+   "geometry": {
+    "top": {
+     "raw": "calc(100% + 4px)",
+     "computed": "calc(100% + 4px)"
+    },
+    "left": {
+     "raw": "0",
+     "computed": "0"
+    },
+    "right": {
+     "raw": "0",
+     "computed": "0"
+    },
+    "border": {
+     "raw": "1px solid var(--color-border-2)",
+     "computed": "1px solid rgb(229, 229, 229)"
+    },
+    "border-radius": {
+     "raw": "var(--border-radius-large)",
+     "computed": "8px"
+    },
+    "box-shadow": {
+     "raw": "var(--shadow2-down)",
+     "computed": "0 4px 10px rgba(0, 0, 0, 0.1)"
+    },
+    "padding": {
+     "raw": "var(--spacing-3)",
+     "computed": "6px"
+    }
+   }
+  },
+  {
+   "origin": "preview/component-auto-complete.html",
+   "selector": ".cecoder-autocomplete-list",
+   "local_vars": null,
+   "geometry": {
+    "margin": {
+     "raw": "0",
+     "computed": "0"
+    },
+    "padding": {
+     "raw": "0",
+     "computed": "0"
+    }
+   }
+  },
+  {
+   "origin": "preview/component-auto-complete.html",
+   "selector": ".cecoder-autocomplete-item",
+   "local_vars": null,
+   "geometry": {
+    "height": {
+     "raw": "32px",
+     "computed": "32px"
+    },
+    "padding": {
+     "raw": "0 var(--spacing-6)",
+     "computed": "0 12px"
+    },
+    "margin-bottom": {
+     "raw": "2px",
+     "computed": "2px"
+    },
+    "border-radius": {
+     "raw": "var(--border-radius-medium)",
+     "computed": "4px"
+    },
+    "font-size": {
+     "raw": "var(--font-size-body-3)",
+     "computed": "14px"
+    }
+   }
+  },
+  {
+   "origin": "preview/component-auto-complete.html",
+   "selector": ".cecoder-autocomplete-empty",
+   "local_vars": null,
+   "geometry": {
+    "padding": {
+     "raw": "var(--spacing-7) var(--spacing-6)",
+     "computed": "16px 12px"
+    },
+    "font-size": {
+     "raw": "var(--font-size-body-2)",
+     "computed": "13px"
+    }
+   }
+  },
+  {
+   "origin": "preview:inline-style",
+   "selector": "(各演示实例的 style=\"\"，按出现次数排序)",
+   "observed_inline": {
+    "width": [
+     [
+      "280px",
+      2
+     ]
+    ]
+   },
+   "geometry": {}
+  }
+ ]
+}

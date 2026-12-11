@@ -1,0 +1,101 @@
+{
+ "do_not_edit": true,
+ "generated_by": "scripts/gen-geometry.py",
+ "sources": [],
+ "slug": "typography",
+ "rules": [
+  {
+   "origin": "preview:inline-style",
+   "selector": "(各演示实例的 style=\"\"，按出现次数排序)",
+   "observed_inline": {
+    "font-size": [
+     [
+      "var(--font-size-body-3)",
+      15
+     ],
+     [
+      "var(--font-size-body-1)",
+      11
+     ],
+     [
+      "var(--font-size-body-2)",
+      3
+     ],
+     [
+      "var(--font-size-title-3)",
+      1
+     ],
+     [
+      "var(--font-size-title-2)",
+      1
+     ],
+     [
+      "var(--font-size-title-1)",
+      1
+     ]
+    ],
+    "gap": [
+     [
+      "24px",
+      9
+     ],
+     [
+      "6px",
+      2
+     ]
+    ],
+    "height": [
+     [
+      "32px",
+      1
+     ]
+    ],
+    "line-height": [
+     [
+      "1.5715",
+      3
+     ],
+     [
+      "1.33",
+      1
+     ],
+     [
+      "1.4",
+      1
+     ],
+     [
+      "1.5",
+      1
+     ]
+    ],
+    "margin": [
+     [
+      "0",
+      7
+     ]
+    ],
+    "padding": [
+     [
+      "0 6px",
+      1
+     ],
+     [
+      "0 12px",
+      1
+     ]
+    ],
+    "width": [
+     [
+      "72px",
+      9
+     ],
+     [
+      "200px",
+      1
+     ]
+    ]
+   },
+   "geometry": {}
+  }
+ ]
+}

@@ -1,0 +1,96 @@
+{
+ "do_not_edit": true,
+ "generated_by": "scripts/gen-geometry.py",
+ "sources": [
+  "preview/component-cascader.html"
+ ],
+ "slug": "cascader",
+ "rules": [
+  {
+   "origin": "preview/component-cascader.html",
+   "selector": ".cecoder-cascader-popup",
+   "local_vars": null,
+   "geometry": {
+    "top": {
+     "raw": "calc(100% + 4px)",
+     "computed": "calc(100% + 4px)"
+    },
+    "left": {
+     "raw": "0",
+     "computed": "0"
+    },
+    "border": {
+     "raw": "1px solid var(--color-border-2)",
+     "computed": "1px solid rgb(229, 229, 229)"
+    },
+    "border-radius": {
+     "raw": "var(--border-radius-large)",
+     "computed": "8px"
+    },
+    "box-shadow": {
+     "raw": "var(--shadow2-down)",
+     "computed": "0 4px 10px rgba(0, 0, 0, 0.1)"
+    },
+    "padding": {
+     "raw": "var(--spacing-3)",
+     "computed": "6px"
+    }
+   }
+  },
+  {
+   "origin": "preview/component-cascader.html",
+   "selector": ".cecoder-cascader-column",
+   "local_vars": null,
+   "geometry": {
+    "min-width": {
+     "raw": "128px",
+     "computed": "128px"
+    },
+    "padding": {
+     "raw": "var(--spacing-1)",
+     "computed": "2px"
+    }
+   }
+  },
+  {
+   "origin": "preview/component-cascader.html",
+   "selector": ".cecoder-cascader-item",
+   "local_vars": null,
+   "geometry": {
+    "padding": {
+     "raw": "5px var(--spacing-6)",
+     "computed": "5px 12px"
+    },
+    "margin-bottom": {
+     "raw": "2px",
+     "computed": "2px"
+    },
+    "border-radius": {
+     "raw": "var(--border-radius-small)",
+     "computed": "2px"
+    },
+    "font-size": {
+     "raw": "var(--font-size-body-3)",
+     "computed": "14px"
+    },
+    "gap": {
+     "raw": "var(--spacing-3)",
+     "computed": "6px"
+    }
+   }
+  },
+  {
+   "origin": "preview:inline-style",
+   "selector": "(各演示实例的 style=\"\"，按出现次数排序)",
+   "observed_inline": {
+    "width": [
+     [
+      "260px",
+      2
+     ]
+    ]
+   },
+   "geometry": {}
+  }
+ ]
+}

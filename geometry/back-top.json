@@ -1,0 +1,66 @@
+{
+ "do_not_edit": true,
+ "generated_by": "scripts/gen-geometry.py",
+ "sources": [
+  "preview/component-back-top.html"
+ ],
+ "slug": "back-top",
+ "rules": [
+  {
+   "origin": "preview/component-back-top.html",
+   "selector": ".cecoder-backtop",
+   "local_vars": null,
+   "geometry": {
+    "width": {
+     "raw": "40px",
+     "computed": "40px"
+    },
+    "height": {
+     "raw": "40px",
+     "computed": "40px"
+    },
+    "padding": {
+     "raw": "0",
+     "computed": "0"
+    },
+    "border": {
+     "raw": "none",
+     "computed": "none"
+    },
+    "border-radius": {
+     "raw": "var(--border-radius-circle)",
+     "computed": "50%"
+    },
+    "box-shadow": {
+     "raw": "var(--shadow2-down)",
+     "computed": "0 4px 10px rgba(0, 0, 0, 0.1)"
+    }
+   }
+  },
+  {
+   "origin": "preview:inline-style",
+   "selector": "(各演示实例的 style=\"\"，按出现次数排序)",
+   "observed_inline": {
+    "font-size": [
+     [
+      "var(--font-size-body-2)",
+      2
+     ]
+    ],
+    "gap": [
+     [
+      "24px",
+      1
+     ]
+    ],
+    "width": [
+     [
+      "100%",
+      1
+     ]
+    ]
+   },
+   "geometry": {}
+  }
+ ]
+}

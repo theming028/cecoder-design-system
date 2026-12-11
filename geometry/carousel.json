@@ -1,0 +1,177 @@
+{
+ "do_not_edit": true,
+ "generated_by": "scripts/gen-geometry.py",
+ "sources": [
+  "preview/component-carousel.html"
+ ],
+ "slug": "carousel",
+ "rules": [
+  {
+   "origin": "preview/component-carousel.html",
+   "selector": ".cecoder-carousel",
+   "local_vars": null,
+   "geometry": {
+    "width": {
+     "raw": "400px",
+     "computed": "400px"
+    },
+    "height": {
+     "raw": "200px",
+     "computed": "200px"
+    },
+    "border-radius": {
+     "raw": "var(--border-radius-large)",
+     "computed": "8px"
+    }
+   }
+  },
+  {
+   "origin": "preview/component-carousel.html",
+   "selector": ".cecoder-carousel-item",
+   "local_vars": null,
+   "geometry": {
+    "inset": {
+     "raw": "0",
+     "computed": "0"
+    },
+    "font-size": {
+     "raw": "var(--font-size-title-2)",
+     "computed": "20px"
+    },
+    "font-weight": {
+     "raw": "600",
+     "computed": "600"
+    }
+   }
+  },
+  {
+   "origin": "preview/component-carousel.html",
+   "selector": ".cecoder-carousel-arrow",
+   "local_vars": null,
+   "geometry": {
+    "top": {
+     "raw": "50%",
+     "computed": "50%"
+    },
+    "width": {
+     "raw": "28px",
+     "computed": "28px"
+    },
+    "height": {
+     "raw": "28px",
+     "computed": "28px"
+    },
+    "border": {
+     "raw": "none",
+     "computed": "none"
+    },
+    "border-radius": {
+     "raw": "var(--border-radius-circle)",
+     "computed": "50%"
+    }
+   }
+  },
+  {
+   "origin": "preview/component-carousel.html",
+   "selector": ".cecoder-carousel-arrow-prev",
+   "local_vars": null,
+   "geometry": {
+    "left": {
+     "raw": "12px",
+     "computed": "12px"
+    }
+   }
+  },
+  {
+   "origin": "preview/component-carousel.html",
+   "selector": ".cecoder-carousel-arrow-next",
+   "local_vars": null,
+   "geometry": {
+    "right": {
+     "raw": "12px",
+     "computed": "12px"
+    }
+   }
+  },
+  {
+   "origin": "preview/component-carousel.html",
+   "selector": ".cecoder-carousel-dots",
+   "local_vars": null,
+   "geometry": {
+    "bottom": {
+     "raw": "10px",
+     "computed": "10px"
+    },
+    "left": {
+     "raw": "0",
+     "computed": "0"
+    },
+    "right": {
+     "raw": "0",
+     "computed": "0"
+    },
+    "gap": {
+     "raw": "var(--spacing-3)",
+     "computed": "6px"
+    }
+   }
+  },
+  {
+   "origin": "preview/component-carousel.html",
+   "selector": ".cecoder-carousel-dot",
+   "local_vars": null,
+   "geometry": {
+    "width": {
+     "raw": "8px",
+     "computed": "8px"
+    },
+    "height": {
+     "raw": "8px",
+     "computed": "8px"
+    },
+    "padding": {
+     "raw": "0",
+     "computed": "0"
+    },
+    "border": {
+     "raw": "none",
+     "computed": "none"
+    },
+    "border-radius": {
+     "raw": "var(--border-radius-circle)",
+     "computed": "50%"
+    }
+   }
+  },
+  {
+   "origin": "preview/component-carousel.html",
+   "selector": ".cecoder-carousel-dot-active",
+   "local_vars": null,
+   "geometry": {
+    "width": {
+     "raw": "20px",
+     "computed": "20px"
+    },
+    "border-radius": {
+     "raw": "var(--border-radius-small)",
+     "computed": "2px"
+    }
+   }
+  },
+  {
+   "origin": "preview/component-carousel.html",
+   "selector": ".cecoder-carousel-note",
+   "local_vars": null,
+   "geometry": {
+    "margin-top": {
+     "raw": "var(--spacing-4)",
+     "computed": "8px"
+    },
+    "font-size": {
+     "raw": "var(--font-size-body-1)",
+     "computed": "12px"
+    }
+   }
+  }
+ ]
+}

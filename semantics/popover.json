@@ -1,0 +1,69 @@
+{
+  "component": "Popover",
+  "aliases": [
+    "气泡卡片",
+    "浮层详情",
+    "快捷操作面板"
+  ],
+  "purpose": "在触发元素旁浮出承载较丰富内容的面板，用于展示额外信息或快捷操作。",
+  "use_when": [
+    "需要展示比 Tooltip 更丰富的内容（多行、按钮）",
+    "快捷操作面板收纳次要动作",
+    "用户信息卡展示",
+    "需要浮层内可交互（点击按钮、输入）"
+  ],
+  "do_not_use_when": [
+    {
+      "condition": "只需一句简短说明文字",
+      "instead": "Tooltip"
+    },
+    {
+      "condition": "需要在操作前做确认",
+      "instead": "Popconfirm"
+    },
+    {
+      "condition": "内容需要长时间阅读或复杂编辑",
+      "instead": "Drawer 或 Modal"
+    },
+    {
+      "condition": "候选项中选一个值",
+      "instead": "Select"
+    }
+  ],
+  "states": [
+    "default",
+    "hover",
+    "focus",
+    "disabled"
+  ],
+  "variants": {
+    "hierarchy": [
+      "default",
+      "no-arrow",
+      "controlled"
+    ]
+  },
+  "rules": [
+    "浮层必须支持 Esc 关闭与点击外部关闭",
+    "浮层内容宽度受限，不做成整页面板",
+    "hover 触发的浮层在内容需交互时应改为 click 触发",
+    "浮层不得遮挡触发元素本身"
+  ],
+  "pairs_with": [
+    "Button: 图标按钮触发快捷操作面板",
+    "Avatar: 悬停展示用户信息卡",
+    "Table: 单元格内容溢出时展示补充信息",
+    "Typography: 长文本省略后展示全文"
+  ],
+  "decision_priority": [
+    "若只是一句说明 → Tooltip 优先于 Popover",
+    "若需确认操作 → Popconfirm 优先",
+    "若内容复杂 → Drawer/Modal 优先于 Popover"
+  ],
+  "anti_patterns": [
+    "hover 触发但浮层内有按钮，鼠标移过去就关",
+    "浮层内塞表单，用户操作一半被关闭",
+    "浮层不能 Esc 关闭，键盘用户被困",
+    "用 Popover 承载整页级内容"
+  ]
+}

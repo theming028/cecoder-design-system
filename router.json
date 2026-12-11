@@ -1,0 +1,246 @@
+{
+  "_comment": "CECoder 设计系统 · 机器可读路由表。把 SKILL.md 的散文决策树固化为 agent 可确定性执行的结构。人类入口仍是 SKILL.md；两者如有出入以 SKILL.md 为准并回报漂移。",
+  "version": 1,
+  "entryDoc": "SKILL.md",
+  "pathAlias": {
+    "cecoder/": "DS 目录别名：完整工作仓里是 cecoder-design-system/，独立仓里就是仓库根（历史命名残留，不存在 cecoder/ 子目录）"
+  },
+  "singleSourceOfTruth": {
+    "componentIndex": "components/index.json",
+    "registry": "component-registry.json",
+    "dslCapabilityBoundary": "dsl/emitters.json",
+    "healthCheck": "python3 scripts/health-check.py",
+    "tokenSemantics": "token-semantics.json（生成源 scripts/gen-token-semantics.py）",
+    "elementIndex": "element-index.json（生成源 scripts/gen-recognition.py）"
+  },
+  "rules": [
+    {
+      "id": "dsl-page-generation",
+      "when": "生成可交付页面，且页面用到的全部组件 slug ⊆ dsl/emitters.json 的 coveredOfficialSlugs ∪ pageLevelNodes",
+      "workflow": "SKILL.md 工作流 0",
+      "read": [
+        "element-index.json",
+        "dsl/emitters.json",
+        "docs/prd-to-dsl.md",
+        "dsl/schema.json",
+        "dsl/examples/resource-list.yq.yaml",
+        "patterns.md"
+      ],
+      "produce": "dsl/output/<meta.name>.html（自包含）",
+      "validate": [
+        "python3 scripts/asset-lookup.py --stats",
+        "python3 scripts/yq-build.py --json <page.yq.yaml>",
+        "python3 scripts/preview-audit.py <output.html> --out _audit"
+      ],
+      "gate": "EVALUATOR.md（六维度 + 三红线）",
+      "fallback": "manual-page-generation",
+      "onFail": "yq-build --json 的结构化错误回流给生成方修正 YAML 后重试；组件不在白名单则改走 manual-page-generation，勿硬写",
+      "preflight": "scripts/asset-lookup.py（把 PRD 元素解析成 slug 集合后再判决策门）"
+    },
+    {
+      "id": "manual-page-generation",
+      "when": "任一所需组件不在 dsl/emitters.json 白名单，或页面形态超出 DSL schema",
+      "workflow": "SKILL.md 工作流 1",
+      "read": [
+        "element-index.json",
+        "token-semantics.json",
+        "patterns.md",
+        "components/{slug}.json",
+        "preview/component-{slug}.html",
+        "preview-format.md",
+        "tokens.md",
+        "a11y.md"
+      ],
+      "copyRule": "只复制 preview 模板中 <!-- @copyable-start --> 与 <!-- @copyable-end --> 之间的内容（含区尾交互 <script>）；pv-sidebar/pv-header/pv-back 为预览壳，禁止带入业务页面",
+      "cssRule": "组件样式已集中于 components.css，业务页 <style> 只写页面级布局并用 var(--token)",
+      "produce": "自包含页面 HTML（外链 colors_and_type.css + components.css 或内联）",
+      "validate": [
+        "python3 scripts/asset-lookup.py --stats",
+        "python3 scripts/rule-lint.py <page.html>",
+        "python3 scripts/preview-audit.py <page.html> --out _audit"
+      ],
+      "gate": "EVALUATOR.md（六维度 + 三红线）+ SKILL.md 交付前质量门禁",
+      "preflight": "scripts/asset-lookup.py（元素→slug/变体/Token；未命中先补词条，禁止臆造）"
+    },
+    {
+      "id": "component-consult",
+      "when": "询问某组件的变体/状态/交互/Token 用法",
+      "workflow": "SKILL.md 工作流 2",
+      "read": [
+        "element-index.json",
+        "component-registry.json",
+        "components/{slug}.json"
+      ],
+      "produce": "命中组件的 recognition + 适用变体、状态、交互（键盘/动效）、Token 引用（--contract 输出即答复骨架）",
+      "validate": [],
+      "gate": null
+    },
+    {
+      "id": "spec-audit",
+      "when": "审查既有页面/组件实现是否符合源启规范",
+      "workflow": "SKILL.md 工作流 3",
+      "read": [
+        "element-index.json",
+        "EVALUATOR.md",
+        "component-registry.json",
+        "components/{slug}.json",
+        "tokens.md",
+        "a11y.md",
+        "preview-format.md"
+      ],
+      "produce": "违规清单（P0/P1/P2）+ 放行结论 + 优化指令",
+      "validate": [
+        "python3 scripts/preview-audit.py <page.html> --out _audit"
+      ],
+      "gate": "EVALUATOR.md §5.2 阻断项"
+    },
+    {
+      "id": "contract-authoring",
+      "when": "新增组件契约或修订既有契约字段",
+      "workflow": null,
+      "read": [
+        "docs/ai-consumption-guide.md",
+        "schema-contract.md",
+        "components/index.json"
+      ],
+      "produce": "components/{slug}.json（schemaVersion 3 + recognition 识别层）+ components/index.json 同步",
+      "validate": [
+        "python3 scripts/health-check.py",
+        "python3 scripts/sync-props.py {slug}",
+        "python3 scripts/gen-recognition.py --write",
+        "python3 scripts/gen-token-semantics.py",
+        "python3 scripts/gen-design-projection.py"
+      ],
+      "gate": "schema-contract.md 字段完整性；新增后补 preview/component-{slug}.html 并跑 add-copyable-marks.py；新 Token 必须同步 gen-token-semantics.py ENTRIES 语义（K 项），新组件必须同步 gen-recognition.py RECOGNITION（L 项）"
+    }
+  ],
+  "degrade": [
+    {
+      "reference": "~/.workbuddy/skills/semi-design-guide/ + semi-mcp",
+      "policy": "可选外部对照源，不随仓库分发；缺失时跳过，不影响任何 rule"
+    },
+    {
+      "reference": "cecoder-delivery/",
+      "policy": "交付快照目录，不在本仓库；仅当交付方另行配置快照时才执行 rsync/diff 同步，否则跳过所有双目录步骤"
+    }
+  ],
+  "machineChecks": {
+    "systemConsistency": "python3 scripts/health-check.py",
+    "regenerateEmitters": "python3 scripts/health-check.py --write-emitters",
+    "aiConsumptionCoverage": "python3 scripts/asset-lookup.py --stats",
+    "regenerateSemantics": "python3 scripts/gen-token-semantics.py && python3 scripts/gen-design-projection.py",
+    "regenerateElementIndex": "python3 scripts/gen-recognition.py --write",
+    "geometryParity": "python3 scripts/audit-geometry-parity.py",
+    "regenerateGeometry": "python3 scripts/gen-geometry.py --write",
+    "mockupPixelDiff": "python3 scripts/compare-to-mockup.py <mockup.png> <actual.png> --out _audit/diff.png",
+    "mockupScreenshot": "node scripts/shot-page.mjs <page.html> --out _audit/act.png --match-mockup <mockup.png>",
+    "mockupPixelDiffPolicy": "流程固定三步：shot-page.mjs 按原型尺寸截图（CDP captureBeyondViewport：视口恒 1440x1000，只扩渲染高度，否则 100vh/fixed 布局被拉散、差异全假；--match-mockup 使两端尺寸天然相等，DPR 恒 1，尺寸自证 IHDR、视口自证 innerH） → compare-to-mockup 比对 → 读 verdict。preview-audit 的 1440x1000 首屏截图只用于页面 QA，不得当比对基准。2x/3x 导出用 --mock-dpr 显式声明；原型整页长图而产物只有首屏时按顶部对齐只比首屏并返回 coverage（裁剪≠缩放），其余须滚动二次比对；要全等用 --strict-size。verdict=inconclusive 视为阻断，不得读成通过"
+  },
+  "preflight": {
+    "command": "python3 scripts/asset-lookup.py \"<元素中文措辞>\" ；Token 用 --token/--hex；页面用 --page",
+    "index": "element-index.json",
+    "policy": "生成/审查任何 UI 前必查（SKILL.md 硬规则 7）。命中→按返回 contract/template/tokensConsumed 引用；未命中→按 docs/ai-consumption-guide.md §4 向生成源补词条后重查，禁止凭记忆臆造组件或硬编码色值"
+  },
+  "hardRules": [
+    {
+      "n": 1,
+      "id": "contract-first",
+      "title": "组件以契约为准",
+      "check": {
+        "status": "partial",
+        "by": "scripts/harness.py[contracts] + rule-lint orphan_cecoder_class",
+        "note": "契约存在性与字段合法可机判；「实现前是否读过变体」不可机判"
+      }
+    },
+    {
+      "n": 2,
+      "id": "token-only",
+      "title": "Token 禁硬编码",
+      "check": {
+        "status": "live",
+        "by": "rule-lint contrast_fail / spacing_not_token / forbidden_shape_radius",
+        "note": "硬编码色值与裸 px 均被拦截"
+      }
+    },
+    {
+      "n": 3,
+      "id": "no-external-lib",
+      "title": "禁止替换类库",
+      "check": {
+        "status": "partial",
+        "by": "rule-lint orphan_cecoder_class",
+        "note": "外链 CDN 未设专门规则；臆造 cecoder-* 类名会被拦"
+      }
+    },
+    {
+      "n": 4,
+      "id": "overlay-trio",
+      "title": "弹层三要素",
+      "check": {
+        "status": "live",
+        "by": "rule-lint overlay_missing_esc / overlay_missing_focus_trap + scripts/verify-overlay.js",
+        "note": "静态查代码分支，jsdom 脚本查运行时真能用"
+      }
+    },
+    {
+      "n": 5,
+      "id": "page-patterns",
+      "title": "页面模式",
+      "check": {
+        "status": "advisory",
+        "by": null,
+        "note": "「是否按六大模式组合」属人工判断，无机器代理"
+      }
+    },
+    {
+      "n": 6,
+      "id": "copyable-region",
+      "title": "只复制标记区",
+      "check": {
+        "status": "live",
+        "by": "rule-lint custom_component_simulacrum / mixed_legacy_class",
+        "note": "带入 pv-sidebar 等 chrome 会触发孤儿类与自绘组件判定"
+      }
+    },
+    {
+      "n": 7,
+      "id": "lookup-first",
+      "title": "先查再写（AI 消费层硬门禁）",
+      "check": {
+        "status": "live",
+        "by": "scripts/check-preflight.py（harness[preflight] 阶段）",
+        "note": "asset-lookup 写 .preflight 日志；产出侧提取实际 slug 交叉核验。存量见 scripts/preflight-baseline.json"
+      }
+    },
+    {
+      "n": 8,
+      "id": "semantics-first",
+      "title": "选组件前查语义层（该不该用）",
+      "check": {
+        "status": "live",
+        "by": "scripts/gen-semantics.py S1–S11 + 10 条 lint 规则",
+        "note": "语义卡本身的合法性与 lint 键执法真实性由 S11 保证；「AI 是否真的查过」同规则 7 走 preflight 日志"
+      }
+    },
+    {
+      "n": 9,
+      "id": "escalate-dont-guess",
+      "title": "不确定即上报（禁止猜）",
+      "check": {
+        "status": "advisory",
+        "by": null,
+        "note": "「AI 是否真的停下来上报」无机器代理。可辅助：check-preflight 提高 E1/E3 被发现率；rule-lint 提供猜错后的事后兜底（如 modal_danger_as_primary）。前置拦截依赖评审核对交付物里是否有 ⚠️ 块"
+      }
+    },
+    {
+      "n": 10,
+      "id": "check-geometry-before-sizing",
+      "title": "写尺寸前查几何层（像素级还原的唯一依据）",
+      "check": {
+        "status": "live",
+        "by": "scripts/audit-geometry-parity.py（harness geometry 阶段）",
+        "note": "契约 sizes[] 是散文、真实几何在 components.css 与 preview 内联样式中；两处不同源时报 geometry_contract_mismatch(P1)。查询入口 asset-lookup.py --geometry"
+      }
+    }
+  ]
+}

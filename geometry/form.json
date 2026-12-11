@@ -1,0 +1,78 @@
+{
+ "do_not_edit": true,
+ "generated_by": "scripts/gen-geometry.py",
+ "sources": [
+  "components.css"
+ ],
+ "slug": "form",
+ "rules": [
+  {
+   "origin": "components.css",
+   "selector": ".cecoder-form-label",
+   "local_vars": null,
+   "geometry": {
+    "margin-bottom": {
+     "raw": "8px",
+     "computed": "8px"
+    },
+    "font-size": {
+     "raw": "var(--font-size-body-3)",
+     "computed": "14px"
+    }
+   }
+  },
+  {
+   "origin": "components.css",
+   "selector": ".cecoder-form-help",
+   "local_vars": null,
+   "geometry": {
+    "font-size": {
+     "raw": "var(--font-size-body-1)",
+     "computed": "12px"
+    },
+    "margin-top": {
+     "raw": "4px",
+     "computed": "4px"
+    }
+   }
+  },
+  {
+   "origin": "components.css",
+   "selector": ".cecoder-form-message",
+   "local_vars": null,
+   "geometry": {
+    "font-size": {
+     "raw": "var(--font-size-body-1)",
+     "computed": "12px"
+    },
+    "margin-top": {
+     "raw": "4px",
+     "computed": "4px"
+    }
+   }
+  },
+  {
+   "origin": "preview:inline-style",
+   "selector": "(各演示实例的 style=\"\"，按出现次数排序)",
+   "observed_inline": {
+    "gap": [
+     [
+      "20px",
+      1
+     ],
+     [
+      "12px",
+      1
+     ]
+    ],
+    "width": [
+     [
+      "420px",
+      1
+     ]
+    ]
+   },
+   "geometry": {}
+  }
+ ]
+}

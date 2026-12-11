@@ -1,0 +1,135 @@
+{
+  "_readme": "语义层 lint 块的执行登记表（手写真源）。规则：semantics/*.json 的 lint 块里出现的每个键，必须在此登记它到底有没有机器执法。status=live 表示由 rule_code 真实实现；alias 表示语义等价于某条已有规则（只是叫法不同）；todo 表示声明了但**机器还没实现**，AI 不得当作已被拦截，只能人工核对。在 lint 块新增未登记的键，会被 gen-semantics.py 的 S11 拦下。",
+  "keys": {
+    "forbidden_shapes": {
+      "status": "live",
+      "rule_code": "forbidden_shape_capsule",
+      "note": "值为形状清单；capsule 落 forbidden_shape_capsule，border-radius:<值> 落 forbidden_shape_radius"
+    },
+    "forbid_native_button_selfdrawn": {
+      "status": "live",
+      "rule_code": "native_button_selfdrawn",
+      "note": "带任一 cecoder-* 类视为组件内部标记豁免；臆造类名由 orphan_cecoder_class 独立拦"
+    },
+    "require_esc_close": {
+      "status": "live",
+      "rule_code": "overlay_missing_esc",
+      "note": "只对含弹层容器的页面生效"
+    },
+    "require_focus_trap": {
+      "status": "live",
+      "rule_code": "overlay_missing_focus_trap",
+      "note": "只对含弹层容器的页面生效"
+    },
+    "max_nested_depth": {
+      "status": "live",
+      "rule_code": "nested_overlay_overflow",
+      "note": "弹层容器嵌套层数上限"
+    },
+    "max_primary_per_region": {
+      "status": "alias",
+      "rule_code": "multiple_primary_buttons",
+      "note": "同一约束的语义层叫法；原生规则按屏统计 primary 数"
+    },
+    "max_actions_per_cell": {
+      "status": "alias",
+      "rule_code": "table_cell_action_overflow",
+      "note": "原生规则按单元格统计操作按钮数（上限 3）"
+    },
+    "require_label_per_field": {
+      "status": "alias",
+      "rule_code": "missing_aria_label",
+      "note": "包裹式 label / label[for] / aria-labelledby 三种隐式命名都算"
+    },
+    "forbid_placeholder_as_label": {
+      "status": "alias",
+      "rule_code": "missing_aria_label",
+      "note": "只有 placeholder 而无 label 的控件本就会被判缺命名，故该反例已被兜住；不另设规则码以免同一违规双报"
+    },
+    "forbid_capsule_variant": {
+      "status": "alias",
+      "rule_code": "forbidden_shape_capsule",
+      "note": "胶囊形状由通用胶囊检查覆盖"
+    },
+    "required_attrs": {
+      "status": "todo",
+      "rule_code": null,
+      "note": "值是散文（如『aria-label（iconOnly 时）』），无法直接机判；实质由 missing_aria_label + a11y §3 兜住。需要时改写成机器结构再实装"
+    },
+    "forbid_toggle_text_switch": {
+      "status": "todo",
+      "rule_code": null,
+      "note": "用文字『开/关』拼开关而未挂 cecoder-switch，可机判但尚未实现"
+    },
+    "forbid_error_without_message": {
+      "status": "todo",
+      "rule_code": null,
+      "note": "需判断错误态相邻是否有文案节点；错误文案多为动态插入，静态可判性弱"
+    },
+    "forbid_danger_as_primary": {
+      "status": "live",
+      "rule_code": "modal_danger_as_primary",
+      "note": "弹窗 footer 同时出现 danger 与 primary 按钮"
+    },
+    "max_primary_per_card": {
+      "status": "live",
+      "rule_code": "card_multiple_primary",
+      "note": "单卡内 primary 按钮数上限"
+    },
+    "max_nest_depth": {
+      "status": "live",
+      "rule_code": "card_nest_too_deep",
+      "note": "卡片套卡片层数上限（与弹层版 max_nested_depth 不通用）"
+    },
+    "max_tabs": {
+      "status": "live",
+      "rule_code": "tabs_too_many",
+      "note": "页签容器的直属页签项上限"
+    },
+    "require_panel_per_tab": {
+      "status": "todo",
+      "rule_code": null,
+      "note": "『切换只变样式不变内容』属 JS 行为，静态不可判"
+    },
+    "require_opened_state_sync": {
+      "status": "todo",
+      "rule_code": null,
+      "note": "aria-expanded 与面板可见性同步属运行时状态"
+    },
+    "forbid_empty_panel_no_hint": {
+      "status": "todo",
+      "rule_code": null,
+      "note": "空态提示常在 JS 渲染分支里"
+    },
+    "forbid_submit_without_loading": {
+      "status": "todo",
+      "rule_code": null,
+      "note": "提交中禁用态属运行时行为"
+    },
+    "forbid_selection_without_header_checkbox": {
+      "status": "live",
+      "rule_code": "table_selection_without_header",
+      "note": "有行选择则表头必须有全选 checkbox"
+    },
+    "require_sort_indicator": {
+      "status": "todo",
+      "rule_code": null,
+      "note": "需知道哪些列可排序（数据驱动），静态不可靠"
+    },
+    "forbid_color_only_status": {
+      "status": "todo",
+      "rule_code": null,
+      "note": "『仅用颜色表状态』需视觉语义判断，静态不可判"
+    },
+    "require_range_validation": {
+      "status": "todo",
+      "rule_code": null,
+      "note": "起止日期比较属运行时校验逻辑"
+    },
+    "require_keyboard_input": {
+      "status": "todo",
+      "rule_code": null,
+      "note": "键盘可输入日期属交互行为，需运行时验证"
+    }
+  }
+}

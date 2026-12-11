@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>资源管理 · 列表页样板</title>
+  <link rel="stylesheet" href="../../colors_and_type.css">
+  <link rel="stylesheet" href="../../components.css">
+  <link rel="stylesheet" href="../ui-controls.css">
+  <style>
+    /* ═══ 页面级布局样式（仅用 Design Token，禁止硬编码 hex） ═══ */
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    button { font-family: var(--font-family); }
+
+    /* ---- PageHeader 页头 ---- */
+    .cecoder-page-header {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: var(--spacing-7); flex-wrap: wrap; gap: var(--spacing-4);
+    }
+    .cecoder-page-header-title { font-size: var(--font-size-title-2); font-weight: 600; color: var(--color-text-1); margin: 0; }
+    .cecoder-page-header-subtitle { font-size: var(--font-size-body-3); color: var(--color-text-3); margin: 0; }
+    /* 标题 + 副标题横向组合：副标题置于主标题右侧，间距 12px（--spacing-6） */
+    .cecoder-page-header > div:first-child { display: flex; align-items: baseline; gap: var(--spacing-6); }
+    .cecoder-page-header-extra { display: flex; align-items: center; gap: var(--spacing-4); }
+
+    /* ---- 筛选栏 ---- */
+    .cecoder-filter-bar {
+      display: flex; align-items: center; flex-wrap: wrap; gap: var(--spacing-4);
+      padding: var(--spacing-7); margin-bottom: var(--spacing-7);
+      background: var(--color-bg-2); border: 1px solid var(--color-border-2);
+      border-radius: var(--border-radius-medium);
+    }
+    .cecoder-filter-item { display: inline-flex; flex-direction: column; gap: var(--spacing-2); }
+    .cecoder-filter-label { font-size: var(--font-size-body-1); color: var(--color-text-3); }
+    .cecoder-filter-actions { display: inline-flex; gap: var(--spacing-3); margin-left: auto; align-items: flex-end; }
+
+    /* ---- 操作列 ---- */
+    .cecoder-table-operation { white-space: nowrap; text-align: left; }
+  </style>
+</head>
+<body>
+<div style="width:100%; height:100vh; overflow:hidden; display:flex; flex-direction:column;">
+  <header class="cecoder-top-nav" style="height:48px; background:var(--color-bg-2); box-shadow:var(--shadow1-down); display:flex; align-items:center; justify-content:space-between; padding:0 16px;">
+    <div style="display:flex; align-items:center; gap:12px;">
+      <strong style="font-size:15px; color:var(--color-text-1);">源启</strong>
+      <span style="color:var(--color-text-3); font-size:12px;">中电金信 · 云服务平台</span>
+    </div>
+    <div style="display:flex; align-items:center; gap:16px; font-size:12px; color:var(--color-text-2);">
+      <span>帮助</span><span>通知</span>
+      <span style="width:24px;height:24px;border-radius:50%;background:var(--color-primary-6);color:var(--color-white);display:flex;align-items:center;justify-content:center;font-size:12px;">张</span>
+    </div>
+  </header>
+  <div style="display:flex; flex:1; overflow:hidden;">
+    <aside class="cecoder-sidenav" style="width:200px; background:var(--color-menu-light-bg); border-right:1px solid var(--color-border-1); padding:8px 0; overflow-y:auto;">
+      <div class="cecoder-menu cecoder-menu-vertical">
+        <div class="cecoder-menu-group-title">总览</div>
+        <div class="cecoder-menu-item">工作台</div>
+        <div class="cecoder-menu-item cecoder-menu-item-selected">资源管理</div>
+        <div class="cecoder-menu-item">监控告警</div>
+        <div class="cecoder-menu-group-title">系统</div>
+        <div class="cecoder-menu-item">系统设置</div>
+      </div>
+    </aside>
+    <main style="flex:1; overflow-y:auto; background:var(--color-bg-1); padding:20px;">
+
+      <!-- ============ PageHeader：标题 + 新建按钮 ============ -->
+      <div class="cecoder-page-header">
+        <div>
+          <h2 class="cecoder-page-header-title">资源管理</h2>
+          <div class="cecoder-page-header-subtitle">管理云上资源实例，支持搜索、筛选与批量操作</div>
+        </div>
+        <div class="cecoder-page-header-extra">
+          <button class="cecoder-btn cecoder-btn-primary cecoder-btn-size-default">
+            <svg viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M6 1v10M1 6h10"/></svg>
+            新建资源
+          </button>
+        </div>
+      </div>
+
+      <!-- ============ 筛选栏：搜索 + 状态 + 时间 + 查询/重置 ============ -->
+      <div class="cecoder-filter-bar">
+        <div class="cecoder-filter-item">
+          <span class="cecoder-filter-label">资源名称</span>
+          <div class="cecoder-input-wrapper" style="width:220px;">
+            <span class="cecoder-input-prefix">
+              <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14"/></svg>
+            </span>
+            <input class="cecoder-input" placeholder="请输入资源名称" value="云资源">
+          </div>
+        </div>
+        <div class="cecoder-filter-item">
+          <span class="cecoder-filter-label">状态</span>
+          <div class="cecoder-select" data-component="select" data-variant="single" data-state="default" style="width:160px;">
+            <div class="cecoder-select-view" tabindex="0" role="combobox" aria-expanded="false" aria-haspopup="listbox">
+              <span class="cecoder-select-view-text">运行中</span>
+              <span class="cecoder-select-suffix">
+                <svg viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M2 4l4 4 4-4"/></svg>
+              </span>
+            </div>
+            <div class="cecoder-select-popup" style="display:none;">
+              <ul class="cecoder-select-option-list" role="listbox">
+                <li class="cecoder-select-option cecoder-select-option-selected" role="option" aria-selected="true">运行中</li>
+                <li class="cecoder-select-option" role="option" aria-selected="false">已停止</li>
+                <li class="cecoder-select-option" role="option" aria-selected="false">异常</li>
+                <li class="cecoder-select-option" role="option" aria-selected="false">已归档</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="cecoder-filter-item">
+          <span class="cecoder-filter-label">创建时间</span>
+          <div class="cecoder-date-picker" data-component="date-picker" data-variant="range" data-state="default" style="width:280px;">
+            <div class="cecoder-input-wrapper" role="combobox" aria-expanded="false" tabindex="0">
+              <input class="cecoder-input" value="2026/07/15 ~ 2026/08/10" readonly>
+              <span class="cecoder-input-suffix">
+                <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><rect x="2" y="3.5" width="12" height="10.5" rx="1.5"/><path d="M2 7h12M5.5 2v3M10.5 2v3"/></svg>
+              </span>
+            </div>
+            <div class="cecoder-date-picker-popup">
+              <div class="cecoder-date-picker-panels">
+                <div class="cecoder-calendar">
+                  <div class="cecoder-calendar-header">
+                    <button class="cecoder-calendar-nav" type="button" aria-label="上个月">
+                      <svg viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M7.5 2l-4 4 4 4"/></svg>
+                    </button>
+                    <span class="cecoder-calendar-title">2026年7月</span>
+                    <button class="cecoder-calendar-nav" type="button" aria-label="下个月">
+                      <svg viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M4.5 2l4 4-4 4"/></svg>
+                    </button>
+                  </div>
+                  <div class="cecoder-calendar-weekdays"><span>日</span><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span></div>
+                  <div class="cecoder-calendar-grid">
+                    <span class="cecoder-calendar-cell cecoder-calendar-cell-other">28</span>
+                    <span class="cecoder-calendar-cell cecoder-calendar-cell-other">29</span>
+                    <span class="cecoder-calendar-cell cecoder-calendar-cell-other">30</span>
+                    <span class="cecoder-calendar-cell">1</span>
+                    <span class="cecoder-calendar-cell">2</span>
+                    <span class="cecoder-calendar-cell">3</span>
+                    <span class="cecoder-calendar-cell">4</span>
+                    <span class="cecoder-calendar-cell">5</span>
+                    <span class="cecoder-calendar-cell">6</span>
+                    <span class="cecoder-calendar-cell">7</span>
+                    <span class="cecoder-calendar-cell">8</span>
+                    <span class="cecoder-calendar-cell">9</span>
+                    <span class="cecoder-calendar-cell">10</span>
+                    <span class="cecoder-calendar-cell">11</span>
+                    <span class="cecoder-calendar-cell">12</span>
+                    <span class="cecoder-calendar-cell">13</span>
+                    <span class="cecoder-calendar-cell">14</span>
+                    <span class="cecoder-calendar-cell cecoder-calendar-cell-range-start">15</span>
+                    <span class="cecoder-calendar-cell cecoder-calendar-cell-in-range">16</span>
+                    <span class="cecoder-calendar-cell cecoder-calendar-cell-in-range">17</span>
+                    <span class="cecoder-calendar-cell cecoder-calendar-cell-in-range">18</span>
+                    <span class="cecoder-calendar-cell cecoder-calendar-cell-in-range">19</span>
+                    <span class="cecoder-calendar-cell cecoder-calendar-cell-in-range">20</span>
+                    <span class="cecoder-calendar-cell cecoder-calendar-cell-in-range">21</span>
+                    <span class="cecoder-calendar-cell cecoder-calendar-cell-in-range">22</span>
+                    <span class="cecoder-calendar-cell cecoder-calendar-cell-in-range">23</span>
+                    <span class="cecoder-calendar-cell cecoder-calendar-cell-in-range">24</span>
+                    <span class="cecoder-calendar-cell cecoder-calendar-cell-in-range">25</span>
+                    <span class="cecoder-calendar-cell cecoder-calendar-cell-in-range">26</span>
+                    <span class="cecoder-calendar-cell cecoder-calendar-cell-in-range">27</span>
+                    <span class="cecoder-calendar-cell cecoder-calendar-cell-in-range">28</span>
+                    <span class="cecoder-calendar-cell cecoder-calendar-cell-in-range">29</span>
+                    <span class="cecoder-calendar-cell cecoder-calendar-cell-in-range">30</span>
+                    <span class="cecoder-calendar-cell cecoder-calendar-cell-in-range">31</span>
+                    <span class="cecoder-calendar-cell cecoder-calendar-cell-empty"></span>
+                  </div>
+                </div>
+                <div class="cecoder-calendar">
+                  <div class="cecoder-calendar-header">
+                    <button class="cecoder-calendar-nav" type="button" aria-label="上个月">
+                      <svg viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M7.5 2l-4 4 4 4"/></svg>
+                    </button>
+                    <span class="cecoder-calendar-title">2026年8月</span>
+                    <button class="cecoder-calendar-nav" type="button" aria-label="下个月">
+                      <svg viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M4.5 2l4 4-4 4"/></svg>
+                    </button>
+                  </div>
+                  <div class="cecoder-calendar-weekdays"><span>日</span><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span></div>
+                  <div class="cecoder-calendar-grid">
+                    <span class="cecoder-calendar-cell cecoder-calendar-cell-other">26</span>
+                    <span class="cecoder-calendar-cell cecoder-calendar-cell-other">27</span>
+                    <span class="cecoder-calendar-cell cecoder-calendar-cell-other">28</span>
+                    <span class="cecoder-calendar-cell cecoder-calendar-cell-other">29</span>
+                    <span class="cecoder-calendar-cell cecoder-calendar-cell-other">30</span>
+                    <span class="cecoder-calendar-cell cecoder-calendar-cell-other">31</span>
+                    <span class="cecoder-calendar-cell cecoder-calendar-cell-in-range">1</span>
+                    <span class="cecoder-calendar-cell cecoder-calendar-cell-in-range">2</span>
+                    <span class="cecoder-calendar-cell cecoder-calendar-cell-in-range">3</span>
+                    <span class="cecoder-calendar-cell cecoder-calendar-cell-in-range">4</span>
+                    <span class="cecoder-calendar-cell cecoder-calendar-cell-in-range">5</span>
+                    <span class="cecoder-calendar-cell cecoder-calendar-cell-in-range">6</span>
+                    <span class="cecoder-calendar-cell cecoder-calendar-cell-in-range">7</span>
+                    <span class="cecoder-calendar-cell cecoder-calendar-cell-in-range">8</span>
+                    <span class="cecoder-calendar-cell cecoder-calendar-cell-in-range">9</span>
+                    <span class="cecoder-calendar-cell cecoder-calendar-cell-range-end">10</span>
+                    <span class="cecoder-calendar-cell">11</span>
+                    <span class="cecoder-calendar-cell">12</span>
+                    <span class="cecoder-calendar-cell">13</span>
+                    <span class="cecoder-calendar-cell">14</span>
+                    <span class="cecoder-calendar-cell">15</span>
+                    <span class="cecoder-calendar-cell">16</span>
+                    <span class="cecoder-calendar-cell">17</span>
+                    <span class="cecoder-calendar-cell">18</span>
+                    <span class="cecoder-calendar-cell">19</span>
+                    <span class="cecoder-calendar-cell">20</span>
+                    <span class="cecoder-calendar-cell">21</span>
+                    <span class="cecoder-calendar-cell">22</span>
+                    <span class="cecoder-calendar-cell">23</span>
+                    <span class="cecoder-calendar-cell">24</span>
+                    <span class="cecoder-calendar-cell">25</span>
+                    <span class="cecoder-calendar-cell">26</span>
+                    <span class="cecoder-calendar-cell">27</span>
+                    <span class="cecoder-calendar-cell cecoder-calendar-cell-today">28</span>
+                    <span class="cecoder-calendar-cell">29</span>
+                    <span class="cecoder-calendar-cell">30</span>
+                    <span class="cecoder-calendar-cell">31</span>
+                    <span class="cecoder-calendar-cell cecoder-calendar-cell-other">1</span>
+                    <span class="cecoder-calendar-cell cecoder-calendar-cell-other">2</span>
+                    <span class="cecoder-calendar-cell cecoder-calendar-cell-other">3</span>
+                    <span class="cecoder-calendar-cell cecoder-calendar-cell-other">4</span>
+                    <span class="cecoder-calendar-cell cecoder-calendar-cell-other">5</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="cecoder-filter-actions">
+          <button class="cecoder-btn cecoder-btn-primary cecoder-btn-size-default">查询</button>
+          <button class="cecoder-btn cecoder-btn-secondary cecoder-btn-size-default">重置</button>
+        </div>
+      </div>
+
+      <!-- ============ Table：勾选 / 名称 / 状态 / 负责人 / 操作 ============ -->
+      <div class="cecoder-card">
+        <div class="cecoder-card-header">
+          <span class="cecoder-card-header-title">资源列表</span>
+          <span style="font-size:var(--font-size-body-1); color:var(--color-text-3);">共 42 条</span>
+        </div>
+        <div class="cecoder-table-container" style="padding:0 16px;">
+          <table class="cecoder-table-content">
+            <thead>
+              <tr class="cecoder-table-tr">
+                <th class="cecoder-table-th cecoder-table-checkbox" style="width:40px;">
+                  <label class="cecoder-checkbox"><input type="checkbox" class="cecoder-checkbox-input"><span class="cecoder-checkbox-mask"></span></label>
+                </th>
+                <th class="cecoder-table-th">名称</th>
+                <th class="cecoder-table-th">状态</th>
+                <th class="cecoder-table-th">负责人</th>
+                <th class="cecoder-table-th cecoder-table-operation">操作</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="cecoder-table-tr">
+                <td class="cecoder-table-td cecoder-table-checkbox">
+                  <label class="cecoder-checkbox"><input type="checkbox" class="cecoder-checkbox-input"><span class="cecoder-checkbox-mask"></span></label>
+                </td>
+                <td class="cecoder-table-td">订单中心微服务</td>
+                <td class="cecoder-table-td"><span class="cecoder-tag cecoder-tag-light cecoder-tag-success">运行中</span></td>
+                <td class="cecoder-table-td">张三</td>
+                <td class="cecoder-table-td cecoder-table-operation">
+                  <button class="cecoder-btn cecoder-btn-text cecoder-btn-size-mini">编辑</button>
+                  <button class="cecoder-btn cecoder-btn-text cecoder-btn-size-mini">详情</button>
+                  <button class="cecoder-btn cecoder-btn-text cecoder-btn-size-mini cecoder-btn-danger-text">删除</button>
+                </td>
+              </tr>
+              <tr class="cecoder-table-tr">
+                <td class="cecoder-table-td cecoder-table-checkbox">
+                  <label class="cecoder-checkbox"><input type="checkbox" class="cecoder-checkbox-input"><span class="cecoder-checkbox-mask"></span></label>
+                </td>
+                <td class="cecoder-table-td">用户画像数据仓库</td>
+                <td class="cecoder-table-td"><span class="cecoder-tag cecoder-tag-light cecoder-tag-warning">待处理</span></td>
+                <td class="cecoder-table-td">李四</td>
+                <td class="cecoder-table-td cecoder-table-operation">
+                  <button class="cecoder-btn cecoder-btn-text cecoder-btn-size-mini">编辑</button>
+                  <button class="cecoder-btn cecoder-btn-text cecoder-btn-size-mini">详情</button>
+                  <button class="cecoder-btn cecoder-btn-text cecoder-btn-size-mini cecoder-btn-danger-text">删除</button>
+                </td>
+              </tr>
+              <tr class="cecoder-table-tr">
+                <td class="cecoder-table-td cecoder-table-checkbox">
+                  <label class="cecoder-checkbox"><input type="checkbox" class="cecoder-checkbox-input"><span class="cecoder-checkbox-mask"></span></label>
+                </td>
+                <td class="cecoder-table-td">智能运维告警平台</td>
+                <td class="cecoder-table-td"><span class="cecoder-tag cecoder-tag-light cecoder-tag-danger">已停止</span></td>
+                <td class="cecoder-table-td">王五</td>
+                <td class="cecoder-table-td cecoder-table-operation">
+                  <button class="cecoder-btn cecoder-btn-text cecoder-btn-size-mini">编辑</button>
+                  <button class="cecoder-btn cecoder-btn-text cecoder-btn-size-mini">详情</button>
+                  <button class="cecoder-btn cecoder-btn-text cecoder-btn-size-mini cecoder-btn-danger-text">删除</button>
+                </td>
+              </tr>
+              <tr class="cecoder-table-tr">
+                <td class="cecoder-table-td cecoder-table-checkbox">
+                  <label class="cecoder-checkbox"><input type="checkbox" class="cecoder-checkbox-input"><span class="cecoder-checkbox-mask"></span></label>
+                </td>
+                <td class="cecoder-table-td">支付网关集群</td>
+                <td class="cecoder-table-td"><span class="cecoder-tag cecoder-tag-light cecoder-tag-success">运行中</span></td>
+                <td class="cecoder-table-td">赵六</td>
+                <td class="cecoder-table-td cecoder-table-operation">
+                  <button class="cecoder-btn cecoder-btn-text cecoder-btn-size-mini">编辑</button>
+                  <button class="cecoder-btn cecoder-btn-text cecoder-btn-size-mini">详情</button>
+                  <button class="cecoder-btn cecoder-btn-text cecoder-btn-size-mini cecoder-btn-danger-text">删除</button>
+                </td>
+              </tr>
+              <tr class="cecoder-table-tr">
+                <td class="cecoder-table-td cecoder-table-checkbox">
+                  <label class="cecoder-checkbox"><input type="checkbox" class="cecoder-checkbox-input"><span class="cecoder-checkbox-mask"></span></label>
+                </td>
+                <td class="cecoder-table-td">日志采集服务</td>
+                <td class="cecoder-table-td"><span class="cecoder-tag cecoder-tag-light cecoder-tag-warning">待处理</span></td>
+                <td class="cecoder-table-td">张三</td>
+                <td class="cecoder-table-td cecoder-table-operation">
+                  <button class="cecoder-btn cecoder-btn-text cecoder-btn-size-mini">编辑</button>
+                  <button class="cecoder-btn cecoder-btn-text cecoder-btn-size-mini">详情</button>
+                  <button class="cecoder-btn cecoder-btn-text cecoder-btn-size-mini cecoder-btn-danger-text">删除</button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <!--
+          空态说明：当筛选条件无匹配数据时，隐藏上述 tbody 内容，
+          在此位置渲染 Empty 空态组件：
+            <div class="cecoder-empty">
+              <div class="cecoder-empty-image"><svg .../></div>
+              <div class="cecoder-empty-description" style="color:var(--color-text-3);">暂无资源，请调整筛选条件或新建资源</div>
+              <div class="cecoder-empty-action"><button class="cecoder-btn cecoder-btn-primary cecoder-btn-size-default">新建资源</button></div>
+            </div>
+        -->
+        <div class="cecoder-table-pagination" style="padding:16px;">
+          <div class="cecoder-pagination">
+            <button class="cecoder-pagination-item" aria-label="上一页">
+              <svg viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M7.5 2l-4 4 4 4"/></svg>
+            </button>
+            <button class="cecoder-pagination-item cecoder-pagination-item-active">1</button>
+            <button class="cecoder-pagination-item">2</button>
+            <button class="cecoder-pagination-item">3</button>
+            <button class="cecoder-pagination-item cecoder-pagination-item-ellipsis">…</button>
+            <button class="cecoder-pagination-item">9</button>
+            <button class="cecoder-pagination-item" aria-label="下一页">
+              <svg viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M4.5 2l4 4-4 4"/></svg>
+            </button>
+            <span class="cecoder-pagination-jumper">共 42 条</span>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+</div>
+<script src="../ui-controls.js"></script>
+</body>
+</html>
+<!-- 模板说明: 本页面为 list-page 页面样板，生成新页面时复制此文件修改内容区 -->

@@ -1,0 +1,74 @@
+{
+  "component": "Menu",
+  "aliases": [
+    "导航菜单",
+    "侧边导航",
+    "顶部导航",
+    "目录"
+  ],
+  "purpose": "承载全局或区块级导航，展示可选目的地并高亮当前所处位置。",
+  "use_when": [
+    "后台系统的左侧主导航",
+    "顶部横向的产品级导航",
+    "区块内需要在多个子页面间切换",
+    "导航层级较深需要分组与折叠"
+  ],
+  "do_not_use_when": [
+    {
+      "condition": "在同一个页面内切换内容面板",
+      "instead": "Tabs"
+    },
+    {
+      "condition": "展示当前位置的层级路径",
+      "instead": "Breadcrumb"
+    },
+    {
+      "condition": "一组互斥选项的表单选择",
+      "instead": "Radio 的 button 变体"
+    },
+    {
+      "condition": "触发一次性动作",
+      "instead": "Button"
+    }
+  ],
+  "states": [
+    "default",
+    "hover",
+    "selected",
+    "disabled",
+    "expanded"
+  ],
+  "variants": {
+    "hierarchy": [
+      "vertical",
+      "horizontal",
+      "pop",
+      "collapse",
+      "dark",
+      "light"
+    ]
+  },
+  "rules": [
+    "同一时刻只有一个选中项，且与当前路由一致",
+    "菜单层级不超过 3 级",
+    "折叠态必须通过 Tooltip 补充文字说明",
+    "菜单项文案控制在 8 字以内"
+  ],
+  "pairs_with": [
+    "Layout: 放入 Sider 或 Header",
+    "Breadcrumb: 选中项与面包屑路径保持一致",
+    "Icon: 菜单项前置图标，折叠态仅留图标",
+    "Badge: 菜单项右侧挂未读数"
+  ],
+  "decision_priority": [
+    "若为页面内并列视图切换 → Tabs 优先于 Menu",
+    "若为当前位置展示 → Breadcrumb 优先于 Menu",
+    "若层级超过 3 级 → 拆分信息架构，不靠深层菜单"
+  ],
+  "anti_patterns": [
+    "菜单选中项与当前页面不一致",
+    "折叠后无 Tooltip，图标含义无法识别",
+    "把 Tab 语义的功能做成 Menu，导致刷新丢状态",
+    "菜单项用动词描述动作而非名词描述目的地"
+  ]
+}

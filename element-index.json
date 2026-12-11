@@ -1,0 +1,2973 @@
+{
+  "schemaVersion": 1,
+  "purpose": "PRD/设计稿元素 → 设计系统资产的确定性映射索引。生成前必查：先跑 scripts/asset-lookup.py \"<元素措辞>\"，命中即用返回的 contract/template/tokens，禁止凭记忆臆造。",
+  "generatedFrom": "scripts/gen-recognition.py（识别词条唯一生成源，勿手改本文件）",
+  "sources": {
+    "registry": "component-registry.json",
+    "contracts": "components/*.json",
+    "emitters": "dsl/emitters.json",
+    "patterns": "patterns.md §1-§7"
+  },
+  "coverage": {
+    "components": 71,
+    "registryTotal": 71,
+    "pageNodes": 5
+  },
+  "elements": [
+    {
+      "slug": "button",
+      "name": "Button",
+      "category": "general",
+      "status": "covered",
+      "summary": "触发即时操作的按钮，覆盖主/次/描边/虚线/文本五档视觉层级与四种尺寸。",
+      "recognition": {
+        "keywords": [
+          "按钮",
+          "操作按钮",
+          "提交",
+          "确认",
+          "新建",
+          "保存",
+          "CTA",
+          "主操作"
+        ],
+        "visual": [
+          "圆角 4px 的填充/描边矩形，高度 24~36px 四档",
+          "蓝色填充白字 = primary；灰底 = secondary；无边框文字 = text"
+        ],
+        "disambiguate": [
+          "页面主操作每屏仅一个 primary，其余按 secondary→outline→text 降级",
+          "可点击文字跳转用 typography/link，不用 text 按钮伪装链接",
+          "带下拉操作的按钮组用 dropdown 收纳"
+        ]
+      },
+      "variants": [
+        "primary",
+        "secondary",
+        "outline",
+        "dashed",
+        "text"
+      ],
+      "tokensConsumed": [
+        "--color-primary-6",
+        "--color-primary-5",
+        "--color-primary-7",
+        "--color-secondary",
+        "--color-bg-2",
+        "--color-bg-3",
+        "--color-bg-4",
+        "--color-bg-5",
+        "--color-text-1",
+        "--color-text-2",
+        "--color-text-3",
+        "--color-text-4",
+        "--color-border-1",
+        "--color-border-2",
+        "--color-border-3",
+        "--color-fill-1",
+        "--color-fill-2",
+        "--border-radius-small",
+        "--transition-duration-1"
+      ],
+      "contract": "components/button.json",
+      "template": "preview/component-button.html",
+      "dslEmitter": true
+    },
+    {
+      "slug": "icon",
+      "name": "Icon",
+      "category": "general",
+      "status": "covered",
+      "summary": "2000+ 线性 SVG 图标集合，尺寸 12~48px，颜色继承 currentColor，支持 spin 旋转。",
+      "recognition": {
+        "keywords": [
+          "图标",
+          "icon",
+          "线性图标"
+        ],
+        "visual": [
+          "12~48px 线性 SVG，颜色继承文字色 currentColor"
+        ],
+        "disambiguate": [
+          "只能用源启图标资产，禁止 Lucide/Heroicons/自造 SVG（SKILL.md 硬规则 3）",
+          "缺图标时标注待补，不近似替代"
+        ]
+      },
+      "variants": [
+        "line",
+        "filled",
+        "iconfont"
+      ],
+      "tokensConsumed": [
+        "--color-text-1",
+        "--color-text-2",
+        "--color-text-3",
+        "--color-text-4",
+        "--color-primary-6"
+      ],
+      "contract": "components/icon.json",
+      "template": "preview/component-icon.html",
+      "dslEmitter": false
+    },
+    {
+      "slug": "typography",
+      "name": "Typography",
+      "category": "general",
+      "status": "new",
+      "summary": "文本排版体系：Text/Title(h1-6)/Paragraph，支持加粗、禁用、省略（单行+多行）、复制与行内编辑。",
+      "recognition": {
+        "keywords": [
+          "文本",
+          "段落",
+          "标题文字",
+          "省略号",
+          "可复制文本",
+          "行内编辑"
+        ],
+        "visual": [
+          "带省略/复制/编辑行为的文字块"
+        ],
+        "disambiguate": [
+          "普通静态文字用 .type-* 类 + --color-text-*；需要省略/复制/编辑才上 typography"
+        ]
+      },
+      "variants": [
+        "text",
+        "title",
+        "paragraph"
+      ],
+      "tokensConsumed": [
+        "--color-text-1",
+        "--color-text-2",
+        "--color-text-3",
+        "--color-text-4",
+        "--color-link-6",
+        "--color-primary-6",
+        "--color-bg-2",
+        "--color-border-2",
+        "--font-size-title-1",
+        "--font-size-title-2",
+        "--font-size-title-3",
+        "--font-size-body-1",
+        "--font-size-body-2",
+        "--font-size-body-3",
+        "--transition-duration-1"
+      ],
+      "contract": "components/typography.json",
+      "template": "preview/component-typography.html",
+      "dslEmitter": false
+    },
+    {
+      "slug": "divider",
+      "name": "Divider",
+      "category": "general",
+      "status": "new",
+      "summary": "区隔内容的分割线：水平/垂直两种方向，可携带文字（orientation 左/中/右）。",
+      "recognition": {
+        "keywords": [
+          "分割线",
+          "分隔"
+        ],
+        "visual": [
+          "通栏 1px 横线（可带居中文字）或竖线"
+        ],
+        "disambiguate": [
+          "区块留白能解决的分隔优先用间距，不滥加线条；边框线走 --color-border-1"
+        ]
+      },
+      "variants": [
+        "horizontal",
+        "vertical",
+        "with-text"
+      ],
+      "tokensConsumed": [
+        "--color-border-1",
+        "--color-text-1",
+        "--color-text-2",
+        "--spacing-2"
+      ],
+      "contract": "components/divider.json",
+      "template": "preview/component-divider.html",
+      "dslEmitter": false
+    },
+    {
+      "slug": "grid",
+      "name": "Grid",
+      "category": "general",
+      "status": "new",
+      "summary": "24 栅格响应式布局：Row/Col，支持 gutter/offset/order 与 xs~xxl 六档断点。",
+      "recognition": {
+        "keywords": [
+          "栅格",
+          "分栏",
+          "多列布局",
+          "响应式列"
+        ],
+        "visual": [
+          "24 列 Row/Col 切分"
+        ],
+        "disambiguate": [
+          "卡片区块容器用 card；按钮组等差排列用 space；仅列切分用 grid"
+        ]
+      },
+      "variants": [
+        "row",
+        "col",
+        "responsive-col"
+      ],
+      "tokensConsumed": [],
+      "contract": "components/grid.json",
+      "template": "preview/component-grid.html",
+      "dslEmitter": false
+    },
+    {
+      "slug": "space",
+      "name": "Space",
+      "category": "general",
+      "status": "new",
+      "summary": "统一间距的水平/垂直容器，支持对齐、换行与 split 分隔符。",
+      "recognition": {
+        "keywords": [
+          "间距容器",
+          "按钮组排列",
+          "统一间隙"
+        ],
+        "visual": [
+          "不渲染自身外观，只控制子项间隙/分隔符"
+        ],
+        "disambiguate": [
+          "大区块间距走 --spacing-* token；组件内排列才用 space"
+        ]
+      },
+      "variants": [
+        "horizontal",
+        "vertical",
+        "with-split"
+      ],
+      "tokensConsumed": [
+        "--spacing-1",
+        "--spacing-2",
+        "--spacing-4",
+        "--spacing-6"
+      ],
+      "contract": "components/space.json",
+      "template": "preview/component-space.html",
+      "dslEmitter": false
+    },
+    {
+      "slug": "link",
+      "name": "Link",
+      "category": "general",
+      "status": "new",
+      "summary": "页面内/外部跳转的文本链接，支持悬停、禁用与前置图标。",
+      "recognition": {
+        "keywords": [
+          "链接",
+          "超链接",
+          "跳转文字"
+        ],
+        "visual": [
+          "蓝字（--color-link-6）文本，hover 提亮"
+        ],
+        "disambiguate": [
+          "触发系统动作（提交/删除）用 button 的 text 变体；跳转才用链接"
+        ]
+      },
+      "variants": [
+        "default",
+        "with-icon",
+        "hoverable-off"
+      ],
+      "tokensConsumed": [
+        "--color-link-6",
+        "--color-link-5",
+        "--color-link-7",
+        "--color-link-1",
+        "--color-text-4",
+        "--transition-duration-1"
+      ],
+      "contract": "components/link.json",
+      "template": "preview/component-link.html",
+      "dslEmitter": false
+    },
+    {
+      "slug": "layout",
+      "name": "Layout",
+      "category": "layout",
+      "status": "mapped",
+      "summary": "页面整体布局骨架，由 Header/Sider/Content/Footer 组合支撑页面级结构，Sider 支持折叠与主题切换。",
+      "recognition": {
+        "keywords": [
+          "页面框架",
+          "整体布局",
+          "侧边栏",
+          "顶栏",
+          "后台骨架"
+        ],
+        "visual": [
+          "Header 48px + Sider 200px + Content 三段结构（patterns.md §1）"
+        ],
+        "disambiguate": [
+          "骨架层用 layout + menu 组合；页面内区块分栏用 grid 24 栅格"
+        ]
+      },
+      "variants": [
+        "top",
+        "side",
+        "mixed",
+        "sider-collapsible",
+        "sider-dark",
+        "sider-light"
+      ],
+      "tokensConsumed": [
+        "--color-bg-2",
+        "--color-menu-dark-bg",
+        "--color-fill-3",
+        "--color-text-1",
+        "--color-text-2"
+      ],
+      "contract": "components/layout.json",
+      "template": "preview/component-layout.html",
+      "dslEmitter": false
+    },
+    {
+      "slug": "affix",
+      "name": "Affix",
+      "category": "navigation",
+      "status": "new",
+      "summary": "固钉：将内容固定在视口指定位置（默认顶部），页面滚动超过阈值时触发固定，行为包装组件无视觉变体。",
+      "recognition": {
+        "keywords": [
+          "吸顶",
+          "固定悬浮",
+          "滚动置顶"
+        ],
+        "visual": [
+          "滚动过阈值后钉在视口边缘，本身不改内容外观"
+        ],
+        "disambiguate": [
+          "页面框架的固定 Header 属 layout 骨架，不用 affix；工具条随滚动钉住才用 affix"
+        ]
+      },
+      "variants": [
+        "top",
+        "bottom"
+      ],
+      "tokensConsumed": [
+        "--z-index-affix"
+      ],
+      "contract": "components/affix.json",
+      "template": "preview/component-affix.html",
+      "dslEmitter": false
+    },
+    {
+      "slug": "anchor",
+      "name": "Anchor",
+      "category": "navigation",
+      "status": "covered",
+      "summary": "锚点导航：滚动监听自动高亮当前章节链接，点击平滑滚动定位到页面内目标。",
+      "recognition": {
+        "keywords": [
+          "锚点",
+          "章节目录",
+          "右侧导航点"
+        ],
+        "visual": [
+          "页面侧边章节列表，随滚动高亮"
+        ],
+        "disambiguate": [
+          "全站导航用 menu；同级面板用 tabs"
+        ]
+      },
+      "variants": [
+        "vertical",
+        "horizontal",
+        "affix"
+      ],
+      "tokensConsumed": [
+        "--color-primary-6",
+        "--color-text-2",
+        "--color-fill-2",
+        "--z-index-affix"
+      ],
+      "contract": "components/anchor.json",
+      "template": "preview/component-anchor.html",
+      "dslEmitter": false
+    },
+    {
+      "slug": "breadcrumb",
+      "name": "Breadcrumb",
+      "category": "navigation",
+      "status": "covered",
+      "summary": "面包屑：展示页面层级路径，帮助用户理解当前位置并快速返回上级，当前页不可点击。",
+      "recognition": {
+        "keywords": [
+          "面包屑",
+          "层级路径"
+        ],
+        "visual": [
+          "“首页 / 列表 / 详情”式文字路径，当前页不可点"
+        ],
+        "disambiguate": [
+          "返回上一级用 page-header 的返回按钮；全站导航用 menu"
+        ]
+      },
+      "variants": [
+        "default",
+        "custom-separator",
+        "ellipsis"
+      ],
+      "tokensConsumed": [
+        "--color-text-1",
+        "--color-text-3",
+        "--color-link-6",
+        "--color-bg-popup",
+        "--shadow2-down"
+      ],
+      "contract": "components/breadcrumb.json",
+      "template": "preview/component-breadcrumb.html",
+      "dslEmitter": false
+    },
+    {
+      "slug": "dropdown",
+      "name": "Dropdown",
+      "category": "navigation",
+      "status": "covered",
+      "summary": "下拉菜单：点击/悬停/右键触发的弹出菜单，用于收纳次级操作。",
+      "recognition": {
+        "keywords": [
+          "下拉菜单",
+          "更多操作",
+          "省略号菜单",
+          "右键菜单"
+        ],
+        "visual": [
+          "点击/悬停后弹出竖排操作列表"
+        ],
+        "disambiguate": [
+          "选择值的选项面板用 select；内容卡片用 popover；二次确认用 popconfirm"
+        ]
+      },
+      "variants": [
+        "hover",
+        "click",
+        "contextMenu"
+      ],
+      "tokensConsumed": [
+        "--color-bg-popup",
+        "--color-fill-2",
+        "--color-text-1",
+        "--color-text-4",
+        "--color-primary-6",
+        "--shadow2-down",
+        "--border-radius-medium",
+        "--z-index-popup"
+      ],
+      "contract": "components/dropdown.json",
+      "template": "preview/component-dropdown.html",
+      "dslEmitter": false
+    },
+    {
+      "slug": "menu",
+      "name": "Menu",
+      "category": "navigation",
+      "status": "mapped",
+      "summary": "导航菜单：支持纵向/横向/弹出模式与折叠态，子菜单展开收起，含选中态与深色主题。",
+      "recognition": {
+        "keywords": [
+          "导航菜单",
+          "侧边导航",
+          "顶部导航",
+          "目录"
+        ],
+        "visual": [
+          "纵向缩进列表或顶部水平项，选中态高亮条/底色"
+        ],
+        "disambiguate": [
+          "页内同级视图切换用 tabs；锚点章节导航用 anchor；收纳次级操作用 dropdown"
+        ]
+      },
+      "variants": [
+        "vertical",
+        "horizontal",
+        "pop",
+        "collapse",
+        "dark",
+        "light"
+      ],
+      "tokensConsumed": [
+        "--color-menu-light-bg",
+        "--color-menu-dark-bg",
+        "--color-menu-dark-hover",
+        "--color-fill-2",
+        "--color-primary-6",
+        "--color-text-1",
+        "--color-text-4"
+      ],
+      "contract": "components/menu.json",
+      "template": "preview/component-menu.html",
+      "dslEmitter": false
+    },
+    {
+      "slug": "page-header",
+      "name": "PageHeader",
+      "category": "navigation",
+      "status": "covered",
+      "summary": "页头：返回按钮 + 面包屑 + 标题 + 操作区 + 底部扩展区的页面头部组合。",
+      "recognition": {
+        "keywords": [
+          "页头",
+          "标题区",
+          "返回 + 标题",
+          "页面头部操作区"
+        ],
+        "visual": [
+          "返回按钮（二级页）+ 面包屑（三级起）+ 16~20px 标题 + 右侧操作按钮区"
+        ],
+        "disambiguate": [
+          "区块级标题用 card 头或 .type-title-*；页面级标题区必用 page-header（patterns.md）"
+        ]
+      },
+      "variants": [
+        "default",
+        "back",
+        "breadcrumb",
+        "extra",
+        "footer"
+      ],
+      "tokensConsumed": [
+        "--font-size-title-2",
+        "--color-text-1",
+        "--color-text-2",
+        "--color-bg-2",
+        "--color-fill-2"
+      ],
+      "contract": "components/page-header.json",
+      "template": "preview/component-page-header.html",
+      "dslEmitter": true
+    },
+    {
+      "slug": "pagination",
+      "name": "Pagination",
+      "category": "navigation",
+      "status": "covered",
+      "summary": "分页器：页码切换、每页条数（pageSize）调整与快速跳转，用于数据列表分页导航。",
+      "recognition": {
+        "keywords": [
+          "分页",
+          "页码",
+          "每页条数",
+          "跳转页"
+        ],
+        "visual": [
+          "数字方块 + 左右箭头，可带每页条数选择器"
+        ],
+        "disambiguate": [
+          "瀑布流/移动端场景用 list 的加载更多/滚动加载，不用分页"
+        ]
+      },
+      "variants": [
+        "default",
+        "size-changer",
+        "jumper",
+        "total",
+        "simple"
+      ],
+      "tokensConsumed": [
+        "--color-primary-6",
+        "--color-bg-2",
+        "--color-fill-2",
+        "--color-border-2",
+        "--color-text-2",
+        "--color-text-4",
+        "--border-radius-small"
+      ],
+      "contract": "components/pagination.json",
+      "template": "preview/component-pagination.html",
+      "dslEmitter": false
+    },
+    {
+      "slug": "steps",
+      "name": "Steps",
+      "category": "navigation",
+      "status": "covered",
+      "summary": "步骤条：分步流程引导，展示当前进度与各步骤状态（wait/process/finish/error），支持点击跳转。",
+      "recognition": {
+        "keywords": [
+          "步骤条",
+          "分步向导",
+          "流程进度",
+          "第几步"
+        ],
+        "visual": [
+          "带序号节点的横向/纵向流程条（wait/process/finish/error）"
+        ],
+        "disambiguate": [
+          "时间线记录展示用 timeline；百分比进度用 progress"
+        ]
+      },
+      "variants": [
+        "horizontal",
+        "vertical",
+        "clickable"
+      ],
+      "tokensConsumed": [
+        "--color-primary-6",
+        "--color-success-6",
+        "--color-danger-6",
+        "--color-text-1",
+        "--color-text-4",
+        "--color-border-2"
+      ],
+      "contract": "components/steps.json",
+      "template": "preview/component-steps.html",
+      "dslEmitter": false
+    },
+    {
+      "slug": "tabs",
+      "name": "Tabs",
+      "category": "navigation",
+      "status": "covered",
+      "summary": "标签页：以标签组织多个内容面板，支持线型/卡片/按钮等多种形态、滚动与可编辑关闭。",
+      "recognition": {
+        "keywords": [
+          "标签页",
+          "页签",
+          "选项卡",
+          "切换视图"
+        ],
+        "visual": [
+          "一行文字标签 + 下方激活滑块/边框，切换内容面板"
+        ],
+        "disambiguate": [
+          "同级独立面板用 line；嵌套容器用 card；互斥视图工具条用 subtle/button；跨页面导航用 menu"
+        ]
+      },
+      "variants": [
+        "line",
+        "card",
+        "subtle",
+        "button",
+        "capsule",
+        "text"
+      ],
+      "tokensConsumed": [
+        "--color-primary-6",
+        "--color-text-1",
+        "--color-text-2",
+        "--color-text-4",
+        "--color-fill-2",
+        "--color-border-2",
+        "--color-bg-2",
+        "--color-fill-1",
+        "--border-radius-large"
+      ],
+      "contract": "components/tabs.json",
+      "template": "preview/component-tabs.html",
+      "dslEmitter": true
+    },
+    {
+      "slug": "auto-complete",
+      "name": "AutoComplete",
+      "category": "data-entry",
+      "status": "new",
+      "summary": "输入联想自动补全组件，根据用户输入在弹出列表中给出候选建议，支持键盘选择确认。",
+      "recognition": {
+        "keywords": [
+          "输入联想",
+          "自动补全",
+          "搜索建议"
+        ],
+        "visual": [
+          "键入时下方浮出候选列表，可自定义触发器"
+        ],
+        "disambiguate": [
+          "候选是固定全集时优先 select（可搜索）；候选随输入动态变化才用本组件"
+        ]
+      },
+      "variants": [
+        "default",
+        "custom-option",
+        "custom-trigger"
+      ],
+      "tokensConsumed": [
+        "--color-bg-5",
+        "--shadow2-down",
+        "--color-border-2",
+        "--color-border-3",
+        "--color-fill-2",
+        "--color-text-1",
+        "--color-text-4",
+        "--color-primary-6",
+        "--transition-duration-2",
+        "--transition-timing-function-standard"
+      ],
+      "contract": "components/auto-complete.json",
+      "template": "preview/component-auto-complete.html",
+      "dslEmitter": false
+    },
+    {
+      "slug": "cascader",
+      "name": "Cascader",
+      "category": "data-entry",
+      "status": "covered",
+      "summary": "级联选择组件，以多级联动面板展示层级数据（如地区/分类），支持单选、多选与勾选。",
+      "recognition": {
+        "keywords": [
+          "级联",
+          "省市区",
+          "多级联动",
+          "分类选择"
+        ],
+        "visual": [
+          "弹层内多列面板逐级展开"
+        ],
+        "disambiguate": [
+          "任意深度树勾选/选节点用 tree-select；固定联动到叶子用 cascader"
+        ]
+      },
+      "variants": [
+        "default",
+        "multiple",
+        "checkable",
+        "with-path"
+      ],
+      "tokensConsumed": [
+        "--color-bg-5",
+        "--color-primary-6",
+        "--shadow2-down",
+        "--color-border-2",
+        "--color-border-3",
+        "--color-fill-2",
+        "--color-text-1",
+        "--color-text-2",
+        "--color-text-4",
+        "--transition-duration-2",
+        "--transition-timing-function-standard"
+      ],
+      "contract": "components/cascader.json",
+      "template": "preview/component-cascader.html",
+      "dslEmitter": false
+    },
+    {
+      "slug": "checkbox",
+      "name": "Checkbox",
+      "category": "data-entry",
+      "status": "covered",
+      "summary": "复选框组件，支持选中、半选（indeterminate）与禁用状态，常与 Checkbox.Group 组合实现多选。",
+      "recognition": {
+        "keywords": [
+          "复选框",
+          "多选",
+          "勾选",
+          "全选"
+        ],
+        "visual": [
+          "方形勾选框，支持半选 indeterminate"
+        ],
+        "disambiguate": [
+          "即时生效的开停用 switch；互斥选项用 radio"
+        ]
+      },
+      "variants": [
+        "default",
+        "group",
+        "controlled"
+      ],
+      "tokensConsumed": [
+        "--color-primary-6",
+        "--color-primary-5",
+        "--color-border-2",
+        "--color-border-3",
+        "--color-fill-2",
+        "--color-text-1",
+        "--color-text-2",
+        "--color-text-4",
+        "--color-white",
+        "--transition-duration-1",
+        "--transition-timing-function-standard"
+      ],
+      "contract": "components/checkbox.json",
+      "template": "preview/component-checkbox.html",
+      "dslEmitter": true
+    },
+    {
+      "slug": "color-picker",
+      "name": "ColorPicker",
+      "category": "data-entry",
+      "status": "new",
+      "summary": "取色器组件，通过弹层面板选取颜色，支持预设色板、色相条、饱和度面板与多格式色值。",
+      "recognition": {
+        "keywords": [
+          "取色器",
+          "选色",
+          "色板"
+        ],
+        "visual": [
+          "弹层带色相条/饱和度面板/预设格"
+        ],
+        "disambiguate": [
+          "界面配色必须用设计 Token，不得把取色结果写进样式"
+        ]
+      },
+      "variants": [
+        "default",
+        "preset",
+        "custom-trigger"
+      ],
+      "tokensConsumed": [
+        "--color-bg-5",
+        "--shadow2-down",
+        "--color-primary-6",
+        "--color-border-2",
+        "--color-border-3",
+        "--color-fill-2",
+        "--color-text-1",
+        "--color-text-2",
+        "--color-white",
+        "--transition-duration-2",
+        "--transition-timing-function-standard"
+      ],
+      "contract": "components/color-picker.json",
+      "template": "preview/component-color-picker.html",
+      "dslEmitter": false
+    },
+    {
+      "slug": "date-picker",
+      "name": "DatePicker",
+      "category": "data-entry",
+      "status": "new",
+      "summary": "日期选择组件，支持单日、范围、月/年/周/季度等模式与快捷选项，面板式选择。",
+      "recognition": {
+        "keywords": [
+          "日期选择",
+          "日历面板",
+          "时间范围",
+          "起止日期"
+        ],
+        "visual": [
+          "输入框弹出月历面板，可带范围/快捷选项"
+        ],
+        "disambiguate": [
+          "只选时刻用 time-picker；月份/年份粒度用 date-picker 的 month/year 变体；整页日历视图用 calendar"
+        ]
+      },
+      "variants": [
+        "date",
+        "range",
+        "month",
+        "year",
+        "week",
+        "quarter",
+        "shortcuts"
+      ],
+      "tokensConsumed": [
+        "--color-primary-6",
+        "--color-bg-5",
+        "--shadow2-down",
+        "--color-border-2",
+        "--color-border-3",
+        "--color-fill-2",
+        "--color-text-1",
+        "--color-text-2",
+        "--color-text-4",
+        "--color-danger-6",
+        "--color-white",
+        "--transition-duration-2",
+        "--transition-timing-function-standard"
+      ],
+      "contract": "components/date-picker.json",
+      "template": "preview/component-date-picker.html",
+      "dslEmitter": true
+    },
+    {
+      "slug": "form",
+      "name": "Form",
+      "category": "data-entry",
+      "status": "covered",
+      "summary": "表单容器组件，提供数据收集、校验、布局与联动能力，Form.Item 承载字段级配置。",
+      "recognition": {
+        "keywords": [
+          "表单",
+          "新建弹窗内容",
+          "编辑页",
+          "字段校验"
+        ],
+        "visual": [
+          "“标签 + 控件 + 错误位”的字段堆叠，支持横/纵/内联"
+        ],
+        "disambiguate": [
+          "只读键值展示用 descriptions；表单负责可写字段 + 校验"
+        ]
+      },
+      "variants": [
+        "horizontal",
+        "vertical",
+        "inline",
+        "disabled"
+      ],
+      "tokensConsumed": [
+        "--color-danger-6",
+        "--color-success-6",
+        "--color-text-1",
+        "--color-text-3",
+        "--color-border-2",
+        "--color-fill-2",
+        "--transition-duration-2",
+        "--transition-timing-function-standard"
+      ],
+      "contract": "components/form.json",
+      "template": "preview/component-form.html",
+      "dslEmitter": true
+    },
+    {
+      "slug": "input",
+      "name": "Input",
+      "category": "data-entry",
+      "status": "covered",
+      "summary": "文本输入框组件，支持尺寸、前后缀、可清空、密码显隐、多行文本与禁用/错误状态。",
+      "recognition": {
+        "keywords": [
+          "输入框",
+          "文本框",
+          "搜索框",
+          "密码框",
+          "多行输入"
+        ],
+        "visual": [
+          "4px 圆角、灰边框的单行控件，可带前后缀/清除"
+        ],
+        "disambiguate": [
+          "数字用 input-number；多关键词用 input-tag；搜索联想候选用 auto-complete；下拉选项用 select"
+        ]
+      },
+      "variants": [
+        "default",
+        "password",
+        "clearable",
+        "affix",
+        "textarea"
+      ],
+      "tokensConsumed": [
+        "--color-border-2",
+        "--color-border-3",
+        "--color-fill-2",
+        "--color-primary-6",
+        "--color-danger-6",
+        "--color-text-1",
+        "--color-text-3",
+        "--color-text-4",
+        "--transition-duration-2",
+        "--transition-timing-function-standard"
+      ],
+      "contract": "components/input.json",
+      "template": "preview/component-input.html",
+      "dslEmitter": true
+    },
+    {
+      "slug": "input-number",
+      "name": "InputNumber",
+      "category": "data-entry",
+      "status": "new",
+      "summary": "数字输入组件，内置步进按钮与键盘增减，支持上下限、精度与格式化。",
+      "recognition": {
+        "keywords": [
+          "数字输入",
+          "步进器",
+          "数量加减"
+        ],
+        "visual": [
+          "输入框内嵌或外挂 +/- 步按钮"
+        ],
+        "disambiguate": [
+          "区间粗略取值用 slider；精确值用 input-number"
+        ]
+      },
+      "variants": [
+        "embed",
+        "button",
+        "with-format"
+      ],
+      "tokensConsumed": [
+        "--color-primary-6",
+        "--color-border-2",
+        "--color-border-3",
+        "--color-fill-2",
+        "--color-fill-3",
+        "--color-text-1",
+        "--color-text-2",
+        "--color-text-4",
+        "--color-danger-6",
+        "--transition-duration-1",
+        "--transition-timing-function-standard"
+      ],
+      "contract": "components/input-number.json",
+      "template": "preview/component-input-number.html",
+      "dslEmitter": false
+    },
+    {
+      "slug": "input-tag",
+      "name": "InputTag",
+      "category": "data-entry",
+      "status": "new",
+      "summary": "标签输入组件，输入后回车生成标签，支持删除、清空与数量限制，适合关键词类多值输入。",
+      "recognition": {
+        "keywords": [
+          "标签输入",
+          "多关键词",
+          "回车添加"
+        ],
+        "visual": [
+          "输入框内已添加项显示为可删小胶囊"
+        ],
+        "disambiguate": [
+          "固定选项集合用 select 多选；自由文本多值才用 input-tag"
+        ]
+      },
+      "variants": [
+        "default",
+        "clearable",
+        "with-suffix"
+      ],
+      "tokensConsumed": [
+        "--color-primary-6",
+        "--color-fill-2",
+        "--color-fill-3",
+        "--color-border-2",
+        "--color-border-3",
+        "--color-text-1",
+        "--color-text-4",
+        "--color-danger-6",
+        "--transition-duration-2",
+        "--transition-timing-function-standard"
+      ],
+      "contract": "components/input-tag.json",
+      "template": "preview/component-input-tag.html",
+      "dslEmitter": false
+    },
+    {
+      "slug": "mentions",
+      "name": "Mentions",
+      "category": "data-entry",
+      "status": "new",
+      "summary": "提及组件，在文本输入中通过 @ 触发用户/实体选择下拉，选中后回填文本。",
+      "recognition": {
+        "keywords": [
+          "@提及",
+          "点名",
+          "提醒成员"
+        ],
+        "visual": [
+          "输入框内 @ 唤出人员候选浮层"
+        ],
+        "disambiguate": [
+          "一般联想候选用 auto-complete；@ 人员专用本组件"
+        ]
+      },
+      "variants": [
+        "default",
+        "custom-prefix",
+        "custom-option"
+      ],
+      "tokensConsumed": [
+        "--color-bg-5",
+        "--shadow2-down",
+        "--color-primary-6",
+        "--color-border-2",
+        "--color-border-3",
+        "--color-fill-2",
+        "--color-text-1",
+        "--color-text-2",
+        "--color-text-4",
+        "--transition-duration-2",
+        "--transition-timing-function-standard"
+      ],
+      "contract": "components/mentions.json",
+      "template": "preview/component-mentions.html",
+      "dslEmitter": false
+    },
+    {
+      "slug": "radio",
+      "name": "Radio",
+      "category": "data-entry",
+      "status": "mapped",
+      "summary": "单选框：在一组互斥选项中单选一项，支持圆形点选与按钮分组两种形态。",
+      "recognition": {
+        "keywords": [
+          "单选",
+          "互斥选项",
+          "分段选择器",
+          "按钮组切换"
+        ],
+        "visual": [
+          "圆形点选组，或连排按钮式（type=button，等价 segmented）"
+        ],
+        "disambiguate": [
+          "≤4 个互斥视图切换用 radio.button；多选用 checkbox；≥5 选项用 select"
+        ]
+      },
+      "variants": [
+        "default",
+        "button"
+      ],
+      "tokensConsumed": [
+        "--color-primary-6",
+        "--color-border-3",
+        "--color-bg-white",
+        "--color-fill-2",
+        "--color-bg-5",
+        "--color-text-1",
+        "--color-text-2",
+        "--color-text-4",
+        "--border-radius-medium"
+      ],
+      "contract": "components/radio.json",
+      "template": "preview/component-radio.html",
+      "dslEmitter": true
+    },
+    {
+      "slug": "rate",
+      "name": "Rate",
+      "category": "data-entry",
+      "status": "new",
+      "summary": "评分：星形图标评价控件，支持半选、清除、只读与自定义字符。",
+      "recognition": {
+        "keywords": [
+          "评分",
+          "星级"
+        ],
+        "visual": [
+          "星形图标行，支持半星"
+        ],
+        "disambiguate": [
+          "投票/点赞不是评分，用可交互 icon + badge"
+        ]
+      },
+      "variants": [
+        "default",
+        "half",
+        "clearable",
+        "readonly",
+        "character",
+        "grading"
+      ],
+      "tokensConsumed": [
+        "--color-warning-6",
+        "--color-fill-3",
+        "--color-text-2",
+        "--color-text-4"
+      ],
+      "contract": "components/rate.json",
+      "template": "preview/component-rate.html",
+      "dslEmitter": false
+    },
+    {
+      "slug": "select",
+      "name": "Select",
+      "category": "data-entry",
+      "status": "covered",
+      "summary": "选择器：单选/多选/可搜索/分组/远程加载的下拉选择组件。",
+      "recognition": {
+        "keywords": [
+          "下拉选择",
+          "选择器",
+          "单选下拉",
+          "多选下拉",
+          "可搜索选项"
+        ],
+        "visual": [
+          "点击输入框弹出选项面板，选中回填"
+        ],
+        "disambiguate": [
+          "层级联动选叶子用 cascader；树形数据勾选选节点用 tree-select；候选随输入变化用 auto-complete"
+        ]
+      },
+      "variants": [
+        "single",
+        "multiple",
+        "search",
+        "group",
+        "remote",
+        "clearable"
+      ],
+      "tokensConsumed": [
+        "--color-bg-5",
+        "--shadow3-down",
+        "--color-primary-6",
+        "--color-primary-light-2",
+        "--color-fill-1",
+        "--color-fill-2",
+        "--color-border-2",
+        "--color-text-1",
+        "--color-text-3",
+        "--color-text-4",
+        "--z-index-popup",
+        "--border-radius-medium"
+      ],
+      "contract": "components/select.json",
+      "template": "preview/component-select.html",
+      "dslEmitter": true
+    },
+    {
+      "slug": "slider",
+      "name": "Slider",
+      "category": "data-entry",
+      "status": "covered",
+      "summary": "滑动条：通过拖拽手柄在 min/max 区间内取值，支持范围双滑块与刻度。",
+      "recognition": {
+        "keywords": [
+          "滑杆",
+          "拖动取值",
+          "区间选择",
+          "刻度"
+        ],
+        "visual": [
+          "横轨 + 圆形手柄，可带刻度标签"
+        ],
+        "disambiguate": [
+          "精确数字用 input-number；只读进度展示用 progress"
+        ]
+      },
+      "variants": [
+        "single",
+        "range",
+        "vertical",
+        "marks",
+        "tooltip"
+      ],
+      "tokensConsumed": [
+        "--color-primary-6",
+        "--color-border-2",
+        "--color-fill-3",
+        "--color-bg-5",
+        "--color-text-1",
+        "--color-text-3",
+        "--border-radius-circle"
+      ],
+      "contract": "components/slider.json",
+      "template": "preview/component-slider.html",
+      "dslEmitter": false
+    },
+    {
+      "slug": "switch",
+      "name": "Switch",
+      "category": "data-entry",
+      "status": "covered",
+      "summary": "开关：二态即时切换控件，支持文字/图标、加载与禁用态。",
+      "recognition": {
+        "keywords": [
+          "开关",
+          "启用停用",
+          "二态切换"
+        ],
+        "visual": [
+          "滑块式椭圆形开关，切换即时生效"
+        ],
+        "disambiguate": [
+          "提交制勾选用 checkbox；选项之一用 radio"
+        ]
+      },
+      "variants": [
+        "circle",
+        "round",
+        "line",
+        "with-text",
+        "with-icon"
+      ],
+      "tokensConsumed": [
+        "--color-primary-6",
+        "--color-primary-7",
+        "--color-fill-3",
+        "--color-bg-white",
+        "--color-text-1",
+        "--border-radius-circle"
+      ],
+      "contract": "components/switch.json",
+      "template": "preview/component-switch.html",
+      "dslEmitter": true
+    },
+    {
+      "slug": "time-picker",
+      "name": "TimePicker",
+      "category": "data-entry",
+      "status": "covered",
+      "summary": "时间选择：面板/范围选择时间，支持 12 小时制、步进与直接键入。",
+      "recognition": {
+        "keywords": [
+          "时间选择",
+          "时刻",
+          "时分秒"
+        ],
+        "visual": [
+          "弹出时分列表面板或直接键入"
+        ],
+        "disambiguate": [
+          "含日期的用 date-picker"
+        ]
+      },
+      "variants": [
+        "panel",
+        "range",
+        "12hours",
+        "step",
+        "clearable",
+        "confirm"
+      ],
+      "tokensConsumed": [
+        "--color-bg-5",
+        "--shadow2-down",
+        "--color-primary-6",
+        "--color-fill-1",
+        "--color-border-2",
+        "--color-text-1",
+        "--color-text-3",
+        "--color-text-4",
+        "--z-index-popup",
+        "--border-radius-medium"
+      ],
+      "contract": "components/time-picker.json",
+      "template": "preview/component-time-picker.html",
+      "dslEmitter": false
+    },
+    {
+      "slug": "transfer",
+      "name": "Transfer",
+      "category": "data-entry",
+      "status": "new",
+      "summary": "穿梭框：左右两栏列表间批量迁移选项，支持搜索、单向与拖拽排序。",
+      "recognition": {
+        "keywords": [
+          "穿梭框",
+          "左右迁移",
+          "批量授权"
+        ],
+        "visual": [
+          "左右双列 + 中间移动按钮"
+        ],
+        "disambiguate": [
+          "选项少用 checkbox 组或 select 多选；需要成批迁移与两侧对照才用 transfer"
+        ]
+      },
+      "variants": [
+        "default",
+        "search",
+        "one-way",
+        "simple",
+        "sortable"
+      ],
+      "tokensConsumed": [
+        "--color-primary-6",
+        "--color-fill-1",
+        "--color-border-1",
+        "--color-border-2",
+        "--color-text-1",
+        "--color-text-3",
+        "--color-text-4",
+        "--color-bg-2",
+        "--border-radius-medium"
+      ],
+      "contract": "components/transfer.json",
+      "template": "preview/component-transfer.html",
+      "dslEmitter": false
+    },
+    {
+      "slug": "tree-select",
+      "name": "TreeSelect",
+      "category": "data-entry",
+      "status": "new",
+      "summary": "树选择：下拉面板内以树形结构选择节点，支持多选、搜索与父子联动。",
+      "recognition": {
+        "keywords": [
+          "树选择",
+          "部门下拉",
+          "组织树选择"
+        ],
+        "visual": [
+          "下拉面板内是层级树"
+        ],
+        "disambiguate": [
+          "多级联动选叶子用 cascader；页内直接展示树本体用 tree"
+        ]
+      },
+      "variants": [
+        "single",
+        "multiple",
+        "search",
+        "checkable",
+        "strict",
+        "clearable"
+      ],
+      "tokensConsumed": [
+        "--color-bg-5",
+        "--shadow2-down",
+        "--color-primary-6",
+        "--color-fill-1",
+        "--color-fill-2",
+        "--color-border-2",
+        "--color-text-1",
+        "--color-text-3",
+        "--color-text-4",
+        "--z-index-popup",
+        "--border-radius-medium"
+      ],
+      "contract": "components/tree-select.json",
+      "template": "preview/component-tree-select.html",
+      "dslEmitter": false
+    },
+    {
+      "slug": "upload",
+      "name": "Upload",
+      "category": "data-entry",
+      "status": "new",
+      "summary": "上传：点击/拖拽上传文件，支持图片卡片/列表展示、进度与失败重试。",
+      "recognition": {
+        "keywords": [
+          "上传",
+          "附件",
+          "拖拽上传",
+          "图片上传"
+        ],
+        "visual": [
+          "按钮或虚线拖拽区，下方文件卡片/列表带进度"
+        ],
+        "disambiguate": [
+          "仅粘贴图片进编辑器不是 upload 的职责；文件类一律本组件"
+        ]
+      },
+      "variants": [
+        "default",
+        "drag",
+        "picture-card",
+        "picture-list",
+        "custom-request",
+        "multiple"
+      ],
+      "tokensConsumed": [
+        "--color-primary-6",
+        "--color-success-6",
+        "--color-danger-6",
+        "--color-fill-1",
+        "--color-border-2",
+        "--color-text-1",
+        "--color-text-3",
+        "--color-bg-2",
+        "--border-radius-medium"
+      ],
+      "contract": "components/upload.json",
+      "template": "preview/component-upload.html",
+      "dslEmitter": false
+    },
+    {
+      "slug": "verification-code",
+      "name": "VerificationCode",
+      "category": "data-entry",
+      "status": "new",
+      "summary": "验证码输入：N 位固定长度分格输入，自动聚焦前进、粘贴填充与错误态。",
+      "recognition": {
+        "keywords": [
+          "验证码",
+          "短信校验",
+          "OTP"
+        ],
+        "visual": [
+          "N 个分格方块，输入自动前进"
+        ],
+        "disambiguate": [
+          "普通输入不适用；固定位数校验码专用"
+        ]
+      },
+      "variants": [
+        "default",
+        "masked",
+        "error",
+        "disabled"
+      ],
+      "tokensConsumed": [
+        "--color-border-2",
+        "--color-primary-6",
+        "--color-danger-6",
+        "--color-fill-3",
+        "--color-text-1",
+        "--border-radius-medium"
+      ],
+      "contract": "components/verification-code.json",
+      "template": "preview/component-verification-code.html",
+      "dslEmitter": false
+    },
+    {
+      "slug": "avatar",
+      "name": "Avatar",
+      "category": "data-display",
+      "status": "covered",
+      "summary": "头像，用于展示用户或实体的图片、图标或文字标识，支持组合与折叠。",
+      "recognition": {
+        "keywords": [
+          "头像",
+          "成员",
+          "用户信息",
+          "负责人",
+          "协作者"
+        ],
+        "visual": [
+          "圆形或圆角方形图片/字符底，字符底配色循环取自 --avatar-bg-1..7，前景恒白"
+        ],
+        "disambiguate": [
+          "多人重叠组合用 avatar 组合模式；头像旁名称标签仍是 tag/badge 的职责"
+        ]
+      },
+      "variants": [
+        "图片头像",
+        "图标头像",
+        "文字头像",
+        "组合头像"
+      ],
+      "tokensConsumed": [
+        "--color-fill-2",
+        "--color-text-1",
+        "--color-primary-6"
+      ],
+      "contract": "components/avatar.json",
+      "template": "preview/component-avatar.html",
+      "dslEmitter": false
+    },
+    {
+      "slug": "badge",
+      "name": "Badge",
+      "category": "data-display",
+      "status": "covered",
+      "summary": "徽标，以数字、圆点或状态色标记在元素角落，提示数量、状态或新消息。",
+      "recognition": {
+        "keywords": [
+          "角标",
+          "红点",
+          "未读数",
+          "新消息",
+          "数量标记"
+        ],
+        "visual": [
+          "附着在元素右上角的小红点或数字胶囊"
+        ],
+        "disambiguate": [
+          "状态文字标记用 tag；角标只放数字/点/状态色，不放文字"
+        ]
+      },
+      "variants": [
+        "数字徽标",
+        "圆点徽标",
+        "状态徽标",
+        "自定义颜色",
+        "位置偏移"
+      ],
+      "tokensConsumed": [
+        "--color-danger-6",
+        "--color-success-6",
+        "--color-warning-6",
+        "--color-primary-6",
+        "--color-white"
+      ],
+      "contract": "components/badge.json",
+      "template": "preview/component-badge.html",
+      "dslEmitter": false
+    },
+    {
+      "slug": "calendar",
+      "name": "Calendar",
+      "category": "data-display",
+      "status": "new",
+      "summary": "日历，支持月/年视图切换、日期范围选择与自定义单元格内容渲染。",
+      "recognition": {
+        "keywords": [
+          "日历",
+          "日程视图",
+          "月历",
+          "年历"
+        ],
+        "visual": [
+          "整页/整块大日历网格"
+        ],
+        "disambiguate": [
+          "表单里选一个日期用 date-picker；展示日程体系才用 calendar"
+        ]
+      },
+      "variants": [
+        "月视图",
+        "年视图",
+        "范围选择",
+        "面板模式",
+        "自定义单元格"
+      ],
+      "tokensConsumed": [
+        "--color-primary-6",
+        "--color-fill-2",
+        "--color-text-1",
+        "--color-text-4",
+        "--color-white",
+        "--color-bg-2"
+      ],
+      "contract": "components/calendar.json",
+      "template": "preview/component-calendar.html",
+      "dslEmitter": false
+    },
+    {
+      "slug": "card",
+      "name": "Card",
+      "category": "data-display",
+      "status": "new",
+      "summary": "卡片，以容器形式组织标题、内容与操作，支持封面、加载骨架与悬浮效果。",
+      "recognition": {
+        "keywords": [
+          "卡片",
+          "区块容器",
+          "面板",
+          "信息组"
+        ],
+        "visual": [
+          "白底容器（bg-2）+ 4~8px 圆角 + 标题/内容/操作区，可悬浮投影"
+        ],
+        "disambiguate": [
+          "纯列表条目用 list；同类信息组用 descriptions；包裹成块才用 card"
+        ]
+      },
+      "variants": [
+        "基础卡片",
+        "图文卡片",
+        "悬浮卡片",
+        "加载卡片",
+        "操作区卡片",
+        "无边框卡片"
+      ],
+      "tokensConsumed": [
+        "--color-bg-2",
+        "--color-border-2",
+        "--shadow1-down",
+        "--shadow2-down",
+        "--color-text-1",
+        "--color-text-2",
+        "--color-fill-1"
+      ],
+      "contract": "components/card.json",
+      "template": "preview/component-card.html",
+      "dslEmitter": true
+    },
+    {
+      "slug": "carousel",
+      "name": "Carousel",
+      "category": "data-display",
+      "status": "new",
+      "summary": "轮播，循环展示多张幻灯片，支持自动播放、指示器、方向箭头与多种切换动画。",
+      "recognition": {
+        "keywords": [
+          "轮播",
+          "banner",
+          "走马灯",
+          "banner 图切换"
+        ],
+        "visual": [
+          "一块图片区 + 底部指示点/箭头"
+        ],
+        "disambiguate": [
+          "内容切换用 tabs；纯展示广告位才用 carousel"
+        ]
+      },
+      "variants": [
+        "滑动轮播",
+        "卡片轮播",
+        "淡入轮播",
+        "垂直轮播",
+        "指示器样式"
+      ],
+      "tokensConsumed": [],
+      "contract": "components/carousel.json",
+      "template": "preview/component-carousel.html",
+      "dslEmitter": false
+    },
+    {
+      "slug": "collapse",
+      "name": "Collapse",
+      "category": "data-display",
+      "status": "new",
+      "summary": "折叠面板，将内容分组收纳，点击标题展开/收起，支持手风琴模式。",
+      "recognition": {
+        "keywords": [
+          "折叠面板",
+          "手风琴",
+          "展开收起",
+          "高级设置收纳",
+          "折起",
+          "折叠",
+          "把内容折起来",
+          "收起展开"
+        ],
+        "visual": [
+          "标题行 + 箭头，点击展开内容段"
+        ],
+        "disambiguate": [
+          "同级并列视图用 tabs；长表单分节用 collapse"
+        ]
+      },
+      "variants": [
+        "基础折叠",
+        "手风琴",
+        "禁用项",
+        "图标位置",
+        "额外操作"
+      ],
+      "tokensConsumed": [
+        "--color-border-2",
+        "--color-fill-1",
+        "--color-bg-2",
+        "--color-text-1",
+        "--color-text-4",
+        "--color-primary-6"
+      ],
+      "contract": "components/collapse.json",
+      "template": "preview/component-collapse.html",
+      "dslEmitter": false
+    },
+    {
+      "slug": "comment",
+      "name": "Comment",
+      "category": "data-display",
+      "status": "new",
+      "summary": "评论，展示作者、时间与内容，支持操作区与嵌套回复结构。",
+      "recognition": {
+        "keywords": [
+          "评论",
+          "回复",
+          "留言"
+        ],
+        "visual": [
+          "头像 + 作者时间 + 内容 + 操作区，支持嵌套"
+        ],
+        "disambiguate": [
+          "动态/记录流用 timeline 或 list；有回复树才用 comment"
+        ]
+      },
+      "variants": [
+        "基础评论",
+        "嵌套回复",
+        "操作区评论"
+      ],
+      "tokensConsumed": [
+        "--color-text-1",
+        "--color-text-2",
+        "--color-primary-6"
+      ],
+      "contract": "components/comment.json",
+      "template": "preview/component-comment.html",
+      "dslEmitter": false
+    },
+    {
+      "slug": "descriptions",
+      "name": "Descriptions",
+      "category": "data-display",
+      "status": "covered",
+      "summary": "描述列表，以键值对形式展示信息，支持水平/内联/垂直布局与多列。",
+      "recognition": {
+        "keywords": [
+          "详情",
+          "键值对",
+          "基本信息展示"
+        ],
+        "visual": [
+          "“标签: 值”网格，可带边框"
+        ],
+        "disambiguate": [
+          "可编辑字段用 form；只读信息块用 descriptions"
+        ]
+      },
+      "variants": [
+        "水平布局",
+        "内联布局",
+        "垂直布局",
+        "带边框",
+        "多列"
+      ],
+      "tokensConsumed": [
+        "--color-border-2",
+        "--color-text-1",
+        "--color-text-3",
+        "--color-bg-2"
+      ],
+      "contract": "components/descriptions.json",
+      "template": "preview/component-descriptions.html",
+      "dslEmitter": false
+    },
+    {
+      "slug": "empty",
+      "name": "Empty",
+      "category": "data-display",
+      "status": "new",
+      "summary": "空状态，在无数据场景展示插画图标、说明文案与可选操作。",
+      "recognition": {
+        "keywords": [
+          "空状态",
+          "暂无数据",
+          "没有结果",
+          "空数据",
+          "空数据提示",
+          "数据为空",
+          "暂无内容",
+          "空提示"
+        ],
+        "visual": [
+          "居中插画/图标 + 说明文字 + 可选操作按钮"
+        ],
+        "disambiguate": [
+          "加载中用 spin/skeleton；错误整页用 result；无数据占位才用 empty"
+        ]
+      },
+      "variants": [
+        "默认空状态",
+        "自定义图标",
+        "自定义图片",
+        "带操作"
+      ],
+      "tokensConsumed": [
+        "--color-text-3"
+      ],
+      "contract": "components/empty.json",
+      "template": "preview/component-empty.html",
+      "dslEmitter": false
+    },
+    {
+      "slug": "image",
+      "name": "Image",
+      "category": "data-display",
+      "status": "new",
+      "summary": "图片，支持懒加载、多种适配裁切与点击查看大图的预览遮罩。",
+      "recognition": {
+        "keywords": [
+          "图片",
+          "预览大图",
+          "缩略图"
+        ],
+        "visual": [
+          "带懒加载/失败占位的图片块，点击遮罩放大"
+        ],
+        "disambiguate": [
+          "图片选择/上传用 upload；纯展示用 image"
+        ]
+      },
+      "variants": [
+        "基础图片",
+        "可预览图片",
+        "懒加载",
+        "适配裁切",
+        "加载失败",
+        "标题描述"
+      ],
+      "tokensConsumed": [
+        "--color-mask-bg",
+        "--color-white",
+        "--color-text-1"
+      ],
+      "contract": "components/image.json",
+      "template": "preview/component-image.html",
+      "dslEmitter": false
+    },
+    {
+      "slug": "list",
+      "name": "List",
+      "category": "data-display",
+      "status": "new",
+      "summary": "列表：以行或网格形式展示同构数据集合，支持分页、加载更多、滚动加载与虚拟滚动",
+      "recognition": {
+        "keywords": [
+          "列表",
+          "条目流",
+          "信息流"
+        ],
+        "visual": [
+          "等宽条目纵向堆叠，行间分割线，可带分页/加载更多"
+        ],
+        "disambiguate": [
+          "需要列对齐/排序的结构数据用 table"
+        ]
+      },
+      "variants": [
+        "default",
+        "grid",
+        "hoverable",
+        "loading"
+      ],
+      "tokensConsumed": [
+        "--color-border-1",
+        "--color-fill-1",
+        "--color-bg-2",
+        "--color-text-1",
+        "--color-text-2",
+        "--border-radius-medium",
+        "--font-size-body-3"
+      ],
+      "contract": "components/list.json",
+      "template": "preview/component-list.html",
+      "dslEmitter": false
+    },
+    {
+      "slug": "popover",
+      "name": "Popover",
+      "category": "data-display",
+      "status": "new",
+      "summary": "气泡卡片：以浮层形式展示额外内容或操作区，支持 hover/click/focus 触发与十二方位定位",
+      "recognition": {
+        "keywords": [
+          "气泡卡片",
+          "浮层详情",
+          "快捷操作面板"
+        ],
+        "visual": [
+          "浅色浮层卡片，可交互内容"
+        ],
+        "disambiguate": [
+          "纯文字说明用 tooltip；收纳菜单用 dropdown；确认用 popconfirm"
+        ]
+      },
+      "variants": [
+        "default",
+        "no-arrow",
+        "controlled"
+      ],
+      "tokensConsumed": [
+        "--color-bg-5",
+        "--shadow3-down",
+        "--border-radius-medium",
+        "--color-text-1",
+        "--color-text-2",
+        "--z-index-popup"
+      ],
+      "contract": "components/popover.json",
+      "template": "preview/component-popover.html",
+      "dslEmitter": false
+    },
+    {
+      "slug": "progress",
+      "name": "Progress",
+      "category": "data-display",
+      "status": "covered",
+      "summary": "进度条：以线形或圆形展示任务完成进度，支持状态色、分段步进与缓冲进度",
+      "recognition": {
+        "keywords": [
+          "进度条",
+          "完成度",
+          "百分比"
+        ],
+        "visual": [
+          "线形轨道或圆环，可带状态色/分段"
+        ],
+        "disambiguate": [
+          "可拖拽取值用 slider；不确定加载用 spin"
+        ]
+      },
+      "variants": [
+        "line",
+        "circle",
+        "steps",
+        "buffer"
+      ],
+      "tokensConsumed": [
+        "--color-primary-6",
+        "--color-success-6",
+        "--color-danger-6",
+        "--color-warning-6",
+        "--color-fill-2",
+        "--color-text-1"
+      ],
+      "contract": "components/progress.json",
+      "template": "preview/component-progress.html",
+      "dslEmitter": false
+    },
+    {
+      "slug": "skeleton",
+      "name": "Skeleton",
+      "category": "data-display",
+      "status": "new",
+      "summary": "骨架屏：内容加载完成前以灰色占位块勾勒页面结构，降低等待焦虑",
+      "recognition": {
+        "keywords": [
+          "骨架屏",
+          "加载占位"
+        ],
+        "visual": [
+          "灰底（fill-2）圆角块阵列勾勒将出现的布局"
+        ],
+        "disambiguate": [
+          "已有内容的局部加载用 spin 遮罩；首屏结构未知用 skeleton"
+        ]
+      },
+      "variants": [
+        "paragraph",
+        "title",
+        "avatar",
+        "image",
+        "custom"
+      ],
+      "tokensConsumed": [
+        "--color-fill-2",
+        "--color-fill-1",
+        "--border-radius-small",
+        "--border-radius-medium"
+      ],
+      "contract": "components/skeleton.json",
+      "template": "preview/component-skeleton.html",
+      "dslEmitter": false
+    },
+    {
+      "slug": "statistic",
+      "name": "Statistic",
+      "category": "data-display",
+      "status": "new",
+      "summary": "统计数值：突出展示关键指标数字，支持精度、千分位、前后缀与数值滚动动画",
+      "recognition": {
+        "keywords": [
+          "KPI",
+          "指标卡",
+          "大数字",
+          "数据统计"
+        ],
+        "visual": [
+          "小号标签 + 加粗大号数字，可带前后缀/涨跌"
+        ],
+        "disambiguate": [
+          "独立展示用 statistic；装进卡片组合格式用 statistic 的 card 变体，不手拼 font-size"
+        ]
+      },
+      "variants": [
+        "default",
+        "prefix-suffix",
+        "count-up",
+        "loading",
+        "card"
+      ],
+      "tokensConsumed": [
+        "--color-text-1",
+        "--color-text-2",
+        "--color-fill-1",
+        "--color-fill-2",
+        "--color-primary-6",
+        "--color-success-6",
+        "--color-warning-6",
+        "--color-danger-6",
+        "--border-radius-large",
+        "--spacing-7",
+        "--font-size-title-1"
+      ],
+      "contract": "components/statistic.json",
+      "template": "preview/component-statistic.html",
+      "dslEmitter": true
+    },
+    {
+      "slug": "table",
+      "name": "Table",
+      "category": "data-display",
+      "status": "covered",
+      "summary": "表格：以行列结构展示与操作结构化数据，支持排序、筛选、分页、固定列头、行选择、树形数据、虚拟滚动与列宽拖拽",
+      "recognition": {
+        "keywords": [
+          "表格",
+          "列表页主体",
+          "数据列表",
+          "排序",
+          "列筛选"
+        ],
+        "visual": [
+          "列头 + 行网格，可勾选/排序/分页/固定列"
+        ],
+        "disambiguate": [
+          "同构条目无列头用 list；键值详情用 descriptions；卡片化条目流用 card 组合"
+        ]
+      },
+      "variants": [
+        "default",
+        "borderless",
+        "stripe",
+        "sortable",
+        "filterable",
+        "fixed",
+        "row-selection",
+        "expanded",
+        "tree",
+        "virtualized"
+      ],
+      "tokensConsumed": [
+        "--color-bg-2",
+        "--color-border-1",
+        "--color-border-2",
+        "--color-fill-1",
+        "--color-primary-6",
+        "--color-primary-1",
+        "--color-text-1",
+        "--color-text-2",
+        "--font-size-body-3"
+      ],
+      "contract": "components/table.json",
+      "template": "preview/component-table.html",
+      "dslEmitter": true
+    },
+    {
+      "slug": "tag",
+      "name": "Tag",
+      "category": "data-display",
+      "status": "mapped",
+      "summary": "标签：用于标识、分类与状态展示的小型标记，支持状态色、可关闭与可选中",
+      "recognition": {
+        "keywords": [
+          "标签",
+          "状态标记",
+          "分类",
+          "类型小标",
+          "已发布/草稿"
+        ],
+        "visual": [
+          "小面积色块/描边圆角 2px，文字 12px；状态色取自语义 light-1 底 + 语义色字"
+        ],
+        "disambiguate": [
+          "数字/圆点角标用 badge；可点击多关键词输入用 input-tag；可筛选标签组用 tag 的 checkable 变体"
+        ]
+      },
+      "variants": [
+        "default",
+        "bordered",
+        "solid",
+        "closable",
+        "checkable"
+      ],
+      "tokensConsumed": [
+        "--color-primary-6",
+        "--color-primary-light-1",
+        "--color-success-6",
+        "--color-success-light-1",
+        "--color-danger-6",
+        "--color-danger-light-1",
+        "--color-warning-6",
+        "--color-warning-light-1",
+        "--color-text-1",
+        "--border-radius-medium"
+      ],
+      "contract": "components/tag.json",
+      "template": "preview/component-tag.html",
+      "dslEmitter": true
+    },
+    {
+      "slug": "timeline",
+      "name": "Timeline",
+      "category": "data-display",
+      "status": "new",
+      "summary": "时间轴：按时间顺序或流程阶段展示事件序列，支持垂直/水平方向、状态节点与自定义节点",
+      "recognition": {
+        "keywords": [
+          "时间轴",
+          "操作日志",
+          "流程记录",
+          "动态"
+        ],
+        "visual": [
+          "纵向节点线，圆点 + 时间内容"
+        ],
+        "disambiguate": [
+          "分步向导（可点可推进）用 steps；纯记录展示用 timeline"
+        ]
+      },
+      "variants": [
+        "vertical",
+        "horizontal",
+        "custom-dot",
+        "pending"
+      ],
+      "tokensConsumed": [
+        "--color-primary-6",
+        "--color-border-2",
+        "--color-text-1",
+        "--color-text-2",
+        "--color-fill-2"
+      ],
+      "contract": "components/timeline.json",
+      "template": "preview/component-timeline.html",
+      "dslEmitter": false
+    },
+    {
+      "slug": "tooltip",
+      "name": "Tooltip",
+      "category": "data-display",
+      "status": "covered",
+      "summary": "文字气泡：悬停或聚焦时在元素旁展示简短的文字说明，深色底 + 箭头",
+      "recognition": {
+        "keywords": [
+          "文字提示",
+          "hover 说明",
+          "气泡注释"
+        ],
+        "visual": [
+          "深色底小气泡（--color-tooltip-bg）+ 箭头，hover 即现"
+        ],
+        "disambiguate": [
+          "气泡里有内容/操作/链接用 popover；纯一行说明用 tooltip"
+        ]
+      },
+      "variants": [
+        "default",
+        "mini",
+        "click"
+      ],
+      "tokensConsumed": [
+        "--color-tooltip-bg",
+        "--border-radius-medium",
+        "--z-index-popup"
+      ],
+      "contract": "components/tooltip.json",
+      "template": "preview/component-tooltip.html",
+      "dslEmitter": false
+    },
+    {
+      "slug": "tree",
+      "name": "Tree",
+      "category": "data-display",
+      "status": "new",
+      "summary": "树形控件：展示层级数据并支持展开折叠、选择、勾选与拖拽排序",
+      "recognition": {
+        "keywords": [
+          "树形目录",
+          "文件树",
+          "组织架构树"
+        ],
+        "visual": [
+          "层级缩进 + 展开三角，可勾选/拖拽"
+        ],
+        "disambiguate": [
+          "下拉里的树用 tree-select；表格树形数据用 table 的树形能力"
+        ]
+      },
+      "variants": [
+        "default",
+        "checkable",
+        "line",
+        "draggable",
+        "virtualized"
+      ],
+      "tokensConsumed": [
+        "--color-primary-6",
+        "--color-primary-1",
+        "--color-fill-2",
+        "--color-text-1",
+        "--color-text-2",
+        "--color-border-2",
+        "--border-radius-small"
+      ],
+      "contract": "components/tree.json",
+      "template": "preview/component-tree.html",
+      "dslEmitter": false
+    },
+    {
+      "slug": "alert",
+      "name": "Alert",
+      "category": "feedback",
+      "status": "covered",
+      "summary": "警告提示，在页面内展示需要引起注意的成功/信息/警告/错误提示，可关闭、可带操作项，可用作顶部公告。",
+      "recognition": {
+        "keywords": [
+          "提示条",
+          "警告横幅",
+          "通知栏",
+          "页面内提示",
+          "通栏提醒",
+          "顶部公告",
+          "通栏公告",
+          "页面顶部通栏提示"
+        ],
+        "visual": [
+          "页面/区块内的通栏色底条，左图标 + 文案 +（可关闭/操作）"
+        ],
+        "disambiguate": [
+          "瞬时轻提示自动消失用 message；页面角落卡片用 notification；通栏公告用 alert 的 banner 变体"
+        ]
+      },
+      "variants": [
+        "info",
+        "success",
+        "warning",
+        "error",
+        "banner"
+      ],
+      "tokensConsumed": [
+        "--color-primary-light-1",
+        "--color-success-light-1",
+        "--color-warning-light-1",
+        "--color-danger-light-1",
+        "--color-primary-6",
+        "--color-success-6",
+        "--color-warning-6",
+        "--color-danger-6",
+        "--color-text-1",
+        "--color-text-2",
+        "--color-fill-2",
+        "--border-radius-small",
+        "--spacing-7",
+        "--font-size-title-1",
+        "--font-size-body-3"
+      ],
+      "contract": "components/alert.json",
+      "template": "preview/component-alert.html",
+      "dslEmitter": false
+    },
+    {
+      "slug": "drawer",
+      "name": "Drawer",
+      "category": "feedback",
+      "status": "covered",
+      "summary": "抽屉，从屏幕四边滑出的浮层面板，用于承载详情、编辑等次级任务，支持遮罩、Esc 关闭与焦点锁定。",
+      "recognition": {
+        "keywords": [
+          "抽屉",
+          "侧滑面板",
+          "右侧详情",
+          "详情面板",
+          "滑出面板",
+          "侧边详情",
+          "右滑面板"
+        ],
+        "visual": [
+          "贴边滑出浮层，可保留背景操作"
+        ],
+        "disambiguate": [
+          "必须打断的确认/短表单用 modal；长表单、详情、筛选面板用 drawer"
+        ]
+      },
+      "variants": [
+        "default",
+        "no-footer"
+      ],
+      "tokensConsumed": [
+        "--color-bg-2",
+        "--color-mask-bg",
+        "--shadow3-down",
+        "--color-border-1",
+        "--font-size-title-1",
+        "--spacing-7",
+        "--spacing-6",
+        "--z-index-drawer"
+      ],
+      "contract": "components/drawer.json",
+      "template": "preview/component-drawer.html",
+      "dslEmitter": true
+    },
+    {
+      "slug": "message",
+      "name": "Message",
+      "category": "feedback",
+      "status": "covered",
+      "summary": "全局消息提示，以轻量浮层在页面顶部/底部短暂展示操作反馈，自动消失，可全局配置。",
+      "recognition": {
+        "keywords": [
+          "轻提示",
+          "toast",
+          "操作反馈"
+        ],
+        "visual": [
+          "页面顶部短条浮出自动消失，无操作区"
+        ],
+        "disambiguate": [
+          "需持续可见/带操作 → alert；角落卡片带标题正文 → notification；需决策 → modal"
+        ]
+      },
+      "variants": [
+        "info",
+        "success",
+        "error",
+        "warning",
+        "loading",
+        "normal"
+      ],
+      "tokensConsumed": [
+        "--color-bg-popup",
+        "--color-primary-6",
+        "--color-success-6",
+        "--color-warning-6",
+        "--color-danger-6",
+        "--color-text-1",
+        "--color-border-2",
+        "--shadow2-down",
+        "--border-radius-small",
+        "--z-index-message"
+      ],
+      "contract": "components/message.json",
+      "template": "preview/component-message.html",
+      "dslEmitter": false
+    },
+    {
+      "slug": "modal",
+      "name": "Modal",
+      "category": "feedback",
+      "status": "covered",
+      "summary": "对话框，以遮罩 + 居中面板打断用户流程以完成确认、输入等关键操作，支持焦点锁定、Esc 与遮罩点击关闭。",
+      "recognition": {
+        "keywords": [
+          "弹窗",
+          "对话框",
+          "确认框",
+          "编辑弹层"
+        ],
+        "visual": [
+          "遮罩 + 居中面板，打断流程"
+        ],
+        "disambiguate": [
+          "侧滑宽面板/详情用 drawer；按钮旁小确认用 popconfirm；轻反馈用 message；角落通知用 notification"
+        ]
+      },
+      "variants": [
+        "default",
+        "simple",
+        "confirm"
+      ],
+      "tokensConsumed": [
+        "--color-bg-2",
+        "--color-mask-bg",
+        "--shadow3-down",
+        "--color-border-1",
+        "--font-size-title-1",
+        "--font-size-body-3",
+        "--spacing-8",
+        "--spacing-9",
+        "--border-radius-medium",
+        "--z-index-modal"
+      ],
+      "contract": "components/modal.json",
+      "template": "preview/component-modal.html",
+      "dslEmitter": true
+    },
+    {
+      "slug": "notification",
+      "name": "Notification",
+      "category": "feedback",
+      "status": "new",
+      "summary": "通知提醒，在屏幕四角弹出卡片式消息，展示标题与正文，支持操作按钮、手动关闭与自动消失。",
+      "recognition": {
+        "keywords": [
+          "通知卡片",
+          "系统通知",
+          "右上角提醒"
+        ],
+        "visual": [
+          "屏幕角落卡片，标题 + 正文 + 操作，可手动关闭"
+        ],
+        "disambiguate": [
+          "瞬时轻反馈用 message；页面内嵌提示用 alert；需决策阻断用 modal"
+        ]
+      },
+      "variants": [
+        "info",
+        "success",
+        "error",
+        "warning",
+        "normal"
+      ],
+      "tokensConsumed": [
+        "--color-bg-2",
+        "--shadow3-down",
+        "--color-primary-6",
+        "--color-success-6",
+        "--color-warning-6",
+        "--color-danger-6",
+        "--color-text-1",
+        "--color-text-2",
+        "--color-border-2",
+        "--border-radius-medium",
+        "--z-index-notification"
+      ],
+      "contract": "components/notification.json",
+      "template": "preview/component-notification.html",
+      "dslEmitter": false
+    },
+    {
+      "slug": "popconfirm",
+      "name": "Popconfirm",
+      "category": "feedback",
+      "status": "covered",
+      "summary": "气泡确认框，在触发元素旁弹出确认面板，用于删除、提交等操作的二次确认。",
+      "recognition": {
+        "keywords": [
+          "二次确认",
+          "删除确认",
+          "气泡确认"
+        ],
+        "visual": [
+          "触发元素旁小气泡 + 确定/取消"
+        ],
+        "disambiguate": [
+          "确认内需表单/复杂内容用 modal；纯提示不需要确认用 tooltip"
+        ]
+      },
+      "variants": [
+        "default",
+        "danger"
+      ],
+      "tokensConsumed": [
+        "--color-bg-5",
+        "--color-primary-6",
+        "--color-danger-6",
+        "--color-text-1",
+        "--shadow2-down",
+        "--border-radius-medium"
+      ],
+      "contract": "components/popconfirm.json",
+      "template": "preview/component-popconfirm.html",
+      "dslEmitter": false
+    },
+    {
+      "slug": "result",
+      "name": "Result",
+      "category": "feedback",
+      "status": "new",
+      "summary": "结果页，用于表单提交、任务完成或异常页面的整页状态展示（成功/错误/信息/警告/404/403/500）。",
+      "recognition": {
+        "keywords": [
+          "结果页",
+          "提交成功页",
+          "404",
+          "错误页",
+          "完成状态"
+        ],
+        "visual": [
+          "整页居中大图标 + 标题 + 说明 + 操作"
+        ],
+        "disambiguate": [
+          "区块级提示用 alert；无数据用 empty；整页状态反馈才用 result"
+        ]
+      },
+      "variants": [
+        "success",
+        "error",
+        "info",
+        "warning",
+        "404",
+        "403",
+        "500"
+      ],
+      "tokensConsumed": [
+        "--color-success-6",
+        "--color-danger-6",
+        "--color-warning-6",
+        "--color-primary-6",
+        "--color-text-1",
+        "--color-text-2",
+        "--font-size-body-3",
+        "--spacing-9",
+        "--spacing-10"
+      ],
+      "contract": "components/result.json",
+      "template": "preview/component-result.html",
+      "dslEmitter": false
+    },
+    {
+      "slug": "spin",
+      "name": "Spin",
+      "category": "feedback",
+      "status": "new",
+      "summary": "加载中，页面/区块加载数据时的状态指示器，可包裹内容显示遮罩层，支持延迟显示与加载文案。",
+      "recognition": {
+        "keywords": [
+          "加载中",
+          "转圈",
+          "loading"
+        ],
+        "visual": [
+          "环形点 loader，可包裹内容显示遮罩"
+        ],
+        "disambiguate": [
+          "首屏结构占位用 skeleton；已知百分比进度用 progress"
+        ]
+      },
+      "variants": [
+        "default",
+        "dot",
+        "wrap",
+        "custom"
+      ],
+      "tokensConsumed": [
+        "--color-primary-6",
+        "--color-primary-2",
+        "--color-primary-4",
+        "--color-primary-5",
+        "--color-spin-layer-bg",
+        "--font-size-body-3",
+        "--spacing-3"
+      ],
+      "contract": "components/spin.json",
+      "template": "preview/component-spin.html",
+      "dslEmitter": false
+    },
+    {
+      "slug": "back-top",
+      "name": "BackTop",
+      "category": "other",
+      "status": "new",
+      "summary": "回到顶部：滚动超过指定高度后在视口右下角出现圆形按钮，点击平滑滚动回页面顶部。",
+      "recognition": {
+        "keywords": [
+          "返回顶部",
+          "回到顶部"
+        ],
+        "visual": [
+          "右下角圆形按钮，滚动超过阈值出现"
+        ],
+        "disambiguate": [
+          "无其他候选——本页内滚动回顶专用"
+        ]
+      },
+      "variants": [
+        "默认",
+        "自定义内容"
+      ],
+      "tokensConsumed": [
+        "--color-primary-6",
+        "--color-primary-5",
+        "--color-white",
+        "--color-primary-light-3",
+        "--border-radius-circle",
+        "--font-size-body-1",
+        "--spacing-9",
+        "--transition-duration-2"
+      ],
+      "contract": "components/back-top.json",
+      "template": "preview/component-back-top.html",
+      "dslEmitter": false
+    },
+    {
+      "slug": "config-provider",
+      "name": "ConfigProvider",
+      "category": "other",
+      "status": "new",
+      "summary": "全局配置容器：通过 React Context 向子树注入主题、语言 locale、类名前缀、默认尺寸、弹层焦点锁定与组件级默认参数，自身不渲染视觉。",
+      "recognition": {
+        "keywords": [
+          "全局配置",
+          "主题切换",
+          "国际化"
+        ],
+        "visual": [
+          "无渲染输出的 React Context 容器"
+        ],
+        "disambiguate": [
+          "原型 HTML 阶段不落地；仅在 React 工程中作为主题/locale 载体"
+        ]
+      },
+      "variants": [
+        "默认"
+      ],
+      "tokensConsumed": [],
+      "contract": "components/config-provider.json",
+      "template": "preview/component-config-provider.html",
+      "dslEmitter": false
+    },
+    {
+      "slug": "portal",
+      "name": "Portal",
+      "category": "other",
+      "status": "new",
+      "summary": "传送门：基于 ReactDOM.createPortal 将子树渲染到指定容器（默认 document.body），用于弹层/浮层的脱离文档流挂载。",
+      "recognition": {
+        "keywords": [
+          "弹层挂载",
+          "脱离文档流"
+        ],
+        "visual": [
+          "无视觉输出，弹层落 body 的基础设施"
+        ],
+        "disambiguate": [
+          "业务代码不直接用；由弹层组件内部引用"
+        ]
+      },
+      "variants": [
+        "默认"
+      ],
+      "tokensConsumed": [],
+      "contract": "components/portal.json",
+      "template": "preview/component-portal.html",
+      "dslEmitter": false
+    },
+    {
+      "slug": "resize-box",
+      "name": "ResizeBox",
+      "category": "other",
+      "status": "new",
+      "summary": "调整框/分割面板：沿容器边缘拖拽手柄改变尺寸，支持 left/right/top/bottom 四个方向，含 Split/SplitGroup 分割面板子组件。",
+      "recognition": {
+        "keywords": [
+          "拖拽分割",
+          "双栏可调",
+          "面板缩放"
+        ],
+        "visual": [
+          "两块面板间的可拖动手柄"
+        ],
+        "disambiguate": [
+          "栅格比例固定用 grid；需要用户自助调整才用 resize-box"
+        ]
+      },
+      "variants": [
+        "默认",
+        "自定义手柄",
+        "Split 分割面板"
+      ],
+      "tokensConsumed": [
+        "--color-border-2"
+      ],
+      "contract": "components/resize-box.json",
+      "template": "preview/component-resize-box.html",
+      "dslEmitter": false
+    },
+    {
+      "slug": "trigger",
+      "name": "Trigger",
+      "category": "other",
+      "status": "new",
+      "summary": "弹层触发器（基础设施）：为任意子元素附加 hover/click/contextMenu/focus 触发、12 方位定位、对齐与显隐控制的弹层能力。",
+      "recognition": {
+        "keywords": [
+          "弹层定位",
+          "自定义浮层"
+        ],
+        "visual": [
+          "无自身外观，给任意元素加 12 方位浮层"
+        ],
+        "disambiguate": [
+          "能用现成弹层组件（tooltip/popover/dropdown）就不要自造 trigger 组合"
+        ]
+      },
+      "variants": [
+        "标准弹层",
+        "鼠标跟随"
+      ],
+      "tokensConsumed": [
+        "--color-bg-5",
+        "--color-bg-popup",
+        "--shadow2-down",
+        "--border-radius-medium",
+        "--z-index-popup",
+        "--transition-duration-2"
+      ],
+      "contract": "components/trigger.json",
+      "template": "preview/component-trigger.html",
+      "dslEmitter": false
+    },
+    {
+      "slug": "watermark",
+      "name": "Watermark",
+      "category": "other",
+      "status": "new",
+      "summary": "水印：在容器上按网格平铺文字或图片水印，支持旋转角度、间距、偏移与层级配置，用于版权/归属标注。",
+      "recognition": {
+        "keywords": [
+          "水印",
+          "版权",
+          "防泄密"
+        ],
+        "visual": [
+          "容器上网格平铺斜向半透明文字/图片"
+        ],
+        "disambiguate": [
+          "无近似组件——归属/密级标注专用"
+        ]
+      },
+      "variants": [
+        "文字水印",
+        "图片水印"
+      ],
+      "tokensConsumed": [
+        "--color-text-4"
+      ],
+      "contract": "components/watermark.json",
+      "template": "preview/component-watermark.html",
+      "dslEmitter": false
+    }
+  ],
+  "pageNodes": [
+    {
+      "slug": "sidenav-menu",
+      "kind": "page-level-node",
+      "recognition": {
+        "keywords": [
+          "侧边导航",
+          "左侧菜单",
+          "一级导航"
+        ],
+        "visual": [
+          "Sider 200px 内竖排菜单项，选中项浅底 + 高亮"
+        ],
+        "disambiguate": [
+          "顶部水平导航用 top-nav；页内视图切换用 tabs"
+        ]
+      },
+      "dslEmitter": true,
+      "definedIn": "patterns.md §1 后台骨架 / dsl/schema 页面级节点",
+      "template": null
+    },
+    {
+      "slug": "top-nav",
+      "kind": "page-level-node",
+      "recognition": {
+        "keywords": [
+          "顶部导航",
+          "一级入口",
+          "产品切换条"
+        ],
+        "visual": [
+          "Header 48px 通栏：Logo 左置 + 水平菜单项 + 右侧用户区"
+        ],
+        "disambiguate": [
+          "二级及以下层级放 sidenav-menu，不在顶栏做下拉树"
+        ]
+      },
+      "dslEmitter": true,
+      "definedIn": "patterns.md §1 后台骨架 / dsl/schema 页面级节点",
+      "template": null
+    },
+    {
+      "slug": "filter-bar",
+      "kind": "page-level-node",
+      "recognition": {
+        "keywords": [
+          "筛选条",
+          "筛选区",
+          "查询条件",
+          "搜索栏"
+        ],
+        "visual": [
+          "列表页上方一行：搜索框 + 若干下拉/日期筛选 + 重置，间距 12~16px"
+        ],
+        "disambiguate": [
+          "筛选值控件按类型选 input/select/date-picker/cascader；行容器本身是 filter-bar 节点"
+        ]
+      },
+      "dslEmitter": true,
+      "definedIn": "patterns.md §2 列表页 / dsl/schema 页面级节点",
+      "template": null
+    },
+    {
+      "slug": "filter-item",
+      "kind": "page-level-node",
+      "recognition": {
+        "keywords": [
+          "单个筛选条件"
+        ],
+        "visual": [
+          "标签 + 控件的一对，label 12~14px 次要色"
+        ],
+        "disambiguate": [
+          "是 filter-bar 的子节点，不单独成行使用"
+        ]
+      },
+      "dslEmitter": true,
+      "definedIn": "dsl/schema 页面级节点",
+      "template": null
+    },
+    {
+      "slug": "page-header",
+      "kind": "page-level-node",
+      "recognition": {
+        "keywords": [
+          "页头",
+          "标题区",
+          "返回 + 标题"
+        ],
+        "visual": [
+          "返回按钮（二级页）+ 面包屑（三级起）+ 16~20px 标题 + 右侧操作区"
+        ],
+        "disambiguate": [
+          "页面级用 page-header；区块级标题用 card 头或 .type-title-* "
+        ]
+      },
+      "dslEmitter": true,
+      "definedIn": "patterns.md §2/§3 / components/page-header.json",
+      "template": null
+    }
+  ],
+  "pagePatterns": [
+    {
+      "id": "skeleton",
+      "name": "后台骨架",
+      "where": "patterns.md §1",
+      "k": [
+        "框架",
+        "整体结构",
+        "后台页面"
+      ],
+      "notes": "Header 48 + Sider 200 + Content p20"
+    },
+    {
+      "id": "list-page",
+      "name": "列表页",
+      "where": "patterns.md §2",
+      "k": [
+        "列表页",
+        "数据管理页",
+        "台账"
+      ],
+      "notes": "page-header + filter-bar + table + pagination"
+    },
+    {
+      "id": "detail-page",
+      "name": "详情页",
+      "where": "patterns.md §3",
+      "k": [
+        "详情页",
+        "查看页",
+        "实体信息"
+      ],
+      "notes": "page-header + descriptions/卡片组 + tabs 分区可选"
+    },
+    {
+      "id": "form-page",
+      "name": "表单页",
+      "where": "patterns.md §4",
+      "k": [
+        "新建页",
+        "编辑页",
+        "配置表单"
+      ],
+      "notes": "form 分组 + 底部操作栏；短表单优先 modal/drawer"
+    },
+    {
+      "id": "dashboard",
+      "name": "数据看板",
+      "where": "patterns.md §5",
+      "k": [
+        "看板",
+        "大屏",
+        "统计页",
+        "驾驶舱"
+      ],
+      "notes": "statistic 卡组 + 图表区 + 排行 list/table"
+    },
+    {
+      "id": "config-page",
+      "name": "配置页",
+      "where": "patterns.md §6",
+      "k": [
+        "设置",
+        "系统配置",
+        "管理后台配置"
+      ],
+      "notes": "tabs/collapse 分节 + form"
+    }
+  ],
+  "statePatterns": [
+    {
+      "id": "empty-state",
+      "name": "空状态",
+      "use": "无数据区块/列表",
+      "assets": "components/empty.json（+ 可选操作 button）"
+    },
+    {
+      "id": "error-state",
+      "name": "错误状态",
+      "use": "请求失败/表单错误",
+      "assets": "alert（区块）/ result（整页）/ form item error"
+    },
+    {
+      "id": "loading-state",
+      "name": "加载状态",
+      "use": "数据未到",
+      "assets": "skeleton（首屏）/ spin（局部）/ progress（已知进度）"
+    }
+  ]
+}

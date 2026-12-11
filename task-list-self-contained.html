@@ -1,0 +1,2608 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1440">
+<title>智能软件工厂 · 任务清单（自包含金标）</title>
+<!--
+  ══ task-list-self-contained.html ══
+  DS 自包含金标页（cecoder-design-system/docs/全链路验证-任务清单.md §高保真还原）
+  · CSS 与 JS 全内联，零外部样式表 / 零外部脚本 / 零外链资源 ⇒ 可 file:// 离线打开
+  · 类名一律 cecoder-* 命名空间；色值一律 var(--color-*)，无硬编码 hex
+  · 组装方式：python mg-work/r207/build207.py extract && … assemble
+    （样式由构建脚本整体注入，勿手改产物）
+  · ⚠ 本注释与全文**不得出现**样式表名 / 脚本 src / 资源函数的字面量，否则会被门禁自身误判
+  保留交互：树形 L1/L2 展开折叠 / 聚合统计条实时刷新 / 四维筛选 + 全局搜索 + 活动标签 /
+    创建·新增·删除·分配弹窗 / 指标下钻 + 同步异常双抽屉 / 行内状态流转 / Toast / 导航计数 / 通知 badge
+-->
+<style>
+/* DS-INLINE:BEGIN */
+/* ══ 内联自 cecoder-design-system/colors_and_type.css（token 全量）══ */
+:root {
+  --cecoderblue-1: 245, 248, 255;
+  --cecoderblue-2: 218, 228, 254;
+  --cecoderblue-3: 180, 201, 252;
+  --cecoderblue-4: 142, 174, 250;
+  --cecoderblue-5: 102, 146, 249;
+  --cecoderblue-6: 55, 112, 247;
+  --cecoderblue-7: 52, 106, 233;
+  --cecoderblue-8: 46, 94, 206;
+  --cecoderblue-9: 40, 81, 180;
+  --cecoderblue-10: 34, 70, 154;
+  --red-1: 255, 236, 232;
+  --red-2: 253, 197, 197;
+  --red-3: 251, 172, 163;
+  --red-4: 249, 137, 129;
+  --red-5: 247, 101, 96;
+  --red-6: 245, 63, 63;
+  --red-7: 203, 39, 45;
+  --red-8: 161, 21, 30;
+  --red-9: 119, 8, 19;
+  --red-10: 77, 0, 10;
+  --green-1: 236, 247, 236;
+  --green-2: 208, 240, 209;
+  --green-3: 164, 224, 167;
+  --green-4: 125, 209, 130;
+  --green-5: 90, 194, 98;
+  --green-6: 59, 179, 70;
+  --green-7: 48, 149, 59;
+  --green-8: 37, 119, 47;
+  --green-9: 27, 89, 36;
+  --green-10: 17, 60, 24;
+  --orange-1: 255, 247, 232;
+  --orange-2: 255, 228, 186;
+  --orange-3: 255, 207, 139;
+  --orange-4: 255, 182, 93;
+  --orange-5: 255, 154, 46;
+  --orange-6: 255, 125, 0;
+  --orange-7: 210, 95, 0;
+  --orange-8: 166, 69, 0;
+  --orange-9: 121, 46, 0;
+  --orange-10: 77, 27, 0;
+  --yellow-1: 254, 255, 232;
+  --yellow-2: 254, 254, 190;
+  --yellow-3: 253, 250, 148;
+  --yellow-4: 252, 242, 107;
+  --yellow-5: 251, 232, 66;
+  --yellow-6: 250, 220, 25;
+  --yellow-7: 207, 175, 15;
+  --yellow-8: 163, 132, 8;
+  --yellow-9: 120, 93, 3;
+  --yellow-10: 77, 56, 0;
+  --gold-1: 255, 252, 232;
+  --gold-2: 253, 244, 191;
+  --gold-3: 252, 233, 150;
+  --gold-4: 250, 220, 109;
+  --gold-5: 249, 204, 69;
+  --gold-6: 247, 186, 30;
+  --gold-7: 204, 146, 19;
+  --gold-8: 162, 109, 10;
+  --gold-9: 119, 75, 4;
+  --gold-10: 77, 45, 0;
+  --purple-1: 245, 232, 255;
+  --purple-2: 221, 190, 246;
+  --purple-3: 195, 150, 237;
+  --purple-4: 168, 113, 227;
+  --purple-5: 141, 78, 218;
+  --purple-6: 114, 46, 209;
+  --purple-7: 85, 29, 176;
+  --purple-8: 60, 16, 143;
+  --purple-9: 39, 6, 110;
+  --purple-10: 22, 0, 77;
+  --pinkpurple-1: 255, 232, 251;
+  --pinkpurple-2: 247, 186, 239;
+  --pinkpurple-3: 240, 142, 230;
+  --pinkpurple-4: 232, 101, 223;
+  --pinkpurple-5: 225, 62, 219;
+  --pinkpurple-6: 217, 26, 217;
+  --pinkpurple-7: 176, 16, 182;
+  --pinkpurple-8: 138, 9, 147;
+  --pinkpurple-9: 101, 3, 112;
+  --pinkpurple-10: 66, 0, 77;
+  --magenta-1: 255, 232, 241;
+  --magenta-2: 253, 194, 219;
+  --magenta-3: 251, 157, 199;
+  --magenta-4: 249, 121, 183;
+  --magenta-5: 247, 84, 168;
+  --magenta-6: 245, 49, 157;
+  --magenta-7: 203, 30, 131;
+  --magenta-8: 161, 16, 105;
+  --magenta-9: 119, 6, 79;
+  --magenta-10: 77, 0, 52;
+  --cyan-1: 232, 255, 251;
+  --cyan-2: 183, 244, 236;
+  --cyan-3: 137, 233, 224;
+  --cyan-4: 94, 223, 214;
+  --cyan-5: 55, 212, 207;
+  --cyan-6: 20, 201, 201;
+  --cyan-7: 13, 165, 170;
+  --cyan-8: 7, 130, 139;
+  --cyan-9: 3, 97, 108;
+  --cyan-10: 0, 66, 77;
+  --blue-1: 232, 247, 255;
+  --blue-2: 195, 231, 254;
+  --blue-3: 159, 212, 253;
+  --blue-4: 123, 192, 252;
+  --blue-5: 87, 169, 251;
+  --blue-6: 52, 145, 250;
+  --blue-7: 32, 108, 207;
+  --blue-8: 17, 75, 163;
+  --blue-9: 6, 48, 120;
+  --blue-10: 0, 26, 77;
+  --lime-1: 252, 255, 232;
+  --lime-2: 237, 248, 187;
+  --lime-3: 220, 241, 144;
+  --lime-4: 201, 233, 104;
+  --lime-5: 181, 226, 65;
+  --lime-6: 159, 219, 29;
+  --lime-7: 126, 183, 18;
+  --lime-8: 95, 148, 10;
+  --lime-9: 67, 112, 4;
+  --lime-10: 42, 77, 0;
+  --gray-1: 247, 247, 247;
+  --gray-2: 242, 242, 242;
+  --gray-3: 229, 229, 229;
+  --gray-4: 201, 201, 201;
+  --gray-5: 169, 169, 169;
+  --gray-6: 134, 134, 134;
+  --gray-7: 107, 107, 107;
+  --gray-8: 78, 78, 78;
+  --gray-9: 43, 43, 43;
+  --gray-10: 31, 31, 31;
+
+  
+  --color-primary-1: rgb(var(--cecoderblue-1));
+  --color-primary-2: rgb(var(--cecoderblue-2));
+  --color-primary-3: rgb(var(--cecoderblue-3));
+  --color-primary-4: rgb(var(--cecoderblue-4));
+  --color-primary-5: rgb(var(--cecoderblue-5));
+  --color-primary-6: rgb(var(--cecoderblue-6));
+  --color-primary-7: rgb(var(--cecoderblue-7));
+  --color-primary-8: rgb(var(--cecoderblue-8));
+  --color-primary-9: rgb(var(--cecoderblue-9));
+  --color-primary-10: rgb(var(--cecoderblue-10));
+  --color-success-6: rgb(var(--green-6));
+  --color-success-5: rgb(var(--green-5));
+  
+  --color-warning-10: rgb(var(--orange-10));
+  --color-warning-9: rgb(var(--orange-9));
+  --color-warning-8: rgb(var(--orange-8));
+  --color-warning-7: rgb(var(--orange-7));
+  --color-warning-6: rgb(var(--orange-6));
+  --color-warning-5: rgb(var(--orange-5));
+  --color-warning-4: rgb(var(--orange-4));
+  --color-warning-3: rgb(var(--orange-3));
+  --color-warning-2: rgb(var(--orange-2));
+  --color-warning-1: rgb(var(--orange-1));
+  --color-danger-6: rgb(var(--red-6));
+  --color-danger-5: rgb(var(--red-5));
+  --color-link-6: rgb(var(--cecoderblue-6));
+  --color-link: rgb(var(--cecoderblue-6));
+  --color-link-hover: rgb(var(--cecoderblue-5));
+  --color-success: rgb(var(--green-6));
+  --color-warning: rgb(var(--orange-6));
+  --color-danger: rgb(var(--red-6));
+  --color-purple-6: rgb(var(--purple-6));
+  --color-primary-light-1: rgb(var(--cecoderblue-1));
+  --color-primary-light-2: rgb(var(--cecoderblue-2));
+  --color-primary-light-3: rgb(var(--cecoderblue-3));
+  --color-primary-light-4: rgb(var(--cecoderblue-4));
+  --color-success-light-1: rgb(var(--green-1));
+  --color-success-light-2: rgb(var(--green-2));
+  --color-warning-light-1: rgb(var(--orange-1));
+  --color-warning-light-2: rgb(var(--orange-2));
+  --color-danger-light-1: rgb(var(--red-1));
+  --color-danger-light-2: rgb(var(--red-2));
+  --color-link-light-1: rgb(var(--cecoderblue-1));
+  --color-link-light-2: rgb(var(--cecoderblue-2));
+
+  
+  --color-white: #ffffff;
+  --color-black: #000000;
+  --color-bg-1: #ffffff;
+  --color-bg-2: #ffffff;
+  --color-bg-3: #ffffff;
+  --color-bg-4: #ffffff;
+  --color-bg-5: #ffffff;
+  --color-bg-white: #ffffff;
+  --color-bg-popup: var(--color-bg-5);
+  --color-text-1: rgb(var(--gray-10));
+  --color-text-2: rgb(var(--gray-8));
+  --color-text-3: rgb(var(--gray-6));
+  --color-text-4: rgb(var(--gray-4));
+  --color-fill-1: rgb(var(--gray-1));
+  --color-fill-2: rgb(var(--gray-2));
+  --color-fill-3: rgb(var(--gray-3));
+  --color-fill-4: rgb(var(--gray-4));
+  --color-border-1: rgb(var(--gray-2));
+  --color-border-2: rgb(var(--gray-3));
+  --color-border-3: rgb(var(--gray-4));
+  --color-border-4: rgb(var(--gray-6));
+  --color-neutral-1: rgb(var(--gray-1));
+  --color-neutral-2: rgb(var(--gray-2));
+  --color-neutral-3: rgb(var(--gray-3));
+  --color-neutral-4: rgb(var(--gray-4));
+  --color-neutral-5: rgb(var(--gray-5));
+  --color-neutral-6: rgb(var(--gray-6));
+  --color-neutral-7: rgb(var(--gray-7));
+  --color-neutral-8: rgb(var(--gray-8));
+  --color-neutral-9: rgb(var(--gray-9));
+  --color-neutral-10: rgb(var(--gray-10));
+  --color-secondary: rgb(var(--gray-2));
+  --color-secondary-hover: rgb(var(--gray-3));
+  --color-secondary-active: rgb(var(--gray-4));
+  --color-secondary-disabled: rgb(var(--gray-1));
+
+  
+  --color-tooltip-bg: rgb(var(--gray-10));
+  --color-spin-layer-bg: rgba(255, 255, 255, 0.6);
+  --color-menu-light-bg: #ffffff;
+  --color-menu-dark-bg: #232324;
+  --color-menu-dark-hover: rgba(255, 255, 255, 0.04);
+  --color-mask-bg: rgba(0, 0, 0, 0.4);
+  --color-border: rgb(var(--gray-3));
+  --color-data-1: rgb(var(--cecoderblue-5));
+  --color-data-2: rgb(var(--red-5));
+  --color-data-3: rgb(var(--orange-5));
+  --color-data-4: rgb(var(--green-5));
+  --color-data-5: rgb(var(--cyan-6));
+
+  
+  --border-radius-none: 0;
+  --border-radius-small: 2px;
+  --border-radius-medium: 4px;
+  --border-radius-large: 8px;
+  --border-radius-xl: 12px;  
+  --border-radius-circle: 50%;
+  --radius-sm: var(--border-radius-medium);  
+  --radius-md: var(--border-radius-large);
+
+  
+  --shadow-none: none;
+  --shadow-special: 0 0 1px rgba(0, 0, 0, 0.3);
+  --shadow1-center: 0 0 5px rgba(0, 0, 0, 0.1);
+  --shadow1-up: 0 -2px 5px rgba(0, 0, 0, 0.1);
+  --shadow1-down: 0 2px 5px rgba(0, 0, 0, 0.1);
+  --shadow1-left: -2px 0 5px rgba(0, 0, 0, 0.1);
+  --shadow1-right: 2px 0 5px rgba(0, 0, 0, 0.1);
+  --shadow2-center: 0 0 10px rgba(0, 0, 0, 0.1);
+  --shadow2-up: 0 -4px 10px rgba(0, 0, 0, 0.1);
+  --shadow2-down: 0 4px 10px rgba(0, 0, 0, 0.1);
+  --shadow2-left: -4px 0 10px rgba(0, 0, 0, 0.1);
+  --shadow2-right: 4px 0 10px rgba(0, 0, 0, 0.1);
+  --shadow3-center: 0 0 20px rgba(0, 0, 0, 0.1);
+  --shadow3-up: 0 -8px 20px rgba(0, 0, 0, 0.1);
+  --shadow3-down: 0 8px 20px rgba(0, 0, 0, 0.1);
+  --shadow3-left: -8px 0 20px rgba(0, 0, 0, 0.1);
+  --shadow3-right: 8px 0 20px rgba(0, 0, 0, 0.1);
+
+  
+  --avatar-bg-1: #E57470;
+  --avatar-bg-2: #E88B4D;
+  --avatar-bg-3: #DCAB35;
+  --avatar-bg-4: #A2C143;
+  --avatar-bg-5: #67B85D;
+  --avatar-bg-6: #47C2C4;
+  --avatar-bg-7: #4C93D4;
+
+  
+  --scrollbar-size: 6px;
+  --scrollbar-thumb-bg: rgba(0, 0, 0, 0.16);
+  --scrollbar-thumb-bg-hover: rgba(0, 0, 0, 0.16);
+  
+
+  
+  --spacing-1: 2px;
+  --spacing-2: 4px;
+  --spacing-3: 6px;
+  --spacing-4: 8px;
+  --spacing-5: 10px;
+  --spacing-6: 12px;
+  --spacing-7: 16px;
+  --spacing-8: 20px;
+  --spacing-9: 24px;
+  --spacing-10: 32px;
+  --spacing-11: 36px;
+  --spacing-12: 40px;
+  --spacing-13: 48px;
+  --spacing-14: 56px;
+  --spacing-15: 60px;
+  --spacing-16: 64px;
+  --spacing-17: 72px;
+  --spacing-18: 80px;
+  --spacing-19: 84px;
+  --spacing-20: 96px;
+  --spacing-21: 100px;
+  --spacing-22: 120px;
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-5: 20px; --space-6: 24px; --space-8: 32px; --space-10: 40px; --space-12: 48px; --space-16: 64px;  
+
+  
+  --font-size-display-3: 56px;
+  --font-size-display-2: 48px;
+  --font-size-display-1: 36px;
+  --font-size-title-3: 24px;
+  --font-size-title-2: 20px;
+  --font-size-title-1: 16px;
+  --font-size-body-3: 14px;
+  --font-size-body-2: 13px;
+  --font-size-body-1: 12px;
+  --font-size-caption: 12px;
+  --font-size-body: 14px;
+  --line-height-base: 1.5715;
+  --font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  --code-family: Consolas, Menlo;
+
+  
+  --transition-duration-1: 0.1s;
+  --transition-duration-2: 0.2s;
+  --transition-duration-3: 0.3s;
+  --transition-duration-4: 0.4s;
+  --transition-duration-5: 0.5s;
+  --transition-timing-function-linear: cubic-bezier(0, 0, 1, 1);
+  --transition-timing-function-standard: cubic-bezier(0.34, 0.69, 0.1, 1);
+  --transition-timing-function-overshoot: cubic-bezier(0.3, 1.3, 0.3, 1);
+  --transition-timing-function-spring: cubic-bezier(0.34, 1.56, 0.64, 1); 
+  --transition-timing-function-decelerate: cubic-bezier(0.4, 0.8, 0.74, 1);
+  --transition-timing-function-accelerate: cubic-bezier(0.26, 0, 0.6, 0.2);
+
+  
+  --z-index-affix: 999;
+  --z-index-popup: 1000;
+  --z-index-drawer: 1001;
+  --z-index-modal: 1001;
+  --z-index-message: 1003;
+  --z-index-notification: 1003;
+  --z-index-image-preview: 1001;
+}
+
+
+body[cecoder-theme='dark'], [cecoder-theme='dark'] {
+  --cecoderblue-1: 5, 38, 112;
+  --cecoderblue-2: 10, 56, 148;
+  --cecoderblue-3: 19, 75, 184;
+  --cecoderblue-4: 29, 97, 219;
+  --cecoderblue-5: 41, 122, 255;
+  --cecoderblue-6: 84, 151, 255;
+  --cecoderblue-7: 127, 180, 255;
+  --cecoderblue-8: 169, 206, 255;
+  --cecoderblue-9: 212, 232, 255;
+  --cecoderblue-10: 239, 246, 255;
+  --red-1: 77, 0, 10;
+  --red-2: 119, 8, 19;
+  --red-3: 161, 21, 30;
+  --red-4: 203, 39, 45;
+  --red-5: 245, 63, 63;
+  --red-6: 247, 101, 96;
+  --red-7: 249, 137, 129;
+  --red-8: 251, 172, 163;
+  --red-9: 253, 197, 197;
+  --red-10: 255, 236, 232;
+  --green-1: 18, 60, 25;
+  --green-2: 28, 90, 37;
+  --green-3: 39, 119, 49;
+  --green-4: 50, 149, 61;
+  --green-5: 62, 179, 73;
+  --green-6: 93, 194, 100;
+  --green-7: 127, 209, 132;
+  --green-8: 166, 225, 168;
+  --green-9: 208, 240, 209;
+  --green-10: 236, 247, 236;
+  --orange-1: 77, 27, 0;
+  --orange-2: 121, 46, 0;
+  --orange-3: 166, 69, 0;
+  --orange-4: 210, 95, 0;
+  --orange-5: 255, 125, 0;
+  --orange-6: 255, 154, 46;
+  --orange-7: 255, 182, 93;
+  --orange-8: 255, 207, 139;
+  --orange-9: 255, 228, 186;
+  --orange-10: 255, 247, 232;
+  --yellow-1: 77, 56, 0;
+  --yellow-2: 120, 93, 3;
+  --yellow-3: 163, 132, 8;
+  --yellow-4: 207, 175, 15;
+  --yellow-5: 250, 220, 25;
+  --yellow-6: 251, 232, 66;
+  --yellow-7: 252, 242, 107;
+  --yellow-8: 253, 250, 148;
+  --yellow-9: 254, 254, 190;
+  --yellow-10: 254, 255, 232;
+  --gold-1: 77, 45, 0;
+  --gold-2: 119, 75, 4;
+  --gold-3: 162, 109, 10;
+  --gold-4: 204, 146, 19;
+  --gold-5: 247, 186, 30;
+  --gold-6: 249, 204, 69;
+  --gold-7: 250, 220, 109;
+  --gold-8: 252, 233, 150;
+  --gold-9: 253, 244, 191;
+  --gold-10: 255, 252, 232;
+  --purple-1: 22, 0, 77;
+  --purple-2: 39, 6, 110;
+  --purple-3: 60, 16, 143;
+  --purple-4: 85, 29, 176;
+  --purple-5: 114, 46, 209;
+  --purple-6: 141, 78, 218;
+  --purple-7: 168, 113, 227;
+  --purple-8: 195, 150, 237;
+  --purple-9: 221, 190, 246;
+  --purple-10: 245, 232, 255;
+  --pinkpurple-1: 66, 0, 77;
+  --pinkpurple-2: 101, 3, 112;
+  --pinkpurple-3: 138, 9, 147;
+  --pinkpurple-4: 176, 16, 182;
+  --pinkpurple-5: 217, 26, 217;
+  --pinkpurple-6: 225, 62, 219;
+  --pinkpurple-7: 232, 101, 223;
+  --pinkpurple-8: 240, 142, 230;
+  --pinkpurple-9: 247, 186, 239;
+  --pinkpurple-10: 255, 232, 251;
+  --magenta-1: 77, 0, 52;
+  --magenta-2: 119, 6, 79;
+  --magenta-3: 161, 16, 105;
+  --magenta-4: 203, 30, 131;
+  --magenta-5: 245, 49, 157;
+  --magenta-6: 247, 84, 168;
+  --magenta-7: 249, 121, 183;
+  --magenta-8: 251, 157, 199;
+  --magenta-9: 253, 194, 219;
+  --magenta-10: 255, 232, 241;
+  --cyan-1: 0, 66, 77;
+  --cyan-2: 3, 97, 108;
+  --cyan-3: 7, 130, 139;
+  --cyan-4: 13, 165, 170;
+  --cyan-5: 20, 201, 201;
+  --cyan-6: 55, 212, 207;
+  --cyan-7: 94, 223, 214;
+  --cyan-8: 137, 233, 224;
+  --cyan-9: 183, 244, 236;
+  --cyan-10: 232, 255, 251;
+  --blue-1: 0, 26, 77;
+  --blue-2: 6, 48, 120;
+  --blue-3: 17, 75, 163;
+  --blue-4: 32, 108, 207;
+  --blue-5: 52, 145, 250;
+  --blue-6: 87, 169, 251;
+  --blue-7: 123, 192, 252;
+  --blue-8: 159, 212, 253;
+  --blue-9: 195, 231, 254;
+  --blue-10: 232, 247, 255;
+  --lime-1: 42, 77, 0;
+  --lime-2: 67, 112, 4;
+  --lime-3: 95, 148, 10;
+  --lime-4: 126, 183, 18;
+  --lime-5: 159, 219, 29;
+  --lime-6: 181, 226, 65;
+  --lime-7: 201, 233, 104;
+  --lime-8: 220, 241, 144;
+  --lime-9: 237, 248, 187;
+  --lime-10: 252, 255, 232;
+  --gray-1: 31, 31, 31;
+  --gray-2: 43, 43, 43;
+  --gray-3: 78, 78, 78;
+  --gray-4: 107, 107, 107;
+  --gray-5: 134, 134, 134;
+  --gray-6: 169, 169, 169;
+  --gray-7: 201, 201, 201;
+  --gray-8: 229, 229, 229;
+  --gray-9: 242, 242, 242;
+  --gray-10: 247, 247, 247;
+  --color-primary-5: rgb(var(--cecoderblue-5));
+  --color-primary-6: rgb(var(--cecoderblue-6));
+  --color-primary-7: rgb(var(--cecoderblue-7));
+  --color-success-6: rgb(var(--green-6));
+  --color-success-5: rgb(var(--green-5));
+  
+  --color-warning-10: rgb(var(--orange-10));
+  --color-warning-9: rgb(var(--orange-9));
+  --color-warning-8: rgb(var(--orange-8));
+  --color-warning-7: rgb(var(--orange-7));
+  --color-warning-6: rgb(var(--orange-6));
+  --color-warning-5: rgb(var(--orange-5));
+  --color-warning-4: rgb(var(--orange-4));
+  --color-warning-3: rgb(var(--orange-3));
+  --color-warning-2: rgb(var(--orange-2));
+  --color-warning-1: rgb(var(--orange-1));
+  --color-danger-6: rgb(var(--red-6));
+  --color-danger-5: rgb(var(--red-5));
+  --color-link-6: rgb(var(--cecoderblue-6));
+  --color-bg-1: #17171A;
+  --color-bg-2: #232324;
+  --color-bg-3: #2E2E30;
+  --color-bg-4: #484849;
+  --color-bg-5: #5F5F60;
+  --color-bg-white: #f6f6f6;
+  --color-text-1: rgb(var(--gray-10));
+  --color-text-2: rgb(var(--gray-8));
+  --color-text-3: rgb(var(--gray-6));
+  --color-text-4: rgb(var(--gray-4));
+  --color-fill-1: rgb(var(--gray-1));
+  --color-fill-2: rgb(var(--gray-2));
+  --color-fill-3: rgb(var(--gray-3));
+  --color-fill-4: rgb(var(--gray-4));
+  --color-border-1: rgb(var(--gray-2));
+  --color-border-2: rgb(var(--gray-3));
+  --color-border-3: rgb(var(--gray-4));
+  --color-border-4: rgb(var(--gray-6));
+  --color-secondary: rgb(var(--gray-2));
+  --color-mask-bg: rgba(0, 0, 0, 0.6);
+  --color-tooltip-bg: rgb(var(--gray-10));
+  --color-spin-layer-bg: rgba(23, 23, 26, 0.6);
+  --color-menu-light-bg: #232324;
+}
+
+
+.type-display-3 { font-size: var(--font-size-display-3); line-height: 1.2; font-weight: 600; }
+.type-display-2 { font-size: var(--font-size-display-2); line-height: 1.25; font-weight: 600; }
+.type-display-1 { font-size: var(--font-size-display-1); line-height: 1.3; font-weight: 600; }
+.type-title-3 { font-size: var(--font-size-title-3); line-height: 1.33; font-weight: 600; }
+.type-title-2 { font-size: var(--font-size-title-2); line-height: 1.4; font-weight: 600; }
+.type-title-1 { font-size: var(--font-size-title-1); line-height: 1.5; font-weight: 600; }
+.type-body-3 { font-size: var(--font-size-body-3); line-height: 1.5715; font-weight: 400; }
+.type-body-2 { font-size: var(--font-size-body-2); line-height: 1.5715; font-weight: 400; }
+.type-body-1 { font-size: var(--font-size-body-1); line-height: 1.5715; font-weight: 400; }
+.type-caption { font-size: var(--font-size-caption); line-height: 1.5; font-weight: 400; color: var(--color-text-3); }
+
+body { font-family: var(--font-family); font-size: var(--font-size-body-3); color: var(--color-text-1); background: var(--color-bg-1); -webkit-font-smoothing: antialiased; }
+
+
+@media (pointer: fine) {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(var(--gray-10), 0.16) transparent;
+  }
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track,
+  ::-webkit-scrollbar-corner {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background-color: rgba(var(--gray-10), 0.16);
+    border: 3px solid transparent;
+    background-clip: content-box;
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:vertical {
+    border-left-width: 1px;
+    border-right-width: 5px;
+  }
+  ::-webkit-scrollbar-thumb:horizontal {
+    border-top-width: 1px;
+    border-bottom-width: 5px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background-color: rgba(var(--gray-10), 0.16);
+  }
+  ::-webkit-scrollbar-thumb:active {
+    background-color: rgba(var(--gray-10), 0.32);
+  }
+}
+
+
+@property --sf-start { syntax: "<number>"; inherits: false; initial-value: 1; }
+@property --sf-end { syntax: "<number>"; inherits: false; initial-value: 1; }
+@keyframes sf-reveal-start { from { --sf-start: 1; } to { --sf-start: 0; } }
+@keyframes sf-reveal-end { from { --sf-end: 0; } to { --sf-end: 1; } }
+.scroll-fade, .scroll-fade-x { --scroll-fade-size: 48px; }
+.scroll-fade {
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 var(--scroll-fade-size), #000 calc(100% - var(--scroll-fade-size)), transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0, #000 var(--scroll-fade-size), #000 calc(100% - var(--scroll-fade-size)), transparent 100%);
+}
+.scroll-fade-x {
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 var(--scroll-fade-size), #000 calc(100% - var(--scroll-fade-size)), transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0, #000 var(--scroll-fade-size), #000 calc(100% - var(--scroll-fade-size)), transparent 100%);
+}
+@supports (animation-timeline: scroll()) {
+  .scroll-fade {
+    mask-image: linear-gradient(to bottom, rgba(0, 0, 0, var(--sf-start)) 0, #000 var(--scroll-fade-size), #000 calc(100% - var(--scroll-fade-size)), rgba(0, 0, 0, var(--sf-end)) 100%);
+    -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, var(--sf-start)) 0, #000 var(--scroll-fade-size), #000 calc(100% - var(--scroll-fade-size)), rgba(0, 0, 0, var(--sf-end)) 100%);
+    animation: sf-reveal-start both linear, sf-reveal-end both linear;
+    animation-timeline: scroll(self), scroll(self);
+    animation-range-start: 0, calc(100% - var(--scroll-fade-size));
+    animation-range-end: var(--scroll-fade-size), 100%;
+  }
+  .scroll-fade-x {
+    mask-image: linear-gradient(to right, rgba(0, 0, 0, var(--sf-start)) 0, #000 var(--scroll-fade-size), #000 calc(100% - var(--scroll-fade-size)), rgba(0, 0, 0, var(--sf-end)) 100%);
+    -webkit-mask-image: linear-gradient(to right, rgba(0, 0, 0, var(--sf-start)) 0, #000 var(--scroll-fade-size), #000 calc(100% - var(--scroll-fade-size)), rgba(0, 0, 0, var(--sf-end)) 100%);
+    animation: sf-reveal-start both linear, sf-reveal-end both linear;
+    animation-timeline: scroll(self inline), scroll(self inline);
+    animation-range-start: 0, calc(100% - var(--scroll-fade-size));
+    animation-range-end: var(--scroll-fade-size), 100%;
+  }
+}
+
+/* ══ 内联自 cecoder-design-system/components.css（按 31 个类簇白名单抽取）══ */
+.cecoder-btn {
+
+  display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+  border: 1px solid transparent; border-radius: var(--border-radius-medium);
+  font-size: var(--font-size-body-3); font-family: var(--font-family);
+  cursor: pointer;
+  transition: box-shadow 180ms cubic-bezier(0.23, 1, 0.32, 1),
+              background-color 80ms ease, border-color 80ms ease, color 80ms ease;
+  line-height: 1.5715; white-space: nowrap; outline: none; padding: 0 16px;
+
+}
+.cecoder-btn:active {
+ transition-duration: 80ms, 80ms, 80ms, 80ms; 
+}
+.cecoder-btn:focus-visible {
+ box-shadow: 0 0 0 2px var(--color-primary-light-2); 
+}
+.cecoder-btn-size-large {
+ height: 36px; font-size: var(--font-size-body-3); padding: 0 20px; 
+}
+.cecoder-btn-size-default {
+ height: 32px; 
+}
+.cecoder-btn-size-small {
+ height: 28px; padding: 0 12px; 
+}
+.cecoder-btn-size-mini {
+ height: 24px; padding: 0 8px; font-size: var(--font-size-body-1); 
+}
+.cecoder-btn-primary {
+
+  --btn-bg: var(--color-primary-6);
+  --btn-ring: var(--btn-bg); 
+  background: var(--btn-bg); color: var(--color-white); font-weight: 500;
+  box-shadow: 0 0 0 1px var(--btn-ring);
+
+}
+.cecoder-btn-primary:hover {
+ --btn-bg: var(--color-primary-5); background: var(--btn-bg); 
+}
+.cecoder-btn-primary:active {
+
+  --btn-bg: var(--color-primary-7); background: var(--btn-bg);
+  box-shadow: 0 0 0 0 var(--btn-ring);
+
+}
+.cecoder-btn-secondary {
+
+  --btn-bg: var(--color-bg-5);
+  --btn-ring: var(--btn-bg);
+  background: var(--btn-bg); color: var(--color-text-1); border-color: var(--color-border-2);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 0 0 1px var(--btn-ring);
+
+}
+.cecoder-btn-secondary:hover {
+ --btn-bg: var(--color-fill-1); background: var(--btn-bg); 
+}
+.cecoder-btn-secondary:active {
+
+  --btn-bg: var(--color-bg-5); background: var(--btn-bg);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 0 0 0 var(--btn-ring);
+
+}
+.cecoder-btn-outline {
+
+  background: transparent; color: var(--color-primary-6); border-color: transparent;
+  
+  box-shadow: 0 0 0 1px var(--color-primary-6), inset 0 0 0 0px var(--color-primary-6);
+
+}
+.cecoder-btn-outline:hover {
+ background: var(--color-primary-light-1); 
+}
+.cecoder-btn-outline:active {
+
+  background: var(--color-primary-light-2);
+  box-shadow: 0 0 0 0px var(--color-primary-6), inset 0 0 0 1px var(--color-primary-6);
+
+}
+.cecoder-btn-dashed {
+
+  background: transparent; color: var(--color-primary-6);
+  border-style: dashed; border-color: var(--color-primary-6);
+  
+  --btn-ring: transparent;
+  box-shadow: 0 0 0 1px var(--btn-ring);
+
+}
+.cecoder-btn-dashed:hover {
+ background: var(--color-primary-light-1); --btn-ring: var(--color-primary-light-1); box-shadow: 0 0 0 1px var(--btn-ring); 
+}
+.cecoder-btn-dashed:active {
+ background: var(--color-primary-light-2); --btn-ring: var(--color-primary-light-2); box-shadow: 0 0 0 0px var(--btn-ring); 
+}
+.cecoder-btn-text {
+ background: transparent; color: var(--color-primary-6); --btn-ring: transparent; box-shadow: 0 0 0 1px var(--btn-ring); 
+}
+.cecoder-btn-text:hover {
+ background: var(--color-fill-1); --btn-ring: var(--color-fill-1); box-shadow: 0 0 0 1px var(--btn-ring); 
+}
+.cecoder-btn-text:active {
+ background: var(--color-fill-2); --btn-ring: var(--color-fill-2); box-shadow: 0 0 0 0px var(--btn-ring); 
+}
+.cecoder-btn-danger {
+
+  --btn-bg: var(--color-danger-6);
+  --btn-ring: var(--btn-bg);
+  background: var(--btn-bg); color: var(--color-white); font-weight: 500;
+  box-shadow: 0 0 0 1px var(--btn-ring);
+
+}
+.cecoder-btn-danger:hover {
+ --btn-bg: var(--color-danger-5); background: var(--btn-bg); 
+}
+.cecoder-btn-danger:active {
+
+  --btn-bg: var(--color-danger-6); background: var(--btn-bg);
+  box-shadow: 0 0 0 0 var(--btn-ring);
+
+}
+.cecoder-btn-warning {
+
+  --btn-bg: var(--color-warning-6);
+  --btn-ring: var(--btn-bg);
+  background: var(--btn-bg); color: var(--color-white); font-weight: 500;
+  box-shadow: 0 0 0 1px var(--btn-ring);
+
+}
+.cecoder-btn-warning:hover {
+ --btn-bg: var(--color-warning-5); background: var(--btn-bg); 
+}
+.cecoder-btn-warning:active {
+
+  --btn-bg: var(--color-warning-6); background: var(--btn-bg);
+  box-shadow: 0 0 0 0 var(--btn-ring);
+
+}
+.cecoder-btn-success {
+
+  --btn-bg: var(--color-success-6);
+  --btn-ring: var(--btn-bg);
+  background: var(--btn-bg); color: var(--color-white); font-weight: 500;
+  box-shadow: 0 0 0 1px var(--btn-ring);
+
+}
+.cecoder-btn-success:hover {
+ --btn-bg: var(--color-success-5); background: var(--btn-bg); 
+}
+.cecoder-btn-success:active {
+
+  --btn-bg: var(--color-success-6); background: var(--btn-bg);
+  box-shadow: 0 0 0 0 var(--btn-ring);
+
+}
+.cecoder-btn-danger-text {
+ color: var(--color-primary-6); 
+}
+.cecoder-btn-danger-text:hover {
+ color: var(--color-danger-6); 
+}
+.cecoder-btn-disabled, .cecoder-btn[disabled] {
+ opacity: 0.4; cursor: not-allowed; pointer-events: none; 
+}
+.cecoder-btn-loading {
+ cursor: default; 
+}
+.cecoder-btn-icon {
+ display: inline-flex; 
+}
+@keyframes cecoder-spin {
+ to { transform: rotate(360deg); } 
+}
+.cecoder-btn-group {
+ display: inline-flex; 
+}
+.cecoder-btn-group .cecoder-btn + .cecoder-btn {
+ margin-left: -1px; 
+}
+.cecoder-btn-group .cecoder-btn:not(:first-child) {
+ border-top-left-radius: 0; border-bottom-left-radius: 0; 
+}
+.cecoder-btn-group .cecoder-btn:not(:last-child) {
+ border-top-right-radius: 0; border-bottom-right-radius: 0; 
+}
+.cecoder-btn-group .cecoder-btn {
+ --btn-ring: transparent; 
+}
+.cecoder-btn-group .cecoder-btn:hover,
+.cecoder-btn-group .cecoder-btn:focus-visible,
+.cecoder-btn-group .cecoder-btn:active {
+ position: relative; z-index: 2; 
+}
+.cecoder-btn-group .cecoder-btn:focus-visible {
+ outline: 1px solid var(--color-primary-light-2); outline-offset: -1px; 
+}
+.cecoder-tag {
+
+  display: inline-flex; align-items: center; gap: 6px;
+  height: 24px; padding: 0 8px;
+  border-radius: var(--border-radius-medium); font-size: var(--font-size-body-1); font-weight: 500;
+  line-height: 1; white-space: nowrap;
+  background: var(--color-fill-2); color: var(--color-text-1);
+  border: 1px solid transparent;
+
+}
+.cecoder-tag-primary {
+ background: color-mix(in srgb, var(--color-primary-6) 15%, var(--color-bg-1)); color: var(--color-text-1); 
+}
+.cecoder-tag-success {
+ background: color-mix(in srgb, var(--color-success-6) 15%, var(--color-bg-1)); color: var(--color-text-1); 
+}
+.cecoder-tag-warning {
+ background: color-mix(in srgb, var(--color-warning-6) 15%, var(--color-bg-1)); color: var(--color-text-1); 
+}
+.cecoder-tag-danger {
+ background: color-mix(in srgb, var(--color-danger-6) 15%, var(--color-bg-1)); color: var(--color-text-1); 
+}
+.cecoder-tag-outline {
+ background: var(--color-bg-1); border-color: var(--color-border-3); color: var(--color-text-1); 
+}
+.cecoder-tag-outline.cecoder-tag-primary {
+ border-color: var(--color-primary-6); color: var(--color-primary-6); 
+}
+.cecoder-tag-outline.cecoder-tag-success {
+ border-color: var(--color-success-6); color: var(--color-success-6); 
+}
+.cecoder-tag-outline.cecoder-tag-danger {
+ border-color: var(--color-danger-6); color: var(--color-danger-6); 
+}
+.cecoder-tag-light {
+ background: var(--color-fill-1); color: var(--color-text-1); 
+}
+.cecoder-tag-light.cecoder-tag-primary {
+ background: color-mix(in srgb, var(--color-primary-6) 15%, var(--color-bg-1)); color: var(--color-text-1); 
+}
+.cecoder-tag-light.cecoder-tag-success {
+ background: color-mix(in srgb, var(--color-success-6) 15%, var(--color-bg-1)); color: var(--color-text-1); 
+}
+.cecoder-tag-light.cecoder-tag-warning {
+ background: color-mix(in srgb, var(--color-warning-6) 15%, var(--color-bg-1)); color: var(--color-text-1); 
+}
+.cecoder-tag-light.cecoder-tag-danger {
+ background: color-mix(in srgb, var(--color-danger-6) 15%, var(--color-bg-1)); color: var(--color-text-1); 
+}
+.cecoder-tag-disabled {
+ opacity: 0.4; 
+}
+.cecoder-tag-dot {
+ width: 7px; height: 7px; border-radius: 50%; display: inline-block; 
+}
+.cecoder-tag-dot-success {
+ background: var(--color-success-6); 
+}
+.cecoder-tag-dot-warning {
+ background: var(--color-warning-6); 
+}
+.cecoder-tag-dot-danger {
+ background: var(--color-danger-6); 
+}
+.cecoder-tag-dot-gray {
+ background: var(--color-text-4); 
+}
+.cecoder-tag-status {
+ background: var(--color-bg-1); border-color: var(--color-border-2); color: var(--color-text-1); 
+}
+.cecoder-tag-close-btn {
+ border: none; background: none; cursor: pointer; padding: 0; display: inline-flex; color: inherit; opacity: 0.7; 
+}
+.cecoder-tag-close-btn:hover {
+ opacity: 1; 
+}
+.cecoder-tag-checkable {
+ cursor: pointer; border: 1px solid var(--color-border-2); background: var(--color-bg-1); color: var(--color-text-2); 
+}
+.cecoder-tag-checkable:hover {
+ border-color: var(--color-primary-6); color: var(--color-primary-6); 
+}
+.cecoder-tag-checked {
+ background: color-mix(in srgb, var(--color-primary-6) 15%, var(--color-bg-1)); border-color: var(--color-primary-6); color: var(--color-text-1); 
+}
+.cecoder-radio {
+ display: inline-flex; align-items: center; gap: 6px; cursor: pointer; font-size: var(--font-size-body-3); color: var(--color-text-1); 
+}
+.cecoder-radio-input {
+ position: absolute; opacity: 0; width: 0; height: 0; 
+}
+.cecoder-radio-mask {
+
+  width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--color-border-3);
+  display: inline-block; position: relative; transition: all var(--transition-duration-1) var(--transition-timing-function-standard);
+  flex-shrink: 0;
+
+}
+.cecoder-radio-input:checked + .cecoder-radio-mask {
+ border-color: var(--color-primary-6); 
+}
+.cecoder-radio-input:checked + .cecoder-radio-mask::after {
+
+  content: ''; position: absolute; inset: 2px; border-radius: 50%; background: var(--color-primary-6);
+
+}
+.cecoder-radio-disabled {
+ cursor: not-allowed; opacity: 0.4; 
+}
+.cecoder-radio-group {
+ display: inline-flex; gap: 16px; 
+}
+.cecoder-radio-group-button {
+
+  gap: 2px; padding: 2px; position: relative;
+  border: none; border-radius: var(--border-radius-medium);
+  background: var(--color-fill-2);
+
+}
+.cecoder-radio-button-slider {
+
+  position: absolute; top: 2px; left: 2px; height: 32px;
+  border-radius: var(--border-radius-medium);
+  border: 1px solid var(--color-border-2); 
+  background: var(--color-bg-5);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+              width 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: 0; pointer-events: none;
+
+}
+.cecoder-radio-button {
+
+  display: inline-flex; align-items: center; justify-content: center; height: 32px; padding: 0 12px;
+  cursor: pointer; font-size: var(--font-size-body-3); color: var(--color-text-2);
+  border-radius: var(--border-radius-medium); border: none; position: relative; z-index: 1;
+  transition: color var(--transition-duration-1) var(--transition-timing-function-standard),
+              background-color var(--transition-duration-1) var(--transition-timing-function-standard);
+  user-select: none; white-space: nowrap; background: transparent;
+
+}
+.cecoder-radio-button:hover {
+ color: var(--color-text-1); background: rgba(127, 127, 127, 0.08); 
+}
+.cecoder-radio-button-checked {
+ color: var(--color-text-1); font-weight: 600; 
+}
+.cecoder-radio-button-checked:hover {
+ color: var(--color-text-1); background: transparent; 
+}
+.cecoder-radio-group-button .cecoder-radio-button:has(.cecoder-radio-input:focus-visible) {
+
+  outline: 2px solid #6B97FF; outline-offset: 2px;
+
+}
+.cecoder-switch {
+
+  position: relative; width: 44px; height: 22px; border-radius: 22px; border: none;
+  background: var(--color-fill-3); cursor: pointer; transition: all var(--transition-duration-2) var(--transition-timing-function-standard);
+  padding: 0; flex-shrink: 0;
+
+}
+.cecoder-switch:hover {
+ background: var(--color-fill-4); 
+}
+.cecoder-switch-checked {
+ background: var(--color-primary-6); 
+}
+.cecoder-switch-checked:hover {
+ background: var(--color-primary-5); 
+}
+.cecoder-switch-handle {
+
+  position: absolute; top: 2px; left: 2px; width: 18px; height: 18px; border-radius: 50%;
+  background: var(--color-white); box-shadow: var(--shadow1-down); transition: left var(--transition-duration-2) var(--transition-timing-function-standard);
+
+}
+.cecoder-switch-checked .cecoder-switch-handle {
+ left: 24px; 
+}
+.cecoder-switch-disabled {
+ opacity: 0.4; cursor: not-allowed; 
+}
+.cecoder-switch-text {
+ font-size: 10px; color: var(--color-text-1); position: absolute; right: 8px; top: 50%; transform: translateY(-50%); z-index: 1; 
+}
+.cecoder-switch-checked .cecoder-switch-text {
+ right: auto; left: 8px; color: var(--color-white); 
+}
+.cecoder-input-wrapper {
+
+  display: inline-flex; align-items: center; border: 1px solid var(--color-border-2);
+  border-radius: var(--border-radius-medium); background: var(--color-bg-2); padding: 0 12px;
+  transition: border-color var(--transition-duration-1) var(--transition-timing-function-standard);
+  min-width: 120px;
+  
+  height: 32px; box-sizing: border-box;
+
+}
+.cecoder-input-wrapper:hover {
+ border-color: var(--color-border-3); 
+}
+.cecoder-input-wrapper:focus-within {
+ border-color: var(--color-primary-6); box-shadow: 0 0 0 2px var(--color-primary-light-2); 
+}
+.cecoder-input {
+ border: none; outline: none; background: transparent; height: 100%; min-width: 0; font-size: var(--font-size-body-3); color: var(--color-text-1); width: 100%; font-family: var(--font-family); 
+}
+.cecoder-input-wrapper[data-size="mini"] {
+ height: 24px; padding: 0 8px; 
+}
+.cecoder-input-wrapper[data-size="small"] {
+ height: 28px; 
+}
+.cecoder-input-wrapper[data-size="medium"] {
+ height: 32px; 
+}
+.cecoder-input-wrapper[data-size="large"] {
+ height: 36px; 
+}
+.cecoder-input-wrapper.cecoder-input-error {
+ border-color: var(--color-danger-6); 
+}
+.cecoder-input-wrapper.cecoder-input-error:focus-within {
+ box-shadow: 0 0 0 2px var(--color-danger-light-2); 
+}
+.cecoder-input-wrapper.cecoder-input-disabled {
+ background: var(--color-fill-1); cursor: not-allowed; box-shadow: none; 
+}
+.cecoder-input-wrapper.cecoder-input-disabled:hover {
+ border-color: var(--color-border-2); 
+}
+.cecoder-input-wrapper.cecoder-input-disabled .cecoder-input {
+ color: var(--color-text-4); 
+}
+.cecoder-input-prefix, .cecoder-input-suffix {
+ display: inline-flex; align-items: center; color: var(--color-text-3); margin-right: 8px; flex-shrink: 0; 
+}
+.cecoder-input-suffix {
+ margin-right: 0; margin-left: 8px; 
+}
+.cecoder-input-clear-btn {
+ border: none; background: none; cursor: pointer; color: var(--color-text-3); display: inline-flex; padding: 0; 
+}
+.cecoder-input-clear-btn:hover {
+ color: var(--color-text-2); 
+}
+.cecoder-textarea-wrapper {
+ width: 100%; 
+}
+.cecoder-textarea {
+ width: 100%; border: 1px solid var(--color-border-2); border-radius: var(--border-radius-medium); padding: 6px 12px; font-size: var(--font-size-body-3); font-family: var(--font-family); color: var(--color-text-1); outline: none; resize: vertical; transition: border-color var(--transition-duration-1); 
+}
+.cecoder-textarea:hover {
+ border-color: var(--color-border-3); 
+}
+.cecoder-textarea:focus {
+ border-color: var(--color-primary-6); box-shadow: 0 0 0 2px var(--color-primary-light-2); 
+}
+.cecoder-textarea:disabled {
+ background: var(--color-fill-1); cursor: not-allowed; box-shadow: none; color: var(--color-text-4); 
+}
+.cecoder-form-label {
+ display: block; margin-bottom: 8px; font-size: var(--font-size-body-3); color: var(--color-text-1); 
+}
+.cecoder-form-help {
+ font-size: var(--font-size-body-1); color: var(--color-text-3); margin-top: 4px; 
+}
+.cecoder-form-message {
+ font-size: var(--font-size-body-1); margin-top: 4px; 
+}
+.cecoder-form-message-error {
+ color: var(--color-danger-6); 
+}
+.cecoder-checkbox {
+ display: inline-flex; align-items: center; gap: 6px; cursor: pointer; font-size: var(--font-size-body-3); color: var(--color-text-1); 
+}
+.cecoder-checkbox-input {
+ position: absolute; opacity: 0; width: 0; height: 0; 
+}
+.cecoder-checkbox-mask {
+
+  width: 14px; height: 14px; border-radius: var(--border-radius-small); border: 2px solid var(--color-border-3);
+  display: inline-block; position: relative; transition: all var(--transition-duration-1); flex-shrink: 0;
+
+}
+.cecoder-checkbox-input:checked + .cecoder-checkbox-mask, .cecoder-checkbox-checked .cecoder-checkbox-mask {
+ background: var(--color-primary-6); border-color: var(--color-primary-6); 
+}
+.cecoder-checkbox-input:checked + .cecoder-checkbox-mask::after, .cecoder-checkbox-checked .cecoder-checkbox-mask::after {
+
+  content: ''; position: absolute; left: 50%; top: 50%; width: 4px; height: 6px;
+  border: solid var(--color-white); border-width: 0 1.5px 1.5px 0;
+  transform: translate(-50%, -55%) rotate(45deg);
+
+}
+.cecoder-checkbox-indeterminate .cecoder-checkbox-mask {
+ background: var(--color-primary-6); border-color: var(--color-primary-6); 
+}
+.cecoder-checkbox-indeterminate .cecoder-checkbox-mask::after {
+ content: ''; position: absolute; left: 50%; top: 50%; width: 8px; height: 0; border-top: 2px solid var(--color-white); transform: translate(-50%, -50%); 
+}
+.cecoder-checkbox-disabled {
+ cursor: not-allowed; opacity: 0.4; 
+}
+.cecoder-select {
+
+  display: inline-flex; flex-direction: column; position: relative; font-size: var(--font-size-body-3);
+  
+  color: var(--color-text-1); width: auto; max-width: 100%;
+
+}
+.cecoder-select-view {
+
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  
+  box-sizing: border-box; min-width: 0; flex-wrap: nowrap;
+  min-height: 32px; padding: 0 12px; background: var(--color-bg-2);
+  border: 1px solid var(--color-border-2); border-radius: var(--border-radius-medium); cursor: pointer;
+  
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+  transition: border-color var(--transition-duration-1) var(--transition-timing-function-standard),
+              box-shadow 180ms cubic-bezier(0.23, 1, 0.32, 1), background-color 80ms ease;
+
+}
+.cecoder-select-view:hover {
+
+  
+  background: var(--color-fill-1);
+  box-shadow: none;
+
+}
+.cecoder-select-view:active {
+
+  background: var(--color-bg-2);
+  box-shadow: none;
+  transition-duration: 80ms, 80ms, 80ms;
+
+}
+.cecoder-select-view[aria-expanded="true"] {
+
+  background: var(--color-bg-2);
+  border-color: var(--color-primary-6);
+  box-shadow: none;
+
+}
+.cecoder-select-view:focus-visible {
+ border-color: var(--color-primary-6); box-shadow: 0 0 0 2px var(--color-primary-light-2); outline: none; 
+}
+.cecoder-select-view-text {
+ flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--color-text-1); 
+}
+.cecoder-select-value {
+ flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--color-text-1); 
+}
+.cecoder-select-placeholder {
+ color: var(--color-text-3); 
+}
+.cecoder-select-suffix {
+ display: inline-flex; align-items: center; color: var(--color-text-3); flex-shrink: 0; transition: transform var(--transition-duration-2) var(--transition-timing-function-spring); 
+}
+.cecoder-select-clear {
+
+  display: none; border: none; background: none; cursor: pointer; padding: 0;
+  color: var(--color-text-3); line-height: 0;
+  transition: color var(--transition-duration-1) var(--transition-timing-function-standard);
+
+}
+.cecoder-select-clear:hover {
+ color: var(--color-text-1); 
+}
+.cecoder-select-has-value .cecoder-select-view:hover .cecoder-select-arrow,
+.cecoder-select-has-value .cecoder-select-view[aria-expanded="true"] .cecoder-select-arrow {
+ display: none; 
+}
+.cecoder-select-has-value .cecoder-select-view:hover .cecoder-select-clear,
+.cecoder-select-has-value .cecoder-select-view[aria-expanded="true"] .cecoder-select-clear {
+ display: inline-flex; 
+}
+.cecoder-select-disabled .cecoder-select-clear {
+ display: none !important; 
+}
+.cecoder-select-selection {
+ display: flex; align-items: center; gap: 4px; flex: 1; flex-wrap: wrap; min-height: 28px; padding: 2px 0; 
+}
+.cecoder-select-multiple .cecoder-select-view {
+ padding: 2px; 
+}
+.cecoder-select-multiple .cecoder-select-selection {
+ padding: 2px; 
+}
+.cecoder-select-multiple.cecoder-select-has-value .cecoder-select-view-text {
+ color: var(--color-primary-6); 
+}
+.cecoder-select-multiple .cecoder-select-option {
+ gap: 8px; 
+}
+.cecoder-select-multiple .cecoder-select-option-check {
+
+  box-sizing: border-box; flex: none; width: 14px; height: 14px; border-radius: 2px;
+  border: 2px solid var(--color-border-3); position: relative;
+  transition: all var(--transition-duration-1);
+
+}
+.cecoder-select-multiple .cecoder-select-option-selected .cecoder-select-option-check {
+
+  background: var(--color-primary-6); border-color: var(--color-primary-6);
+
+}
+.cecoder-select-multiple .cecoder-select-option-selected .cecoder-select-option-check::after {
+
+  content: ''; position: absolute; left: 50%; top: 50%; width: 4px; height: 6px;
+  border: solid var(--color-white); border-width: 0 1.5px 1.5px 0;
+  transform: translate(-50%, -55%) rotate(45deg);
+
+}
+.cecoder-select-popup {
+
+  position: absolute; top: calc(100% + 4px); left: 0; right: 0; z-index: 1000;
+  background: var(--color-bg-5); border: 1px solid var(--color-border-2); border-radius: var(--border-radius-large);
+  
+  box-shadow: var(--shadow3-down); padding: 6px; max-height: 280px; overflow-y: auto;
+
+}
+.cecoder-select-option-list {
+ list-style: none; margin: 0; padding: 0; 
+}
+.cecoder-select-option {
+
+  display: flex; align-items: center; height: 32px; padding: 0 12px; border-radius: var(--border-radius-medium); margin-bottom: 2px; cursor: pointer; font-size: var(--font-size-body-3);
+  color: var(--color-text-1); transition: background var(--transition-duration-1);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+
+}
+.cecoder-select-option:last-child {
+ margin-bottom: 0; 
+}
+.cecoder-select-option:hover {
+ background: var(--color-fill-2); 
+}
+.cecoder-select-option-selected {
+ background: var(--color-fill-1); color: var(--color-text-1); font-weight: 400; 
+}
+.cecoder-select-option-selected:hover {
+ background: var(--color-fill-1); 
+}
+.cecoder-select-option-disabled {
+ color: var(--color-text-4); cursor: not-allowed; 
+}
+.cecoder-select-option-disabled:hover {
+ background: transparent; 
+}
+.cecoder-select-disabled .cecoder-select-view {
+ background: var(--color-fill-1); cursor: not-allowed; box-shadow: none; 
+}
+.cecoder-select-disabled .cecoder-select-view:hover {
+ border-color: var(--color-border-2); background: var(--color-fill-1); box-shadow: none; 
+}
+.cecoder-select-disabled .cecoder-select-view-text, .cecoder-select-disabled .cecoder-select-placeholder {
+ color: var(--color-text-4); 
+}
+.cecoder-select-error .cecoder-select-view {
+ border-color: var(--color-danger-6); 
+}
+.cecoder-select-error .cecoder-select-view:focus-visible {
+ box-shadow: 0 0 0 2px var(--color-danger-light-2); 
+}
+.cecoder-card {
+ background: var(--color-bg-2); border: 1px solid var(--color-border-2); border-radius: var(--border-radius-medium); overflow: hidden; 
+}
+.cecoder-card-hoverable {
+ cursor: pointer; transition: box-shadow var(--transition-duration-2) var(--transition-timing-function-standard), border-color var(--transition-duration-2); 
+}
+.cecoder-card-hoverable:hover {
+ box-shadow: var(--shadow2-down); border-color: var(--color-border-2); 
+}
+.cecoder-card-header {
+ display: flex; align-items: center; justify-content: space-between; padding: 8px 16px; background: var(--color-fill-1); border-bottom: 1px solid var(--color-border-1); 
+}
+.cecoder-card-header-title {
+ font-size: var(--font-size-title-1); font-weight: 600; color: var(--color-text-1); 
+}
+.cecoder-card-header-extra {
+ display: flex; 
+}
+.cecoder-card-body {
+ padding: 16px; font-size: var(--font-size-body-3); color: var(--color-text-2); 
+}
+.cecoder-modal-mask, .cecoder-drawer-mask {
+
+  
+  background: var(--color-mask-bg);
+  -webkit-backdrop-filter: blur(10px) saturate(100%);
+  backdrop-filter: blur(10px) saturate(100%);
+
+}
+.cecoder-modal {
+ border-radius: var(--border-radius-xl); overflow: hidden; 
+}
+.cecoder-modal-header, .cecoder-drawer-header {
+ display: flex; align-items: center; justify-content: space-between; padding: 14px 20px; border-bottom: 1px solid var(--color-border-1); 
+}
+.cecoder-modal-title, .cecoder-drawer-title {
+ font-size: var(--font-size-title-1); font-weight: 600; color: var(--color-text-1); 
+}
+.cecoder-modal-close-btn, .cecoder-drawer-close-btn {
+ border: none; background: none; cursor: pointer; color: var(--color-text-3); display: inline-flex; padding: 4px; border-radius: var(--border-radius-medium); 
+}
+.cecoder-modal-close-btn:hover, .cecoder-drawer-close-btn:hover {
+ background: var(--color-fill-2); color: var(--color-text-2); 
+}
+.cecoder-modal-content, .cecoder-drawer-content {
+ padding: 20px; font-size: var(--font-size-body-3); color: var(--color-text-2); 
+}
+.cecoder-modal-footer, .cecoder-drawer-footer {
+ padding: 12px 20px; border-top: 1px solid var(--color-border-1); display: flex; justify-content: flex-end; gap: 12px; 
+}
+.cecoder-alert {
+ display: flex; align-items: flex-start; gap: 10px; padding: 12px 16px; border-radius: var(--border-radius-large); font-size: var(--font-size-body-3); 
+}
+.cecoder-alert-info {
+ background: var(--color-primary-light-1); color: var(--color-primary-6); 
+}
+.cecoder-alert-success {
+ background: var(--color-success-light-1); color: var(--color-success-6); 
+}
+.cecoder-alert-warning {
+ background: var(--color-warning-light-1); color: var(--color-warning-6); 
+}
+.cecoder-alert-error {
+ background: var(--color-danger-light-1); color: var(--color-danger-6); 
+}
+.cecoder-alert-icon {
+ display: inline-flex; flex-shrink: 0; margin-top: 1px; 
+}
+.cecoder-alert-content {
+ flex: 1; color: var(--color-text-1); 
+}
+.cecoder-alert-title {
+ font-weight: 600; margin-bottom: 2px; 
+}
+.cecoder-alert-description {
+ color: var(--color-text-2); 
+}
+.cecoder-alert-close-btn {
+ border: none; background: none; cursor: pointer; color: inherit; opacity: 0.7; display: inline-flex; padding: 2px; 
+}
+.cecoder-alert-close-btn:hover {
+ opacity: 1; 
+}
+.cecoder-alert-action {
+ display: flex; align-items: center; flex-shrink: 0; 
+}
+.cecoder-table {
+ width: 100%; 
+}
+.cecoder-table-container {
+ overflow: auto; 
+}
+.cecoder-table-content {
+ width: 100%; border-collapse: collapse; font-size: var(--font-size-body-3); 
+}
+.cecoder-table-th {
+ position: relative; padding: 6px 12px; text-align: left; background: var(--color-fill-1); color: var(--color-text-2); font-weight: 500; font-size: var(--font-size-body-1); line-height: 20px; border-bottom: 1px solid var(--color-border-2); white-space: nowrap; 
+}
+.cecoder-table-td {
+ padding: 8px 12px; color: var(--color-text-1); border-bottom: 1px solid var(--color-border-1); 
+}
+.cecoder-table-tr:hover .cecoder-table-td {
+ background: var(--color-fill-1); 
+}
+.cecoder-table-tr-checked .cecoder-table-td {
+ background: var(--color-primary-light-1); 
+}
+td.cecoder-table-operation {
+ display: flex; gap: var(--spacing-6); justify-content: flex-start; align-items: center; 
+}
+td.cecoder-table-operation > * {
+ position: relative; 
+}
+td.cecoder-table-operation > *:not(:first-child)::before {
+ content: ''; position: absolute; left: calc(var(--spacing-3) * -1); top: 50%; transform: translateY(-50%); width: 1px; height: 1em; background: var(--color-border-2); 
+}
+td.cecoder-table-operation .cecoder-btn {
+ font-size: var(--font-size-body-3); 
+}
+td.cecoder-table-operation .cecoder-btn-size-mini {
+ padding: 0 4px; 
+}
+.cecoder-table-checkbox {
+ width: 40px; text-align: center; 
+}
+.cecoder-table-checkbox .cecoder-checkbox {
+ display: inline-flex; vertical-align: middle; 
+}
+.cecoder-table-th.cecoder-table-checkbox, .cecoder-table-td.cecoder-table-checkbox {
+ line-height: 1; 
+}
+.cecoder-table-th-sortable {
+ cursor: pointer; user-select: none; 
+}
+.cecoder-table-sorter {
+ display: inline-flex; margin-left: 4px; color: var(--color-text-2); vertical-align: middle; 
+}
+.cecoder-table-pagination {
+ display: flex; justify-content: flex-end; padding: 12px 0; 
+}
+.cecoder-pagination {
+ display: inline-flex; align-items: center; gap: 4px; 
+}
+.cecoder-pagination-item {
+
+  min-width: 32px; height: 32px; display: inline-flex; align-items: center; justify-content: center;
+  border-radius: var(--border-radius-medium); border: 1px solid var(--color-border-2); background: var(--color-bg-2);
+  font-size: var(--font-size-body-3); color: var(--color-text-2); cursor: pointer; transition: all var(--transition-duration-1);
+  padding: 0 4px;
+
+}
+.cecoder-pagination-item:hover {
+ background: var(--color-fill-1); color: var(--color-text-1); border-color: var(--color-border-2); 
+}
+.cecoder-pagination-item-active {
+ background: var(--color-primary-6); color: var(--color-white); border-color: var(--color-primary-6); 
+}
+.cecoder-pagination-item-active:hover {
+ background: var(--color-primary-6); color: var(--color-white); border-color: var(--color-primary-6); 
+}
+.cecoder-pagination-item-ellipsis {
+ cursor: default; 
+}
+.cecoder-pagination-item-ellipsis:hover {
+ background: transparent; 
+}
+.cecoder-pagination-stats {
+ color: var(--color-text-3, #737a87); font-size: var(--font-size-body-3); 
+}
+.cecoder-pagination-jumper {
+ display: inline-flex; align-items: center; gap: 6px; font-size: var(--font-size-body-3); color: var(--color-text-3); margin-left: 8px; 
+}
+.cecoder-pagination-jumper .cecoder-input-wrapper {
+ min-width: 0; 
+}
+.cecoder-pagination-options .cecoder-select {
+ width: auto; 
+}
+.cecoder-menu {
+ padding: 4px; font-size: var(--font-size-body-3); 
+}
+.cecoder-menu-vertical {
+ width: 200px; 
+}
+.cecoder-menu-item {
+ display: flex; align-items: center; gap: 10px; height: 32px; padding: 0 12px; cursor: pointer; color: var(--color-text-1); transition: background var(--transition-duration-1); border-radius: var(--border-radius-medium); position: relative; 
+}
+.cecoder-menu-item + .cecoder-menu-item,
+.cecoder-menu-item + .cecoder-menu-submenu-title,
+.cecoder-menu-submenu-title + .cecoder-menu-item,
+.cecoder-menu-submenu-title + .cecoder-menu-submenu-title {
+ margin-top: 2px; 
+}
+.cecoder-menu-item:hover {
+ background: var(--color-fill-1); 
+}
+.cecoder-menu-item-selected {
+ color: var(--color-primary-6); background: var(--color-primary-light-1); font-weight: 500; 
+}
+.cecoder-menu-item-selected::before {
+ content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: var(--color-primary-6); 
+}
+.cecoder-menu-item-disabled {
+ color: var(--color-text-4); cursor: not-allowed; 
+}
+.cecoder-menu-item-disabled:hover {
+ background: transparent; 
+}
+.cecoder-menu-icon {
+ display: inline-flex; 
+}
+.cecoder-menu-arrow {
+ margin-left: auto; display: inline-flex; transition: transform var(--transition-duration-2) var(--transition-timing-function-spring); 
+}
+.cecoder-menu-group-title {
+ padding: 8px 16px 4px; font-size: var(--font-size-body-1); color: var(--color-text-3); 
+}
+.cecoder-menu-horizontal {
+ display: flex; padding: 0; 
+}
+.cecoder-menu-horizontal .cecoder-menu-item {
+ height: auto; padding: 10px 16px; border-radius: 0; 
+}
+.cecoder-menu-horizontal .cecoder-menu-item + .cecoder-menu-item {
+ margin-top: 0; 
+}
+.cecoder-menu-horizontal .cecoder-menu-item-selected {
+ background: transparent; 
+}
+.cecoder-menu-horizontal .cecoder-menu-item-selected::before {
+ width: 100%; height: 2px; top: auto; bottom: 0; 
+}
+.cecoder-menu-submenu-title {
+ display: flex; align-items: center; gap: 10px; height: 32px; padding: 0 12px; cursor: pointer; color: var(--color-text-1); border-radius: var(--border-radius-medium); 
+}
+.cecoder-menu-submenu-title:hover {
+ background: var(--color-fill-1); 
+}
+.cecoder-menu-submenu-content {
+ padding: 0; 
+}
+.cecoder-menu-submenu-open .cecoder-menu-arrow {
+ transform: rotate(180deg); 
+}
+.cecoder-layout {
+ display: flex; flex-direction: column; width: 100%; 
+}
+.cecoder-layout-body {
+ display: flex; flex: 1; 
+}
+.cecoder-layout-header, .cecoder-layout-footer {
+ flex-shrink: 0; 
+}
+.cecoder-layout-header {
+ background: var(--color-fill-1); 
+}
+.cecoder-layout-sider {
+ flex-shrink: 0; 
+}
+.cecoder-layout-content {
+ flex: 1; 
+}
+@keyframes cecoder-skeleton-loading {
+ 0% { background-position: 100% 50%; } 100% { background-position: 0 50%; } 
+}
+.cecoder-message {
+
+  display: flex; align-items: center; gap: 8px; padding: 10px 16px;
+  border-radius: 999px; background: var(--color-bg-2);
+  border: 1px solid var(--color-border-2); box-shadow: var(--shadow2-down);
+  font-size: var(--font-size-body-3);
+
+}
+.cecoder-message-close-btn:hover {
+ color: var(--color-text-1); 
+}
+.cecoder-list {
+ font-size: var(--font-size-body-3); color: var(--color-text-1); 
+}
+.cecoder-list-header {
+ padding: 0 0 var(--spacing-4); color: var(--color-text-2); 
+}
+.cecoder-list-item {
+
+  display: flex; align-items: center; gap: var(--spacing-4);
+  box-sizing: border-box; min-height: 40px; padding: 0 12px;
+  border-radius: var(--border-radius-large);
+
+}
+.cecoder-list-item + .cecoder-list-item {
+ margin-top: 2px; 
+}
+.cecoder-list-item[data-size="small"] {
+ min-height: 32px; 
+}
+.cecoder-list-item[data-size="large"] {
+ min-height: 48px; 
+}
+.cecoder-list-item-hoverable {
+
+  cursor: pointer;
+  transition: background-color var(--transition-duration-2) var(--transition-timing-function-standard);
+
+}
+.cecoder-list-item-hoverable:hover {
+ background: var(--color-fill-1); 
+}
+.cecoder-list-item-meta {
+ display: flex; align-items: center; gap: var(--spacing-4); flex: 1 1 auto; min-width: 0; 
+}
+.cecoder-list-item-title {
+ color: var(--color-text-1); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; 
+}
+.cecoder-list-item-description {
+ color: var(--color-text-3); 
+}
+.cecoder-list-item-action {
+ display: flex; gap: var(--spacing-4); flex-shrink: 0; 
+}
+.cecoder-list-item-action .cecoder-btn {
+ font-size: var(--font-size-body-3); 
+}
+.cecoder-list-footer {
+ padding: var(--spacing-4) 0 0; 
+}
+.cecoder-badge {
+ position: relative; display: inline-block; 
+}
+.cecoder-badge-count {
+
+  position: absolute; top: -6px; right: -8px; min-width: 16px; height: 16px; padding: 0 5px;
+  border-radius: var(--border-radius-large); background: var(--color-danger-6); color: var(--color-white);
+  font-size: 10px; line-height: 16px; text-align: center; z-index: 1; font-weight: 500;
+
+}
+.cecoder-badge-count-max {
+ letter-spacing: -0.5px; 
+}
+.cecoder-badge-standalone .cecoder-badge-count {
+ position: static; display: inline-block; 
+}
+.cecoder-badge-dot {
+ position: absolute; top: -2px; right: -2px; width: 8px; height: 8px; border-radius: 50%; background: var(--color-danger-6); 
+}
+.cecoder-badge-status {
+ display: inline-flex; align-items: center; gap: 6px; font-size: var(--font-size-body-3); 
+}
+.cecoder-badge-status-dot {
+ width: 6px; height: 6px; border-radius: 50%; 
+}
+.cecoder-badge-status-success {
+ background: var(--color-success-6); 
+}
+.cecoder-badge-status-warning {
+ background: var(--color-warning-6); 
+}
+.cecoder-badge-status-danger {
+ background: var(--color-danger-6); 
+}
+.cecoder-badge-status-normal {
+ background: var(--color-text-3); 
+}
+.cecoder-badge-status-processing {
+ background: var(--color-primary-6); 
+}
+.cecoder-badge-status-text {
+ color: var(--color-text-2); 
+}
+.cecoder-avatar {
+ display: inline-flex; align-items: center; justify-content: center; overflow: hidden; flex-shrink: 0; 
+}
+.cecoder-avatar-group .cecoder-avatar {
+ border: 2px solid var(--color-bg-1); margin-left: -8px; 
+}
+.cecoder-avatar-group .cecoder-avatar:first-child {
+ margin-left: 0; 
+}
+.cecoder-avatar-circle {
+ border-radius: var(--border-radius-circle); 
+}
+.cecoder-avatar-square {
+ border-radius: var(--border-radius-medium); 
+}
+.cecoder-avatar-text {
+
+  background: var(--avatar-bg, var(--color-fill-2));
+  color: var(--avatar-color, var(--color-text-1));
+  font-size: var(--avatar-font-size, 11px);
+  line-height: 1; font-weight: 400; user-select: none;
+
+}
+.cecoder-descriptions-table {
+ width: 100%; font-size: var(--font-size-body-3); 
+}
+.cecoder-descriptions-item-label {
+ color: var(--color-text-3); vertical-align: top; 
+}
+.cecoder-descriptions-item-value {
+ color: var(--color-text-1); 
+}
+.cecoder-progress-line {
+ display: flex; align-items: center; gap: 8px; 
+}
+.cecoder-progress-outer {
+ flex: 1; 
+}
+.cecoder-progress-inner {
+ height: 8px; border-radius: var(--border-radius-medium); background: var(--color-fill-2); overflow: hidden; position: relative; 
+}
+.cecoder-progress-bar {
+ height: 100%; border-radius: var(--border-radius-medium); transition: width var(--transition-duration-3) var(--transition-timing-function-standard); position: relative; overflow: hidden; 
+}
+.cecoder-progress-bar::after {
+ content: ''; position: absolute; inset: 0; background-image: linear-gradient(45deg, rgba(255,255,255,.25) 25%, transparent 25%, transparent 50%, rgba(255,255,255,.25) 50%, rgba(255,255,255,.25) 75%, transparent 75%, transparent); background-size: 16px 16px; animation: cecoder-progress-stripes 1s linear infinite; 
+}
+.cecoder-progress-bar-primary {
+ background: var(--color-primary-6); 
+}
+.cecoder-progress-bar-success {
+ background: var(--color-success-6); 
+}
+.cecoder-progress-bar-danger {
+ background: var(--color-danger-6); 
+}
+.cecoder-progress-buffer {
+ position: absolute; inset: 0; background: var(--color-primary-light-2); 
+}
+@keyframes cecoder-progress-stripes {
+ from { background-position: 16px 0; } to { background-position: 0 0; } 
+}
+.cecoder-progress-text {
+ font-size: var(--font-size-body-1); color: var(--color-text-2); min-width: 36px; text-align: right; 
+}
+.cecoder-progress-text-success {
+ color: var(--color-success-6); 
+}
+.cecoder-progress-text-danger {
+ color: var(--color-danger-6); 
+}
+.cecoder-empty {
+ text-align: center; 
+}
+.cecoder-empty-image {
+ display: flex; justify-content: center; 
+}
+.cecoder-empty-description {
+ margin-top: 12px; 
+}
+.cecoder-empty-action {
+ margin-top: 16px; 
+}
+.cecoder-statistic-title {
+ font-size: var(--font-size-body-1); color: var(--color-text-3); 
+}
+.cecoder-statistic-content {
+ font-size: var(--font-size-title-3); font-weight: 600; color: var(--color-text-1); margin-top: 8px; line-height: 1.2; 
+}
+.cecoder-statistic-card {
+ background: var(--color-fill-1); border-radius: var(--border-radius-large); padding: var(--spacing-7); 
+}
+.cecoder-collapse-item-header:hover {
+ background: var(--color-fill-1); 
+}
+.cecoder-collapse-arrow {
+ transition: transform var(--transition-duration-2) var(--transition-timing-function-spring); display: inline-flex; 
+}
+.cecoder-tooltip-popup {
+ box-shadow: var(--shadow1-down); 
+}
+.cecoder-popover-reference {
+ display: inline-flex; position: relative; 
+}
+.cecoder-popover-title {
+ padding: 10px 16px 0; font-size: var(--font-size-body-3); font-weight: 500; color: var(--color-text-1); 
+}
+.cecoder-popover-content {
+ padding: 8px 16px 12px; font-size: var(--font-size-body-3); color: var(--color-text-2); line-height: 1.6; 
+}
+.cecoder-popover-footer {
+
+  display: flex; justify-content: flex-end; gap: var(--spacing-4);
+  padding: 12px 16px; border-top: 1px solid var(--color-border-1);
+
+}
+.cecoder-popover-arrow {
+
+  position: absolute; top: -5px; left: 50%; transform: translateX(-50%) rotate(45deg);
+  width: 8px; height: 8px; background: var(--color-bg-popup);
+  border-left: 1px solid var(--color-border-2); border-top: 1px solid var(--color-border-2);
+
+}
+
+/* DS-INLINE:END */
+</style>
+<style>
+  /* ══ 本页自有骨架（不在 components.css 里的部分）══ */
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body { margin: 0; font-family: var(--font-family); background: var(--color-bg-1); color: var(--color-text-1); }
+  button { font-family: var(--font-family); }
+
+  .cecoder-shell { width: 100%; height: 100vh; overflow: hidden; display: flex; flex-direction: column; }
+  .cecoder-top-nav { height: 48px; background: var(--color-bg-2); box-shadow: var(--shadow1-down);
+    display: flex; align-items: center; justify-content: space-between; padding: 0 16px; flex: none; }
+  .cecoder-top-nav-brand { display: flex; align-items: center; gap: 12px; }
+  .cecoder-top-nav-name { font-size: 15px; font-weight: 600; color: var(--color-text-1); }
+  .cecoder-top-nav-sub { color: var(--color-text-3); font-size: 12px; }
+  .cecoder-top-nav-right { display: flex; align-items: center; gap: 16px; font-size: 12px; color: var(--color-text-2); }
+  .cecoder-top-nav-bell { position: relative; display: inline-flex; align-items: center; }
+  .cecoder-top-nav-avatar { width: 24px; height: 24px; border-radius: 50%; background: var(--color-primary-6);
+    color: var(--color-white); display: flex; align-items: center; justify-content: center; font-size: 12px; }
+  .cecoder-body { display: flex; flex: 1; overflow: hidden; }
+  .cecoder-sidenav { width: 200px; flex: none; background: var(--color-menu-light-bg);
+    border-right: 1px solid var(--color-border-1); padding: 8px 0; overflow-y: auto; }
+  .cecoder-navcount { float: right; font-size: 12px; color: var(--color-text-3); }
+  .cecoder-main { flex: 1; overflow-y: auto; background: var(--color-bg-1); padding: 20px; }
+  .cecoder-legend-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; }
+
+  .cecoder-stats { display: flex; flex-wrap: wrap; gap: 16px; }
+  .cecoder-filter-bar { display: flex; align-items: flex-end; flex-wrap: wrap; gap: 16px;
+    padding: 16px; margin-bottom: 16px; background: var(--color-bg-2);
+    border: 1px solid var(--color-border-2); border-radius: var(--border-radius-medium); }
+  .cecoder-filter-item { display: inline-flex; flex-direction: column; gap: 4px; }
+  .cecoder-filter-label { font-size: var(--font-size-body-1); color: var(--color-text-3); }
+  .cecoder-filter-actions { display: inline-flex; gap: 8px; margin-left: auto; align-items: flex-end; }
+  .cecoder-chips { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 16px; min-height: 24px; }
+  .cecoder-chip { display: inline-flex; align-items: center; gap: 6px; padding: 2px 8px;
+    background: var(--color-fill-1); border: 1px solid var(--color-border-2);
+    border-radius: var(--border-radius-medium); font-size: var(--font-size-body-1); color: var(--color-text-2); }
+  .cecoder-chip-close { cursor: pointer; color: var(--color-text-3); }
+  .cecoder-table-operation { white-space: nowrap; text-align: left; }
+  .cecoder-subrow { background: var(--color-fill-1); }
+  .cecoder-subrow-title { padding-left: 28px; color: var(--color-text-2); }
+  .cecoder-tree-toggle { display: inline-flex; align-items: center; justify-content: center;
+    width: 20px; height: 20px; margin-right: 6px; cursor: pointer; color: var(--color-text-3);
+    transition: transform .15s; vertical-align: -4px; }
+  .cecoder-tree-toggle-open { transform: rotate(90deg); }
+  .cecoder-metrics-grid { display: flex; flex-wrap: wrap; gap: 16px; }
+  .cecoder-toast-wrap { position: fixed; top: 60px; left: 50%; transform: translateX(-50%);
+    z-index: 2000; display: flex; flex-direction: column; gap: 8px; align-items: center; }
+  .cecoder-empty-state { padding: 48px 0; color: var(--color-text-3); font-size: var(--font-size-body-3); }
+</style>
+</head>
+<body>
+
+<div class="cecoder-shell">
+  <header class="cecoder-top-nav">
+    <div class="cecoder-top-nav-brand">
+      <span class="cecoder-top-nav-name">CECoder</span>
+      <span class="cecoder-top-nav-sub">智能软件工厂 · 主项目</span>
+    </div>
+    <div class="cecoder-top-nav-right">
+      <span class="cecoder-top-nav-bell" id="bellWrap" aria-label="通知">
+        <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M8 2a4 4 0 0 0-4 4v3l-1.5 2.5h11L12 9V6a4 4 0 0 0-4-4zM6.5 13a1.5 1.5 0 0 0 3 0"/></svg>
+        <span class="cecoder-badge" id="bellBadge" style="margin-left:4px;">0</span>
+      </span>
+      <span class="cecoder-top-nav-avatar">艾</span>
+    </div>
+  </header>
+
+  <div class="cecoder-body">
+    <aside class="cecoder-sidenav">
+      <div class="cecoder-menu cecoder-menu-vertical">
+        <div class="cecoder-menu-group-title">任务</div>
+        <div class="cecoder-menu-item cecoder-menu-item-selected">任务清单<span class="cecoder-navcount" id="navAll">0</span></div>
+        <div class="cecoder-menu-item">我的任务<span class="cecoder-navcount" id="navMine">0</span></div>
+        <div class="cecoder-menu-item">已完成<span class="cecoder-navcount" id="navDone">0</span></div>
+        <div class="cecoder-menu-item">已取消<span class="cecoder-navcount" id="navCancelled">0</span></div>
+        <div class="cecoder-menu-item">回收站<span class="cecoder-navcount" id="navTrash">0</span></div>
+        <div class="cecoder-menu-group-title">状态图例</div>
+        <div class="cecoder-menu-item"><span class="cecoder-legend-dot" style="background:var(--color-warning-6);"></span>开发中</div>
+        <div class="cecoder-menu-item"><span class="cecoder-legend-dot" style="background:var(--color-success-6);"></span>已完成</div>
+        <div class="cecoder-menu-item"><span class="cecoder-legend-dot" style="background:var(--color-primary-6);"></span>待开发</div>
+        <div class="cecoder-menu-item"><span class="cecoder-legend-dot" style="background:var(--color-danger-6);"></span>已取消</div>
+      </div>
+    </aside>
+
+    <main class="cecoder-main">
+      <div class="cecoder-page-header">
+        <div>
+          <h2 class="cecoder-page-header-title">任务清单</h2>
+          <div class="cecoder-page-header-subtitle">一级工作项负责业务归口，二级任务是唯一执行单元</div>
+        </div>
+        <div class="cecoder-page-header-extra">
+          <button class="cecoder-btn cecoder-btn-primary cecoder-btn-size-default" id="btnCreate" data-open-target="#modal-create">
+            <svg viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M6 1v10M1 6h10"/></svg>
+            新建一级工作项
+          </button>
+        </div>
+      </div>
+
+      <div class="cecoder-card">
+        <div class="cecoder-card-header"><span class="cecoder-card-header-title">概览</span></div>
+        <div class="cecoder-stats" id="statsBar"></div>
+      </div>
+
+      <div class="cecoder-filter-bar">
+        <div class="cecoder-filter-item">
+          <span class="cecoder-filter-label">一级类型</span>
+          <select class="cecoder-input" id="fType" style="width:132px;height:32px;">
+            <option value="">全部</option>
+            <option value="business">业务需求</option>
+            <option value="tech">技术需求</option>
+            <option value="defect">缺陷</option>
+          </select>
+        </div>
+        <div class="cecoder-filter-item">
+          <span class="cecoder-filter-label">业务状态</span>
+          <select class="cecoder-input" id="fStatus" style="width:132px;height:32px;">
+            <option value="">全部</option>
+            <option value="doing">开发中</option>
+            <option value="ready">待开发</option>
+            <option value="done">已完成</option>
+            <option value="cancelled">已取消</option>
+            <option value="unassigned">未分配</option>
+            <option value="failed">执行失败</option>
+          </select>
+        </div>
+        <div class="cecoder-filter-item">
+          <span class="cecoder-filter-label">来源</span>
+          <select class="cecoder-input" id="fSource" style="width:132px;height:32px;">
+            <option value="">全部</option>
+            <option value="ai">AI 生成</option>
+            <option value="devops">DevOps</option>
+            <option value="manual">手工创建</option>
+          </select>
+        </div>
+        <div class="cecoder-filter-item">
+          <span class="cecoder-filter-label">任务分类</span>
+          <select class="cecoder-input" id="fCat" style="width:132px;height:32px;">
+            <option value="">全部</option>
+            <option value="用户域">用户域</option>
+            <option value="交易域">交易域</option>
+            <option value="平台域">平台域</option>
+            <option value="数据域">数据域</option>
+          </select>
+        </div>
+        <div class="cecoder-filter-item">
+          <span class="cecoder-filter-label">全局搜索</span>
+          <input class="cecoder-input" id="fSearch" placeholder="搜索工作项 / 任务" style="width:200px;height:32px;">
+        </div>
+        <div class="cecoder-filter-actions">
+          <button class="cecoder-btn cecoder-btn-size-default" id="btnExpandAll">全部展开</button>
+          <button class="cecoder-btn cecoder-btn-size-default" id="btnCollapseAll">全部折叠</button>
+          <button class="cecoder-btn cecoder-btn-secondary cecoder-btn-size-default" id="btnReset">重置</button>
+        </div>
+      </div>
+
+      <div class="cecoder-chips" id="chipsBar"></div>
+
+      <div class="cecoder-card">
+        <div class="cecoder-card-header">
+          <span class="cecoder-card-header-title">一级工作项</span>
+          <span style="font-size:var(--font-size-body-1); color:var(--color-text-3);" id="listCount">共 0 个</span>
+        </div>
+        <div class="cecoder-table-container">
+          <table class="cecoder-table-content">
+            <thead>
+              <tr class="cecoder-table-tr">
+                <th class="cecoder-table-th">一级工作项</th>
+                <th class="cecoder-table-th">类型</th>
+                <th class="cecoder-table-th">来源</th>
+                <th class="cecoder-table-th">业务状态</th>
+                <th class="cecoder-table-th">二级任务</th>
+                <th class="cecoder-table-th">同步</th>
+                <th class="cecoder-table-th cecoder-table-operation">操作</th>
+              </tr>
+            </thead>
+            <tbody id="rowsBody"></tbody>
+          </table>
+          <div class="cecoder-empty-state" id="emptyState" style="display:none;">没有符合条件的工作项，试试调整筛选条件</div>
+        </div>
+        <div class="cecoder-table-pagination" style="padding:16px;">
+          <div class="cecoder-pagination" id="pager"></div>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<!-- ══ 弹窗：新建一级工作项 ══ -->
+<div class="cecoder-modal-mask" id="modal-create" style="display:none; position:fixed; inset:0; z-index:1000; background:var(--color-mask-bg); align-items:flex-start; justify-content:center; padding:48px; overflow-y:auto;">
+  <div class="cecoder-modal" role="dialog" aria-modal="true" aria-label="新建一级工作项" style="width:520px; background:var(--color-bg-2); box-shadow:var(--shadow3-down); margin:0 auto;">
+    <div class="cecoder-modal-header">
+      <div class="cecoder-modal-title">新建一级工作项</div>
+      <button class="cecoder-modal-close-btn" aria-label="关闭" data-close>
+        <svg viewBox="0 0 12 12" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M3 3l6 6M9 3l-6 6"/></svg>
+      </button>
+    </div>
+    <div class="cecoder-modal-content">
+      <div class="cecoder-form" data-component="form" data-layout="vertical" data-state="default">
+        <div class="cecoder-form-item" data-component="form-item">
+          <label class="cecoder-form-label cecoder-form-label-required">一级类型</label>
+          <div class="cecoder-form-control">
+            <label class="cecoder-radio"><input type="radio" class="cecoder-radio-input" name="crtType" value="business" checked><span class="cecoder-radio-mask"></span><span>业务需求</span></label>
+            <label class="cecoder-radio"><input type="radio" class="cecoder-radio-input" name="crtType" value="tech"><span class="cecoder-radio-mask"></span><span>技术需求</span></label>
+            <label class="cecoder-radio"><input type="radio" class="cecoder-radio-input" name="crtType" value="defect"><span class="cecoder-radio-mask"></span><span>缺陷</span></label>
+          </div>
+        </div>
+        <div class="cecoder-form-item" data-component="form-item">
+          <label class="cecoder-form-label cecoder-form-label-required">标题</label>
+          <div class="cecoder-form-control">
+            <div class="cecoder-input-wrapper" style="width:360px;"><input class="cecoder-input" id="crtTitle" placeholder="输入一级工作项标题"></div>
+          </div>
+        </div>
+        <div class="cecoder-form-item" data-component="form-item">
+          <label class="cecoder-form-label">描述</label>
+          <div class="cecoder-form-control">
+            <div class="cecoder-input-wrapper" style="width:360px;"><input class="cecoder-input" id="crtDesc" placeholder="补充业务背景与目标"></div>
+          </div>
+        </div>
+        <div class="cecoder-form-item" data-component="form-item">
+          <label class="cecoder-form-label">任务分类</label>
+          <div class="cecoder-form-control">
+            <select class="cecoder-input" id="crtCat" style="width:200px;height:32px;">
+              <option value="用户域">用户域</option><option value="交易域">交易域</option>
+              <option value="平台域">平台域</option><option value="数据域">数据域</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="cecoder-modal-footer">
+      <button class="cecoder-btn cecoder-btn-secondary cecoder-btn-size-default" data-close>取消</button>
+      <button class="cecoder-btn cecoder-btn-primary cecoder-btn-size-default" id="crtSubmit">创建</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ 弹窗：新增二级任务 ══ -->
+<div class="cecoder-modal-mask" id="modal-addtask" style="display:none; position:fixed; inset:0; z-index:1000; background:var(--color-mask-bg); align-items:flex-start; justify-content:center; padding:48px; overflow-y:auto;">
+  <div class="cecoder-modal" role="dialog" aria-modal="true" aria-label="新增二级任务" style="width:520px; background:var(--color-bg-2); box-shadow:var(--shadow3-down); margin:0 auto;">
+    <div class="cecoder-modal-header">
+      <div class="cecoder-modal-title" id="addTaskTitle">新增二级任务</div>
+      <button class="cecoder-modal-close-btn" aria-label="关闭" data-close>
+        <svg viewBox="0 0 12 12" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M3 3l6 6M9 3l-6 6"/></svg>
+      </button>
+    </div>
+    <div class="cecoder-modal-content">
+      <div class="cecoder-form" data-component="form" data-layout="vertical" data-state="default">
+        <div class="cecoder-form-item" data-component="form-item">
+          <label class="cecoder-form-label cecoder-form-label-required">任务标题</label>
+          <div class="cecoder-form-control">
+            <div class="cecoder-input-wrapper" style="width:360px;"><input class="cecoder-input" id="addTaskName" placeholder="输入二级任务标题"></div>
+          </div>
+        </div>
+        <div class="cecoder-form-item" data-component="form-item">
+          <label class="cecoder-form-label">负责人</label>
+          <div class="cecoder-form-control">
+            <select class="cecoder-input" id="addTaskOwner" style="width:200px;height:32px;">
+              <option value="">暂不分配</option>
+              <option value="李工">李工</option><option value="王工">王工</option>
+              <option value="赵工">赵工</option><option value="艾迪">艾迪</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="cecoder-modal-footer">
+      <button class="cecoder-btn cecoder-btn-secondary cecoder-btn-size-default" data-close>取消</button>
+      <button class="cecoder-btn cecoder-btn-primary cecoder-btn-size-default" id="addTaskSubmit">新增</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ 弹窗：分配负责人 ══ -->
+<div class="cecoder-modal-mask" id="modal-assign" style="display:none; position:fixed; inset:0; z-index:1000; background:var(--color-mask-bg); align-items:flex-start; justify-content:center; padding:48px; overflow-y:auto;">
+  <div class="cecoder-modal" role="dialog" aria-modal="true" aria-label="分配负责人" style="width:480px; background:var(--color-bg-2); box-shadow:var(--shadow3-down); margin:0 auto;">
+    <div class="cecoder-modal-header">
+      <div class="cecoder-modal-title" id="assignTitle">分配负责人</div>
+      <button class="cecoder-modal-close-btn" aria-label="关闭" data-close>
+        <svg viewBox="0 0 12 12" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M3 3l6 6M9 3l-6 6"/></svg>
+      </button>
+    </div>
+    <div class="cecoder-modal-content">
+      <div class="cecoder-form" data-component="form" data-layout="vertical" data-state="default">
+        <div class="cecoder-form-item" data-component="form-item">
+          <label class="cecoder-form-label">负责人</label>
+          <div class="cecoder-form-control">
+            <select class="cecoder-input" id="assignOwner" style="width:200px;height:32px;">
+              <option value="">暂不分配</option>
+              <option value="李工">李工</option><option value="王工">王工</option>
+              <option value="赵工">赵工</option><option value="艾迪">艾迪</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="cecoder-modal-footer">
+      <button class="cecoder-btn cecoder-btn-secondary cecoder-btn-size-default" data-close>取消</button>
+      <button class="cecoder-btn cecoder-btn-primary cecoder-btn-size-default" id="assignSubmit">确定</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ 弹窗：确认删除（danger） ══ -->
+<div class="cecoder-modal-mask" id="modal-delete" style="display:none; position:fixed; inset:0; z-index:1000; background:var(--color-mask-bg); align-items:flex-start; justify-content:center; padding:48px; overflow-y:auto;">
+  <div class="cecoder-modal" role="dialog" aria-modal="true" aria-label="确认删除" style="width:480px; background:var(--color-bg-2); box-shadow:var(--shadow3-down); margin:0 auto;">
+    <div class="cecoder-modal-header">
+      <div class="cecoder-modal-title">确认删除</div>
+      <button class="cecoder-modal-close-btn" aria-label="关闭" data-close>
+        <svg viewBox="0 0 12 12" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M3 3l6 6M9 3l-6 6"/></svg>
+      </button>
+    </div>
+    <div class="cecoder-modal-content">
+      <span class="cecoder-tag cecoder-tag-light cecoder-tag-danger">危险操作</span>
+      <span class="cecoder-tag cecoder-tag-light cecoder-tag-normal" id="deleteTip">删除后不可恢复，将同时删除其下全部二级任务。</span>
+    </div>
+    <div class="cecoder-modal-footer">
+      <button class="cecoder-btn cecoder-btn-secondary cecoder-btn-size-default" data-close>取消</button>
+      <button class="cecoder-btn cecoder-btn-primary cecoder-btn-size-default cecoder-btn-danger" id="deleteSubmit">确认删除</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ 抽屉：指标下钻 ══ -->
+<div class="cecoder-drawer-mask" id="drawer-metrics" style="display:none; position:fixed; inset:0; z-index:1000; background:var(--color-mask-bg);">
+  <div class="cecoder-drawer" role="dialog" aria-modal="true" aria-label="指标下钻" style="position:absolute; top:0; right:0; width:460px; height:100%; background:var(--color-bg-2); box-shadow:var(--shadow3-down);">
+    <div class="cecoder-drawer-header">
+      <div class="cecoder-drawer-title" id="metricsTitle">指标下钻</div>
+      <button class="cecoder-modal-close-btn" aria-label="关闭" data-close>
+        <svg viewBox="0 0 12 12" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M3 3l6 6M9 3l-6 6"/></svg>
+      </button>
+    </div>
+    <div class="cecoder-drawer-content">
+      <div class="cecoder-card">
+        <div class="cecoder-card-header"><span class="cecoder-card-header-title">概览</span></div>
+        <div class="cecoder-metrics-grid" id="metricsStats"></div>
+      </div>
+      <div class="cecoder-card">
+        <div class="cecoder-card-header"><span class="cecoder-card-header-title">二级任务指标明细</span></div>
+        <div class="cecoder-table-container">
+          <table class="cecoder-table-content">
+            <thead>
+              <tr class="cecoder-table-tr">
+                <th class="cecoder-table-th">任务</th>
+                <th class="cecoder-table-th">状态</th>
+                <th class="cecoder-table-th">AI 采纳</th>
+              </tr>
+            </thead>
+            <tbody id="metricsRows"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ 抽屉：同步异常 ══ -->
+<div class="cecoder-drawer-mask" id="drawer-sync" style="display:none; position:fixed; inset:0; z-index:1000; background:var(--color-mask-bg);">
+  <div class="cecoder-drawer" role="dialog" aria-modal="true" aria-label="同步异常详情" style="position:absolute; top:0; right:0; width:460px; height:100%; background:var(--color-bg-2); box-shadow:var(--shadow3-down);">
+    <div class="cecoder-drawer-header">
+      <div class="cecoder-drawer-title" id="syncTitle">同步异常详情</div>
+      <button class="cecoder-modal-close-btn" aria-label="关闭" data-close>
+        <svg viewBox="0 0 12 12" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M3 3l6 6M9 3l-6 6"/></svg>
+      </button>
+    </div>
+    <div class="cecoder-drawer-content">
+      <div class="cecoder-card">
+        <div class="cecoder-card-header"><span class="cecoder-card-header-title">同步异常</span></div>
+        <div id="syncList" style="display:flex; flex-wrap:wrap; gap:8px; padding:12px 0;"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="cecoder-toast-wrap" id="toastWrap"></div>
+
+<script>
+/* ══ 应用逻辑（自包含，零依赖；全部判空 + 事件委托）══ */
+(function () {
+  'use strict';
+
+  /* ---------- 数据 ---------- */
+  var STATUS = {
+    ready:     { label: '待开发',   tone: 'primary' },
+    doing:     { label: '开发中',   tone: 'warning' },
+    done:      { label: '已完成',   tone: 'success' },
+    cancelled: { label: '已取消',   tone: 'danger'  },
+    failed:    { label: '执行失败', tone: 'danger'  },
+    unassigned:{ label: '未分配',   tone: 'normal'  }
+  };
+  var TYPE = { business: '业务需求', tech: '技术需求', defect: '缺陷' };
+  var SOURCE = { ai: 'AI 生成', devops: 'DevOps', manual: '手工创建' };
+  var SYNC = { ok: 'ok', none: 'none', ing: '同步中', fail: '同步失败', conflict: '状态冲突' };
+
+  var seq = 100;
+  var DATA = [
+    { id: 'W1', title: '用户登录改造', type: 'business', source: 'devops', cat: '用户域', tasks: [
+      { id: 'W1-1', title: '前端登录页改造', status: 'doing', owner: '李工', gen: 210, adopt: 180, inrepo: 150, sync: 'ok' },
+      { id: 'W1-2', title: '登录接口改造',   status: 'done',  owner: '王工', gen: 160, adopt: 150, inrepo: 140, sync: 'conflict' },
+      { id: 'W1-3', title: '登录链路联调',   status: 'doing', owner: '赵工', gen: 130, adopt: 30,  inrepo: 20,  sync: 'ok' }
+    ]},
+    { id: 'W2', title: '订单流程改造', type: 'business', source: 'ai', cat: '交易域', tasks: [
+      { id: 'W2-1', title: '订单状态机重构', status: 'doing', owner: '李工', gen: 320, adopt: 260, inrepo: 240, sync: 'ok' },
+      { id: 'W2-2', title: '下单接口幂等',   status: 'ready', owner: '王工', gen: 120, adopt: 0,   inrepo: 0,   sync: 'none' },
+      { id: 'W2-3', title: '订单列表性能优化', status: 'done', owner: '赵工', gen: 180, adopt: 160, inrepo: 150, sync: 'ok' }
+    ]},
+    { id: 'W3', title: '登录失败时未提示错误信息', type: 'defect', source: 'ai', cat: '用户域', tasks: [
+      { id: 'W3-1', title: '复现并定位错误分支', status: 'ready', owner: '艾迪', gen: 60, adopt: 0, inrepo: 0, sync: 'none' }
+    ]},
+    { id: 'W4', title: '数据库查询性能优化', type: 'tech', source: 'devops', cat: '数据域', tasks: [
+      { id: 'W4-1', title: '慢查询索引优化',   status: 'done', owner: '王工', gen: 240, adopt: 200, inrepo: 190, sync: 'fail' },
+      { id: 'W4-2', title: '查询缓存策略',     status: 'done', owner: '赵工', gen: 150, adopt: 120, inrepo: 110, sync: 'conflict' }
+    ]},
+    { id: 'W5', title: '权限中心接入', type: 'business', source: 'devops', cat: '平台域', tasks: [
+      { id: 'W5-1', title: '权限模型对齐', status: 'ready', owner: '', gen: 90, adopt: 0, inrepo: 0, sync: 'none' }
+    ]},
+    { id: 'W6', title: '构建流水线提速', type: 'tech', source: 'ai', cat: '平台域', tasks: [
+      { id: 'W6-1', title: '流水线缓存预热', status: 'cancelled', owner: '李工', gen: 110, adopt: 40, inrepo: 30, sync: 'ing' }
+    ]}
+  ];
+  var TRASH = 0;
+
+  /* ---------- 派生 ---------- */
+  function rollup(tasks) {
+    if (!tasks.length) return 'ready';
+    var st = tasks.map(function (t) { return t.status; });
+    if (st.every(function (s) { return s === 'cancelled'; })) return 'cancelled';
+    if (tasks.every(function (t) { return !t.owner; })) return 'unassigned';
+    if (st.indexOf('doing') >= 0) return 'doing';
+    if (st.indexOf('failed') >= 0) return 'failed';
+    if (st.indexOf('ready') >= 0) return 'ready';
+    return 'done';
+  }
+  function syncOf(tasks) {
+    var bad = [];
+    tasks.forEach(function (t) {
+      if ((t.sync === 'fail' || t.sync === 'conflict') && bad.indexOf(t.sync) < 0) bad.push(t.sync);
+    });
+    if (bad.length) return bad.join(',');
+    var hasIng = tasks.some(function (t) { return t.sync === 'ing'; });
+    if (hasIng) return 'ing';
+    var hasOk = tasks.some(function (t) { return t.sync === 'ok'; });
+    return hasOk ? 'ok' : 'none';
+  }
+  function statusOf(w) { return rollup(w.tasks); }
+
+  function abnormalTasks() {
+    var out = [];
+    DATA.forEach(function (w) {
+      w.tasks.forEach(function (t) {
+        if (t.sync === 'fail' || t.sync === 'conflict') out.push({ w: w, t: t });
+      });
+    });
+    return out;
+  }
+
+  /* ---------- 状态 ---------- */
+  var S = { q: '', type: '', status: '', source: '', cat: '', page: 1, size: 5, open: {}, ctx: null };
+
+  function $(id) { return document.getElementById(id); }
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+  function tag(text, tone) {
+    return '<span class="cecoder-tag cecoder-tag-light cecoder-tag-' + tone + '">' + esc(text) + '</span>';
+  }
+
+  function matchTask(w, t) {
+    if (S.q && w.title.indexOf(S.q) < 0 && t.title.indexOf(S.q) < 0) return false;
+    return true;
+  }
+  function filtered() {
+    return DATA.filter(function (w) {
+      if (S.type && w.type !== S.type) return false;
+      if (S.source && w.source !== S.source) return false;
+      if (S.cat && w.cat !== S.cat) return false;
+      if (S.status && statusOf(w) !== S.status) return false;
+      if (S.q) {
+        var hitSelf = w.title.indexOf(S.q) >= 0;
+        var hitChild = w.tasks.some(function (t) { return t.title.indexOf(S.q) >= 0; });
+        if (!hitSelf && !hitChild) return false;
+      }
+      return true;
+    });
+  }
+
+  /* ---------- 渲染 ---------- */
+  function statCard(title, value, suffix) {
+    return '<div class="cecoder-statistic" style="background:var(--color-bg-2);border:1px solid var(--color-border-2);' +
+      'border-radius:var(--border-radius-large);padding:16px 20px;min-width:150px;">' +
+      '<div class="cecoder-statistic-title" style="font-size:12px;color:var(--color-text-3);">' + esc(title) + '</div>' +
+      '<div class="cecoder-statistic-content" style="font-size:28px;font-weight:600;color:var(--color-text-1);' +
+      'margin-top:8px;display:flex;align-items:baseline;">' +
+      '<span class="cecoder-statistic-value">' + esc(value) + '</span>' +
+      (suffix ? '<span class="cecoder-statistic-suffix" style="font-size:14px;color:var(--color-text-3);margin-left:4px;">' + esc(suffix) + '</span>' : '') +
+      '</div></div>';
+  }
+
+  function renderStats() {
+    var box = $('statsBar');
+    if (!box) return;
+    var cnt = { doing: 0, done: 0, ready: 0 };
+    DATA.forEach(function (w) { var s = statusOf(w); if (cnt[s] != null) cnt[s] += 1; });
+    box.innerHTML = [
+      statCard('工作项', DATA.length, '个'),
+      statCard('开发中', cnt.doing, ''),
+      statCard('已完成', cnt.done, ''),
+      statCard('待开发', cnt.ready, ''),
+      statCard('同步异常', abnormalTasks().length, '')
+    ].join('');
+  }
+
+  function renderNav() {
+    var mine = 0;
+    DATA.forEach(function (w) {
+      w.tasks.forEach(function (t) { if (t.owner === '艾迪') mine += 1; });
+    });
+    var done = DATA.filter(function (w) { return statusOf(w) === 'done'; }).length;
+    var cancelled = DATA.filter(function (w) { return statusOf(w) === 'cancelled'; }).length;
+    if ($('navAll')) $('navAll').textContent = DATA.length;
+    if ($('navMine')) $('navMine').textContent = mine;
+    if ($('navDone')) $('navDone').textContent = done;
+    if ($('navCancelled')) $('navCancelled').textContent = cancelled;
+    if ($('navTrash')) $('navTrash').textContent = TRASH;
+    if ($('bellBadge')) $('bellBadge').textContent = abnormalTasks().length;
+  }
+
+  function renderChips() {
+    var box = $('chipsBar');
+    if (!box) return;
+    var chips = [];
+    if (S.type) chips.push(['type', '类型：' + TYPE[S.type]]);
+    if (S.status) chips.push(['status', '状态：' + STATUS[S.status].label]);
+    if (S.source) chips.push(['source', '来源：' + SOURCE[S.source]]);
+    if (S.cat) chips.push(['cat', '分类：' + S.cat]);
+    if (S.q) chips.push(['q', '搜索：' + S.q]);
+    if (!chips.length) { box.innerHTML = '<span style="color:var(--color-text-3);font-size:var(--font-size-body-1);">未设置筛选条件</span>'; return; }
+    box.innerHTML = chips.map(function (c) {
+      return '<span class="cecoder-chip">' + esc(c[1]) +
+        '<span class="cecoder-chip-close" data-chip="' + c[0] + '" role="button" aria-label="移除">✕</span></span>';
+    }).join('') + '<span class="cecoder-chip" id="chipClear" role="button" style="cursor:pointer;">清空全部</span>';
+  }
+
+  function rowActions(w) {
+    return '<button class="cecoder-btn cecoder-btn-text cecoder-btn-size-mini" data-act="addtask" data-w="' + w.id + '" data-open-target="#modal-addtask">新增任务</button>' +
+      '<button class="cecoder-btn cecoder-btn-text cecoder-btn-size-mini" data-act="metrics" data-w="' + w.id + '" data-open-target="#drawer-metrics">指标下钻</button>' +
+      '<button class="cecoder-btn cecoder-btn-text cecoder-btn-size-mini" data-act="sync" data-w="' + w.id + '" data-open-target="#drawer-sync">同步异常</button>' +
+      '<button class="cecoder-btn cecoder-btn-text cecoder-btn-size-mini cecoder-btn-danger-text" data-act="delete" data-w="' + w.id + '" data-open-target="#modal-delete">删除</button>';
+  }
+
+  function taskActions(w, t) {
+    var a = [];
+    var s = t.status;
+    if (s === 'ready') a.push(['开始', 'doing']);
+    if (s === 'doing') { a.push(['停止', 'ready']); a.push(['完成', 'done']); }
+    if (s === 'failed' || s === 'cancelled') a.push(['重试', 'doing']);
+    if (s !== 'done') a.push(['取消', 'cancelled']);
+    var html = a.map(function (x) {
+      return '<button class="cecoder-btn cecoder-btn-text cecoder-btn-size-mini" data-act="flow" data-w="' + w.id +
+        '" data-t="' + t.id + '" data-to="' + x[1] + '">' + x[0] + '</button>';
+    }).join('');
+    html += '<button class="cecoder-btn cecoder-btn-text cecoder-btn-size-mini" data-act="assign" data-w="' + w.id +
+      '" data-t="' + t.id + '" data-open-target="#modal-assign">分配</button>';
+    return html;
+  }
+
+  function renderRows() {
+    var body = $('rowsBody');
+    if (!body) return;
+    var list = filtered();
+    var maxPage = Math.max(1, Math.ceil(list.length / S.size));
+    if (S.page > maxPage) S.page = maxPage;
+    var pageItems = list.slice((S.page - 1) * S.size, S.page * S.size);
+    var html = '';
+    pageItems.forEach(function (w) {
+      var st = statusOf(w);
+      var sy = syncOf(w.tasks);
+      var open = !!S.open[w.id];
+      html += '<tr class="cecoder-table-tr" data-w="' + w.id + '">' +
+        '<td class="cecoder-table-td"><span class="cecoder-tree-toggle' + (open ? ' cecoder-tree-toggle-open' : '') +
+          '" data-act="toggle" data-w="' + w.id + '" role="button" aria-label="展开或折叠">' +
+          '<svg viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M4.5 2l4 4-4 4"/></svg></span>' +
+          esc(w.title) + '</td>' +
+        '<td class="cecoder-table-td">' + tag(TYPE[w.type] || w.type, w.type === 'defect' ? 'danger' : (w.type === 'tech' ? 'normal' : 'info')) + '</td>' +
+        '<td class="cecoder-table-td">' + tag(SOURCE[w.source] || w.source, w.source === 'devops' ? 'primary' : 'normal') + '</td>' +
+        '<td class="cecoder-table-td">' + tag(STATUS[st].label, STATUS[st].tone) + '</td>' +
+        '<td class="cecoder-table-td">' + w.tasks.length + '</td>' +
+        '<td class="cecoder-table-td">' + tag(SYNC[sy] || sy, (sy === 'fail' || sy === 'conflict' || sy === 'conflict,fail') ? 'danger' : (sy === 'ing' ? 'primary' : (sy === 'ok' ? 'success' : 'normal'))) + '</td>' +
+        '<td class="cecoder-table-td cecoder-table-operation">' + rowActions(w) + '</td>' +
+        '</tr>';
+      if (open) {
+        w.tasks.forEach(function (t) {
+          if (!matchTask(w, t)) return;
+          html += '<tr class="cecoder-table-tr cecoder-subrow" data-w="' + w.id + '" data-t="' + t.id + '">' +
+            '<td class="cecoder-table-td cecoder-subrow-title">' + esc(t.title) +
+              '<span style="color:var(--color-text-3);margin-left:8px;">' + (t.owner ? esc(t.owner) : '未分配') + '</span></td>' +
+            '<td class="cecoder-table-td"></td>' +
+            '<td class="cecoder-table-td"></td>' +
+            '<td class="cecoder-table-td">' + tag(STATUS[t.status].label, STATUS[t.status].tone) + '</td>' +
+            '<td class="cecoder-table-td">' + t.adopt + ' 行</td>' +
+            '<td class="cecoder-table-td">' + tag(SYNC[t.sync] || t.sync, (t.sync === 'fail' || t.sync === 'conflict') ? 'danger' : (t.sync === 'ing' ? 'primary' : (t.sync === 'ok' ? 'success' : 'normal'))) + '</td>' +
+            '<td class="cecoder-table-td cecoder-table-operation">' + taskActions(w, t) + '</td>' +
+            '</tr>';
+        });
+      }
+    });
+    body.innerHTML = html;
+    if ($('emptyState')) $('emptyState').style.display = list.length ? 'none' : 'block';
+    if ($('listCount')) $('listCount').textContent = '共 ' + list.length + ' 个';
+    renderPager(list.length, maxPage);
+  }
+
+  function renderPager(total, maxPage) {
+    var box = $('pager');
+    if (!box) return;
+    var html = '<button class="cecoder-pagination-item" data-act="prev" aria-label="上一页"' +
+      (S.page <= 1 ? ' disabled' : '') + '><svg viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M7.5 2l-4 4 4 4"/></svg></button>';
+    for (var i = 1; i <= maxPage; i++) {
+      html += '<button class="cecoder-pagination-item' + (i === S.page ? ' cecoder-pagination-item-active' : '') +
+        '" data-act="page" data-p="' + i + '">' + i + '</button>';
+    }
+    html += '<button class="cecoder-pagination-item" data-act="next" aria-label="下一页"' +
+      (S.page >= maxPage ? ' disabled' : '') + '><svg viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M4.5 2l4 4-4 4"/></svg></button>';
+    html += '<span class="cecoder-pagination-jumper">共 ' + total + ' 条</span>';
+    box.innerHTML = html;
+  }
+
+  function renderAll() { renderStats(); renderNav(); renderChips(); renderRows(); }
+
+  /* ---------- Toast ---------- */
+  function toast(msg) {
+    var wrap = $('toastWrap');
+    if (!wrap) return;
+    var el = document.createElement('div');
+    el.className = 'cecoder-message';
+    el.setAttribute('role', 'status');
+    el.style.cssText = 'background:var(--color-bg-2);border:1px solid var(--color-border-2);box-shadow:var(--shadow3-down);' +
+      'border-radius:var(--border-radius-medium);padding:8px 16px;font-size:var(--font-size-body-3);color:var(--color-text-1);';
+    el.textContent = msg;
+    wrap.appendChild(el);
+    setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 2200);
+  }
+
+  /* ---------- 弹层 ---------- */
+  function openOverlay(id) {
+    var el = $(id.replace('#', ''));
+    if (!el) return;
+    el.style.display = el.classList.contains('cecoder-drawer-mask') ? 'block' : 'flex';
+  }
+  function closeOverlay(el) {
+    var mask = el.closest ? el.closest('.cecoder-modal-mask, .cecoder-drawer-mask') : null;
+    if (mask) mask.style.display = 'none';
+  }
+  function findW(id) { for (var i = 0; i < DATA.length; i++) { if (DATA[i].id === id) return DATA[i]; } return null; }
+  function findT(w, id) { if (!w) return null; for (var i = 0; i < w.tasks.length; i++) { if (w.tasks[i].id === id) return w.tasks[i]; } return null; }
+
+  /* ---------- 事件 ---------- */
+  document.addEventListener('click', function (ev) {
+    var el = ev.target;
+    if (!el || !el.closest) return;
+
+    var chip = el.closest('[data-chip]');
+    if (chip) {
+      var key = chip.getAttribute('data-chip');
+      S[key] = '';
+      if (key === 'type' && $('fType')) $('fType').value = '';
+      if (key === 'status' && $('fStatus')) $('fStatus').value = '';
+      if (key === 'source' && $('fSource')) $('fSource').value = '';
+      if (key === 'cat' && $('fCat')) $('fCat').value = '';
+      if (key === 'q' && $('fSearch')) $('fSearch').value = '';
+      S.page = 1; renderAll();
+      return;
+    }
+    if (el.closest('#chipClear')) {
+      S.q = ''; S.type = ''; S.status = ''; S.source = ''; S.cat = ''; S.page = 1;
+      ['fType', 'fStatus', 'fSource', 'fCat', 'fSearch'].forEach(function (i) { if ($(i)) $(i).value = ''; });
+      renderAll(); toast('已清空全部筛选条件');
+      return;
+    }
+
+    var opener = el.closest('[data-open-target]');
+    if (opener) {
+      var w = findW(opener.getAttribute('data-w') || '');
+      var t = w ? findT(w, opener.getAttribute('data-t') || '') : null;
+      S.ctx = { w: w, t: t };
+      var act = opener.getAttribute('data-act');
+      if (act === 'addtask' && w && $('addTaskTitle')) $('addTaskTitle').textContent = '新增二级任务 · ' + w.title;
+      if (act === 'assign' && t && $('assignTitle')) $('assignTitle').textContent = '分配负责人 · ' + t.title;
+      if (act === 'delete' && w && $('deleteTip')) $('deleteTip').textContent = '将删除「' + w.title + '」及其下 ' + w.tasks.length + ' 个二级任务，删除后不可恢复。';
+      if (act === 'metrics' && w) openMetrics(w);
+      if (act === 'sync' && w) openSync(w);
+      openOverlay(opener.getAttribute('data-open-target'));
+      return;
+    }
+
+    var closer = el.closest('[data-close]');
+    if (closer) { closeOverlay(closer); return; }
+
+    var btn = el.closest('[data-act]');
+    if (!btn) return;
+    var a = btn.getAttribute('data-act');
+    var wid = btn.getAttribute('data-w');
+    var W = findW(wid || '');
+
+    if (a === 'toggle' && W) { S.open[W.id] = !S.open[W.id]; renderRows(); return; }
+    if (a === 'page') { S.page = parseInt(btn.getAttribute('data-p'), 10) || 1; renderRows(); return; }
+    if (a === 'prev') { if (S.page > 1) S.page -= 1; renderRows(); return; }
+    if (a === 'next') { S.page += 1; renderRows(); return; }
+    if (a === 'flow') {
+      var T = findT(W, btn.getAttribute('data-t') || '');
+      if (W && T) {
+        var to = btn.getAttribute('data-to');
+        T.status = to;
+        renderAll();
+        toast('「' + T.title + '」已标记为' + STATUS[to].label);
+      }
+      return;
+    }
+    if (a === 'assign' && W) { /* 由弹窗提交处理 */ return; }
+  });
+
+  function openMetrics(w) {
+    if (!w) return;
+    if ($('metricsTitle')) $('metricsTitle').textContent = '指标下钻 · ' + w.title;
+    var gen = 0, adopt = 0, inrepo = 0;
+    w.tasks.forEach(function (t) { gen += t.gen; adopt += t.adopt; inrepo += t.inrepo; });
+    var rate = gen ? Math.round(adopt * 100 / gen) : 0;
+    if ($('metricsStats')) {
+      $('metricsStats').innerHTML = [
+        statCard('代码转化率', rate + '%', ''),
+        statCard('AI 生成', gen, '行'),
+        statCard('AI 采纳', adopt, '行'),
+        statCard('AI 入库', inrepo, '行')
+      ].join('');
+    }
+    if ($('metricsRows')) {
+      $('metricsRows').innerHTML = w.tasks.map(function (t) {
+        return '<tr class="cecoder-table-tr"><td class="cecoder-table-td">' + esc(t.title) + '</td>' +
+          '<td class="cecoder-table-td">' + tag(STATUS[t.status].label, STATUS[t.status].tone) + '</td>' +
+          '<td class="cecoder-table-td">' + t.adopt + ' 行</td></tr>';
+      }).join('') || '<tr class="cecoder-table-tr"><td class="cecoder-table-td" colspan="3">暂无二级任务</td></tr>';
+    }
+  }
+
+  function openSync(w) {
+    if (!w) return;
+    if ($('syncTitle')) $('syncTitle').textContent = '同步异常详情 · ' + w.title;
+    var box = $('syncList');
+    if (!box) return;
+    var bad = w.tasks.filter(function (t) { return t.sync === 'fail' || t.sync === 'conflict'; });
+    box.innerHTML = bad.length
+      ? bad.map(function (t) { return '<span class="cecoder-tag cecoder-tag-light cecoder-tag-danger">' + esc(t.title) + ' · ' + SYNC[t.sync] + '</span>'; }).join('')
+      : '<span class="cecoder-tag cecoder-tag-light cecoder-tag-normal">该工作项无同步异常</span>';
+  }
+
+  /* ---------- 表单提交 ---------- */
+  if ($('crtSubmit')) $('crtSubmit').addEventListener('click', function () {
+    var title = ($('crtTitle') && $('crtTitle').value || '').trim();
+    if (!title) { toast('请输入一级工作项标题'); return; }
+    var typeEl = document.querySelector('input[name="crtType"]:checked');
+    seq += 1;
+    DATA.push({
+      id: 'W' + seq, title: title, type: (typeEl && typeEl.value) || 'business',
+      source: 'manual', cat: ($('crtCat') && $('crtCat').value) || '用户域', tasks: []
+    });
+    S.page = 1; renderAll(); closeOverlay(this);
+    if ($('crtTitle')) $('crtTitle').value = '';
+    if ($('crtDesc')) $('crtDesc').value = '';
+    toast('已创建一级工作项「' + title + '」');
+  });
+
+  if ($('addTaskSubmit')) $('addTaskSubmit').addEventListener('click', function () {
+    var name = ($('addTaskName') && $('addTaskName').value || '').trim();
+    var w = S.ctx && S.ctx.w;
+    if (!name) { toast('请输入二级任务标题'); return; }
+    if (!w) { toast('请先选择工作项'); return; }
+    seq += 1;
+    w.tasks.push({
+      id: w.id + '-' + seq, title: name, status: 'ready',
+      owner: ($('addTaskOwner') && $('addTaskOwner').value) || '', gen: 0, adopt: 0, inrepo: 0, sync: 'none'
+    });
+    S.open[w.id] = true; renderAll(); closeOverlay(this);
+    if ($('addTaskName')) $('addTaskName').value = '';
+    toast('已在「' + w.title + '」下新增任务「' + name + '」');
+  });
+
+  if ($('assignSubmit')) $('assignSubmit').addEventListener('click', function () {
+    var t = S.ctx && S.ctx.t;
+    var owner = ($('assignOwner') && $('assignOwner').value) || '';
+    if (!t) { toast('请先选择任务'); return; }
+    t.owner = owner; renderAll(); closeOverlay(this);
+    toast(owner ? '已分配给 ' + owner : '已取消分配');
+  });
+
+  if ($('deleteSubmit')) $('deleteSubmit').addEventListener('click', function () {
+    var w = S.ctx && S.ctx.w;
+    if (!w) { toast('请先选择工作项'); return; }
+    var i = DATA.indexOf(w);
+    if (i >= 0) DATA.splice(i, 1);
+    TRASH += 1;
+    S.page = 1; renderAll(); closeOverlay(this);
+    toast('已删除「' + w.title + '」');
+  });
+
+  /* ---------- 筛选 ---------- */
+  ['fType', 'fStatus', 'fSource', 'fCat'].forEach(function (id) {
+    var el = $(id);
+    if (!el) return;
+    el.addEventListener('change', function () {
+      S[id.replace('f', '').toLowerCase()] = el.value;
+      S.page = 1; renderAll();
+    });
+  });
+  if ($('fSearch')) $('fSearch').addEventListener('input', function () {
+    S.q = $('fSearch').value.trim(); S.page = 1; renderAll();
+  });
+  if ($('btnExpandAll')) $('btnExpandAll').addEventListener('click', function () {
+    filtered().forEach(function (w) { S.open[w.id] = true; }); renderRows(); toast('已展开全部工作项');
+  });
+  if ($('btnCollapseAll')) $('btnCollapseAll').addEventListener('click', function () {
+    S.open = {}; renderRows(); toast('已折叠全部工作项');
+  });
+  if ($('btnReset')) $('btnReset').addEventListener('click', function () {
+    S.q = ''; S.type = ''; S.status = ''; S.source = ''; S.cat = ''; S.page = 1;
+    ['fType', 'fStatus', 'fSource', 'fCat', 'fSearch'].forEach(function (i) { if ($(i)) $(i).value = ''; });
+    renderAll(); toast('已重置筛选条件');
+  });
+
+  /* ---------- 遮罩点击关闭 ---------- */
+  Array.prototype.forEach.call(document.querySelectorAll('.cecoder-modal-mask, .cecoder-drawer-mask'), function (mask) {
+    mask.addEventListener('click', function (ev) { if (ev.target === mask) mask.style.display = 'none'; });
+  });
+
+  renderAll();
+})();
+</script>
+</body>
+</html>

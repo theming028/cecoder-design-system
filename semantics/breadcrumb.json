@@ -1,0 +1,67 @@
+{
+  "component": "Breadcrumb",
+  "aliases": [
+    "面包屑",
+    "层级路径"
+  ],
+  "purpose": "展示当前页面在信息架构中的位置路径，并支持逐级返回上级。",
+  "use_when": [
+    "页面属于多层级结构，需要让用户知道自己在哪",
+    "详情页需要提供返回所属列表的路径",
+    "层级深度达到 3 层及以上的后台页面",
+    "需要在父子页面之间快速横向切换"
+  ],
+  "do_not_use_when": [
+    {
+      "condition": "页面为顶层入口，没有上级",
+      "instead": "PageHeader 的标题即可"
+    },
+    {
+      "condition": "需要展示历史访问轨迹而非层级",
+      "instead": "Tabs 或 Menu"
+    },
+    {
+      "condition": "层级只有一层",
+      "instead": "PageHeader 标题"
+    },
+    {
+      "condition": "需要表示流程步骤的先后",
+      "instead": "Steps"
+    }
+  ],
+  "states": [
+    "default",
+    "hover",
+    "current"
+  ],
+  "variants": {
+    "hierarchy": [
+      "default",
+      "custom-separator",
+      "ellipsis"
+    ]
+  },
+  "rules": [
+    "最后一级为当前页，不可点击且用次要色",
+    "层级项必须来自真实可访问的路由，不虚构层级",
+    "层级超过 4 级时中间项折叠为省略号",
+    "分隔符全站统一，不逐页自定义"
+  ],
+  "pairs_with": [
+    "PageHeader: 面包屑置于标题上方",
+    "Link: 各级层级使用 Link",
+    "Layout: 放在 Content 顶部左侧",
+    "Menu: 面包屑与菜单选中态保持一致"
+  ],
+  "decision_priority": [
+    "若是流程步骤 → Steps 优先于 Breadcrumb",
+    "若是并列分类切换 → Tabs 优先于 Breadcrumb",
+    "若只有一层 → 省略 Breadcrumb"
+  ],
+  "anti_patterns": [
+    "最后一级仍可点击，点了刷新当前页",
+    "面包屑与左侧菜单选中项不一致",
+    "把访问历史当层级路径展示",
+    "层级文字过长不省略，挤占标题空间"
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "component": "Result",
+  "aliases": [
+    "结果页",
+    "提交成功页",
+    "404",
+    "错误页",
+    "完成状态"
+  ],
+  "purpose": "以整页或整块形式展示一个流程的最终结果，说明发生了什么并给出后续动作。",
+  "use_when": [
+    "表单提交成功后的结果展示",
+    "支付、发布等流程完成确认",
+    "404/403/500 等异常页",
+    "任务执行失败需要说明原因与重试"
+  ],
+  "do_not_use_when": [
+    {
+      "condition": "只需短暂反馈",
+      "instead": "Message"
+    },
+    {
+      "condition": "在页面局部提示错误",
+      "instead": "Alert"
+    },
+    {
+      "condition": "无数据但页面仍可用",
+      "instead": "Empty"
+    },
+    {
+      "condition": "需要用户继续操作同一表单",
+      "instead": "Alert + Form 字段错误"
+    }
+  ],
+  "states": [
+    "default",
+    "error",
+    "warning"
+  ],
+  "variants": {
+    "hierarchy": [
+      "success",
+      "error",
+      "info",
+      "warning",
+      "404",
+      "403",
+      "500"
+    ]
+  },
+  "rules": [
+    "必须说明结果与原因，不只放一个图标",
+    "必须提供至少一个明确的下一步动作",
+    "异常页需提供返回首页或重试入口",
+    "结果页不放与该结果无关的导航与操作"
+  ],
+  "pairs_with": [
+    "Button: 主操作（返回列表/重试）与次操作",
+    "Steps: 多步流程完成后的结果",
+    "Typography: 结果说明文字",
+    "Alert: 需要展开说明失败原因时"
+  ],
+  "decision_priority": [
+    "若局部提示即可 → Alert 优先于 Result",
+    "若只是短暂反馈 → Message 优先",
+    "若无数据但功能可用 → Empty 优先"
+  ],
+  "anti_patterns": [
+    "结果页只有图标没有说明文字",
+    "成功页无任何后续入口，用户卡住",
+    "404 页展示一堆无关推荐内容",
+    "把字段校验错误做成整页结果页"
+  ]
+}

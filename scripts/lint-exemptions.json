@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "note": "路径豁免：file 包含任一子串即豁免对应 code。dsl/output 为组件演示页，弹层套弹窗是刻意演示的能力（patterns §9.3 的禁令针对业务页面）。",
+  "rules": {
+    "nested_overlay_overflow": [
+      "dsl/output/"
+    ],
+    "orphan_cecoder_class": [
+      "_r232/"
+    ]
+  },
+  "rationale_page_private_layer": "页面私有布局层：page-shell 自身的顶栏/侧栏/指标卡/图表容器不是 DS 组件，原型用 cec-*/gx-* 命名，本仓要求统一 cecoder-page-* 前缀以通过 preview-audit 的命名空间检查；这类类名在 DS 中必然查无出处，故对「按原型私有布局重建」的 页面豁免 orphan 检查。组件类（cecoder-btn/menu-item/avatar…）不在此列，仍受完整校验。"
+}

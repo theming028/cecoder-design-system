@@ -1,0 +1,14 @@
+#!/usr/bin/env python3
+"""pre-commit：快阶段守卫（值真源一致性 + 规则文档交叉引用）。
+
+只挡「真源被改坏 / 规则互相指错」这类必须当场拦下的事；
+页面级 lint 与契约对账请在提交前跑 `python3 scripts/harness.py`（或 CI）。
+退出非 0 = 阻断提交；先修复，不要绕过本钩子。
+"""
+import subprocess, sys, os
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+code = subprocess.run([sys.executable, os.path.join(ROOT, 'scripts', 'harness.py'),
+                       '--only=parity,xref'], cwd=ROOT).returncode
+if code:
+    print('\n[pre-commit] 守卫未通过（见上）。修复后重试；不要绕过钩子。')
+sys.exit(code)

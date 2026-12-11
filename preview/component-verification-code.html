@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>VerificationCode 验证码输入</title>
+  <link rel="stylesheet" href="preview-scaffold.css">
+  <link rel="stylesheet" href="../colors_and_type.css">
+  <link rel="stylesheet" href="../components.css">
+</head>
+<body>
+  <div class="pv-layout">
+    <aside class="pv-sidebar">
+      <div class="pv-nav">
+        <div class="pv-menu-group">入口</div>
+        <a href="../home.html">首页</a>
+        <a href="../docs/GETTING-STARTED.html">使用说明书</a>
+        <div class="pv-menu-group">组件</div>
+        <a href="../index.html#general">通用</a>
+        <a href="../index.html#layout">布局</a>
+        <a href="../index.html#navigation">导航</a>
+        <a href="../index.html#data-entry" class="active">数据录入</a>
+        <a href="../index.html#data-display">数据展示</a>
+        <a href="../index.html#feedback">反馈</a>
+        <a href="../index.html#other">其他</a>
+        <div class="pv-menu-group">资源</div>
+        <a href="../index.html#uikits">页面样板</a>
+        <a href="../index.html#docs">规范文档</a>
+      </div>
+    </aside>
+    <main class="pv-content">
+  <a class="pv-back" href="../index.html#data-entry">← 返回组件库</a>
+  <div class="pv-header">
+    <h1>VerificationCode 验证码输入</h1>
+    <p>源启验证码输入：6 位 40×40 方框，2px 边框 --color-border-2、4px 圆角，当前输入位聚焦 --color-primary-6 边框 + 光标。</p>
+  </div>
+
+  <!-- ============ 状态：输入中 ============ -->
+  <!-- @copyable-start -->
+  <div class="pv-section">
+    <div class="pv-section__title">Default 输入中（前 3 位已填 123，第 4 位聚焦 + 光标）</div>
+    <div class="row">
+      <div class="cecoder-verification-code" data-component="verification-code" data-variant="default" data-state="active" style="display:flex; gap:8px;">
+        <span class="cecoder-vcode-cell cecoder-vcode-cell-filled" style="width:40px; height:40px; border:2px solid var(--color-border-2); border-radius:4px; background:var(--color-bg-2); display:inline-flex; align-items:center; justify-content:center; font-size:var(--font-size-body-3); color:var(--color-text-1);">1</span>
+        <span class="cecoder-vcode-cell cecoder-vcode-cell-filled" style="width:40px; height:40px; border:2px solid var(--color-border-2); border-radius:4px; background:var(--color-bg-2); display:inline-flex; align-items:center; justify-content:center; font-size:var(--font-size-body-3); color:var(--color-text-1);">2</span>
+        <span class="cecoder-vcode-cell cecoder-vcode-cell-filled" style="width:40px; height:40px; border:2px solid var(--color-border-2); border-radius:4px; background:var(--color-bg-2); display:inline-flex; align-items:center; justify-content:center; font-size:var(--font-size-body-3); color:var(--color-text-1);">3</span>
+        <span class="cecoder-vcode-cell cecoder-vcode-cell-active" style="width:40px; height:40px; border:2px solid var(--color-primary-6); border-radius:4px; background:var(--color-bg-2); box-shadow:0 0 0 2px var(--color-primary-light-2); display:inline-flex; align-items:center; justify-content:center;">
+          <span class="cecoder-vcode-caret" style="width:1.5px; height:16px; background:var(--color-primary-6); display:inline-block;"></span>
+        </span>
+        <span class="cecoder-vcode-cell" style="width:40px; height:40px; border:2px solid var(--color-border-2); border-radius:4px; background:var(--color-bg-2); display:inline-flex; align-items:center; justify-content:center;"></span>
+        <span class="cecoder-vcode-cell" style="width:40px; height:40px; border:2px solid var(--color-border-2); border-radius:4px; background:var(--color-bg-2); display:inline-flex; align-items:center; justify-content:center;"></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ 状态：已完成 ============ -->
+  <div class="pv-section">
+    <div class="pv-section__title">Completed 已完成（6 位全部填写）</div>
+    <div class="row">
+      <div class="cecoder-verification-code" data-component="verification-code" data-variant="default" data-state="completed" style="display:flex; gap:8px;">
+        <span class="cecoder-vcode-cell cecoder-vcode-cell-filled" style="width:40px; height:40px; border:2px solid var(--color-border-2); border-radius:4px; background:var(--color-bg-2); display:inline-flex; align-items:center; justify-content:center; font-size:var(--font-size-body-3); color:var(--color-text-1);">1</span>
+        <span class="cecoder-vcode-cell cecoder-vcode-cell-filled" style="width:40px; height:40px; border:2px solid var(--color-border-2); border-radius:4px; background:var(--color-bg-2); display:inline-flex; align-items:center; justify-content:center; font-size:var(--font-size-body-3); color:var(--color-text-1);">2</span>
+        <span class="cecoder-vcode-cell cecoder-vcode-cell-filled" style="width:40px; height:40px; border:2px solid var(--color-border-2); border-radius:4px; background:var(--color-bg-2); display:inline-flex; align-items:center; justify-content:center; font-size:var(--font-size-body-3); color:var(--color-text-1);">3</span>
+        <span class="cecoder-vcode-cell cecoder-vcode-cell-filled" style="width:40px; height:40px; border:2px solid var(--color-border-2); border-radius:4px; background:var(--color-bg-2); display:inline-flex; align-items:center; justify-content:center; font-size:var(--font-size-body-3); color:var(--color-text-1);">4</span>
+        <span class="cecoder-vcode-cell cecoder-vcode-cell-filled" style="width:40px; height:40px; border:2px solid var(--color-border-2); border-radius:4px; background:var(--color-bg-2); display:inline-flex; align-items:center; justify-content:center; font-size:var(--font-size-body-3); color:var(--color-text-1);">5</span>
+        <span class="cecoder-vcode-cell cecoder-vcode-cell-filled" style="width:40px; height:40px; border:2px solid var(--color-border-2); border-radius:4px; background:var(--color-bg-2); display:inline-flex; align-items:center; justify-content:center; font-size:var(--font-size-body-3); color:var(--color-text-1);">6</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ 状态：错误 ============ -->
+  <div class="pv-section">
+    <div class="pv-section__title">Error 校验失败（--color-danger-6 边框）</div>
+    <div class="row">
+      <div class="cecoder-verification-code" data-component="verification-code" data-variant="default" data-state="error" style="display:flex; gap:8px;">
+        <span class="cecoder-vcode-cell" style="width:40px; height:40px; border:2px solid var(--color-danger-6); border-radius:4px; background:var(--color-bg-2); box-shadow:0 0 0 2px var(--color-danger-light-2); display:inline-flex; align-items:center; justify-content:center; font-size:var(--font-size-body-3); color:var(--color-text-1);">1</span>
+        <span class="cecoder-vcode-cell" style="width:40px; height:40px; border:2px solid var(--color-danger-6); border-radius:4px; background:var(--color-bg-2); box-shadow:0 0 0 2px var(--color-danger-light-2); display:inline-flex; align-items:center; justify-content:center; font-size:var(--font-size-body-3); color:var(--color-text-1);">2</span>
+        <span class="cecoder-vcode-cell" style="width:40px; height:40px; border:2px solid var(--color-danger-6); border-radius:4px; background:var(--color-bg-2); box-shadow:0 0 0 2px var(--color-danger-light-2); display:inline-flex; align-items:center; justify-content:center; font-size:var(--font-size-body-3); color:var(--color-text-1);">3</span>
+        <span class="cecoder-vcode-cell" style="width:40px; height:40px; border:2px solid var(--color-danger-6); border-radius:4px; background:var(--color-bg-2); box-shadow:0 0 0 2px var(--color-danger-light-2); display:inline-flex; align-items:center; justify-content:center;"></span>
+        <span class="cecoder-vcode-cell" style="width:40px; height:40px; border:2px solid var(--color-danger-6); border-radius:4px; background:var(--color-bg-2); box-shadow:0 0 0 2px var(--color-danger-light-2); display:inline-flex; align-items:center; justify-content:center;"></span>
+        <span class="cecoder-vcode-cell" style="width:40px; height:40px; border:2px solid var(--color-danger-6); border-radius:4px; background:var(--color-bg-2); box-shadow:0 0 0 2px var(--color-danger-light-2); display:inline-flex; align-items:center; justify-content:center;"></span>
+      </div>
+      <div class="cecoder-form-message cecoder-form-message-error" data-state="error" style="width:100%;">验证码错误，请重新输入</div>
+    </div>
+  </div>
+
+  <style>
+    /* 交互脚本用：验证码格子可点击聚焦 */
+    .cecoder-vcode-cell { cursor: pointer; }
+  </style>
+
+  <script>
+    /* 源启交互脚本 — verification-code
+     * 1. 点击方框聚焦（激活格）
+     * 2. 输入数字自动跳到下一格（keydown 后 focus 下一个）
+     * 3. 已有值的格子点击可回退清除
+     */
+    (function () {
+      'use strict';
+      var groups = [];
+      var activeGroup = null;
+
+      document.querySelectorAll('.cecoder-verification-code').forEach(function (container) {
+        var cells = container.querySelectorAll('.cecoder-vcode-cell');
+        if (!cells.length) { return; }
+        var group = { container: container, cells: cells, activeIndex: -1 };
+        groups.push(group);
+
+        cells.forEach(function (cell, idx) {
+          cell.addEventListener('click', function () {
+            // 已有值的格子点击可回退清除
+            if (cell.textContent) {
+              cell.textContent = '';
+              cell.classList.remove('cecoder-vcode-cell-filled');
+            }
+            activeGroup = group;
+            setActive(group, idx);
+          });
+        });
+
+        // 初始激活：模板中带 cecoder-vcode-cell-active 的格子
+        for (var i = 0; i < cells.length; i++) {
+          if (cells[i].classList.contains('cecoder-vcode-cell-active')) {
+            group.activeIndex = i;
+            if (!activeGroup) { activeGroup = group; }
+            break;
+          }
+        }
+      });
+
+      function removeCaret(group) {
+        group.cells.forEach(function (cell) {
+          cell.classList.remove('cecoder-vcode-cell-active');
+          var caret = cell.querySelector('.cecoder-vcode-caret');
+          if (caret) { cell.removeChild(caret); }
+        });
+      }
+
+      function setActive(group, idx) {
+        removeCaret(group);
+        if (idx < 0 || idx >= group.cells.length) {
+          group.activeIndex = -1;
+          return;
+        }
+        group.activeIndex = idx;
+        var cell = group.cells[idx];
+        cell.classList.add('cecoder-vcode-cell-active');
+        var caret = document.createElement('span');
+        caret.className = 'cecoder-vcode-caret';
+        caret.style.cssText = 'width:1.5px; height:16px; background:var(--color-primary-6); display:inline-block;';
+        cell.appendChild(caret);
+      }
+
+      document.addEventListener('keydown', function (e) {
+        if (!activeGroup || activeGroup.activeIndex < 0) { return; }
+        var group = activeGroup;
+        var idx = group.activeIndex;
+
+        if (/^[0-9]$/.test(e.key)) {
+          e.preventDefault();
+          var cell = group.cells[idx];
+          cell.textContent = e.key;
+          cell.classList.add('cecoder-vcode-cell-filled');
+          if (idx < group.cells.length - 1) {
+            setActive(group, idx + 1);
+          }
+          // 最后一格：保持激活以便 Backspace 直接删除
+          return;
+        }
+        if (e.key === 'Backspace') {
+          e.preventDefault();
+          var backCell = group.cells[idx];
+          if (backCell.textContent) {
+            backCell.textContent = '';
+            backCell.classList.remove('cecoder-vcode-cell-filled');
+          } else if (idx > 0) {
+            setActive(group, idx - 1);
+            var prev = group.cells[idx - 1];
+            prev.textContent = '';
+            prev.classList.remove('cecoder-vcode-cell-filled');
+          }
+        }
+      });
+    })();
+  </script>
+    <!-- @copyable-end -->
+    </main>
+  </div>
+<script src="preview-copy.js"></script>
+</body>
+</html>

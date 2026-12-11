@@ -1,0 +1,88 @@
+{
+  "component": "Select",
+  "aliases": [
+    "下拉选择",
+    "选择器",
+    "单选下拉",
+    "多选下拉",
+    "可搜索选项"
+  ],
+  "purpose": "从一组候选项中选取一个或多个值，候选较多时以浮层列表收纳以节省空间。",
+  "use_when": [
+    "候选项数量超过 7 个，平铺占用过多空间",
+    "需要按关键字搜索候选",
+    "需要多选且以标签形式回显",
+    "候选需要分组或远程加载"
+  ],
+  "do_not_use_when": [
+    {
+      "condition": "选项只有 2 至 4 个且互斥",
+      "instead": "Radio"
+    },
+    {
+      "condition": "选项是层级数据需要逐级展开",
+      "instead": "Cascader 或 TreeSelect"
+    },
+    {
+      "condition": "需要自由输入并同时联想",
+      "instead": "Auto-complete"
+    },
+    {
+      "condition": "候选项需要展示富信息（头像、描述）",
+      "instead": "Dropdown 自定义菜单项"
+    }
+  ],
+  "states": [
+    "default",
+    "hover",
+    "focus",
+    "disabled",
+    "loading",
+    "empty"
+  ],
+  "variants": {
+    "hierarchy": [
+      "single",
+      "multiple",
+      "search",
+      "group",
+      "remote",
+      "clearable"
+    ],
+    "size": [
+      "mini",
+      "small",
+      "medium",
+      "large"
+    ]
+  },
+  "rules": [
+    "候选项为空时必须展示空态文案",
+    "多选需限制最大选择数时给出提示",
+    "远程搜索必须防抖并处理请求竞态",
+    "必须支持键盘上下选择、Enter 确认、Esc 关闭",
+    "选中值必须在输入框内可见，不被截断到无法辨认"
+  ],
+  "pairs_with": [
+    "Form: 挂在 FormItem 下校验必填",
+    "Tag: 多选模式下已选项以标签回显",
+    "Empty: 无匹配候选时展示空态",
+    "Spin: 远程加载时展示加载态",
+    "Pagination: 候选项极多时配合分页加载"
+  ],
+  "decision_priority": [
+    "若选项少且互斥 → Radio 优先于 Select",
+    "若为层级数据 → Cascader/TreeSelect 优先于 Select",
+    "若可自由输入 → Auto-complete 优先于 Select"
+  ],
+  "anti_patterns": [
+    "用 Select 装 3 个选项，用户被迫多点一次",
+    "多选后不显示已选标签，用户不知选了什么",
+    "远程搜索每次按键都请求，无防抖",
+    "空态留白，用户以为组件坏了"
+  ],
+  "lint": {
+    "forbid_empty_panel_no_hint": true,
+    "require_opened_state_sync": true
+  }
+}

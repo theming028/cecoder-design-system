@@ -1,0 +1,122 @@
+{
+ "do_not_edit": true,
+ "generated_by": "scripts/gen-geometry.py",
+ "sources": [
+  "components.css"
+ ],
+ "slug": "statistic",
+ "rules": [
+  {
+   "origin": "components.css",
+   "selector": ".cecoder-statistic-title",
+   "local_vars": null,
+   "geometry": {
+    "font-size": {
+     "raw": "var(--font-size-body-1)",
+     "computed": "12px"
+    }
+   }
+  },
+  {
+   "origin": "components.css",
+   "selector": ".cecoder-statistic-content",
+   "local_vars": null,
+   "geometry": {
+    "font-size": {
+     "raw": "var(--font-size-title-3)",
+     "computed": "24px"
+    },
+    "font-weight": {
+     "raw": "600",
+     "computed": "600"
+    },
+    "margin-top": {
+     "raw": "8px",
+     "computed": "8px"
+    },
+    "line-height": {
+     "raw": "1.2",
+     "computed": "1.2"
+    }
+   }
+  },
+  {
+   "origin": "components.css",
+   "selector": ".cecoder-statistic-card",
+   "local_vars": null,
+   "geometry": {
+    "border-radius": {
+     "raw": "var(--border-radius-large)",
+     "computed": "8px"
+    },
+    "padding": {
+     "raw": "var(--spacing-7)",
+     "computed": "16px"
+    }
+   }
+  },
+  {
+   "origin": "preview:inline-style",
+   "selector": "(各演示实例的 style=\"\"，按出现次数排序)",
+   "observed_inline": {
+    "border-radius": [
+     [
+      "4px",
+      4
+     ],
+     [
+      "3px",
+      1
+     ]
+    ],
+    "font-size": [
+     [
+      "12px",
+      5
+     ],
+     [
+      "28px",
+      4
+     ],
+     [
+      "14px",
+      2
+     ],
+     [
+      "16px",
+      1
+     ]
+    ],
+    "gap": [
+     [
+      "24px",
+      1
+     ]
+    ],
+    "line-height": [
+     [
+      "20px",
+      1
+     ]
+    ],
+    "min-width": [
+     [
+      "160px",
+      4
+     ]
+    ],
+    "padding": [
+     [
+      "16px 20px",
+      4
+     ],
+     [
+      "1px 8px",
+      1
+     ]
+    ]
+   },
+   "geometry": {}
+  }
+ ]
+}

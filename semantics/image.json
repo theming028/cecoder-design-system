@@ -1,0 +1,72 @@
+{
+  "component": "Image",
+  "aliases": [
+    "图片",
+    "预览大图",
+    "缩略图"
+  ],
+  "purpose": "展示图片内容，并提供适配裁切、懒加载与点击查看大图的预览能力。",
+  "use_when": [
+    "展示照片、截图、设计稿等位图内容",
+    "列表中以缩略图呈现并支持放大查看",
+    "需要按容器比例裁切或完整适配",
+    "长页面中图片较多需要懒加载"
+  ],
+  "do_not_use_when": [
+    {
+      "condition": "用矢量符号表达含义",
+      "instead": "Icon"
+    },
+    {
+      "condition": "表示空状态或结果状态的插画",
+      "instead": "Empty 或 Result"
+    },
+    {
+      "condition": "需要展示可编辑的图形",
+      "instead": "专门的编辑器，不使用 Image"
+    },
+    {
+      "condition": "展示文件列表",
+      "instead": "List 或 Upload 的 picture-list"
+    }
+  ],
+  "states": [
+    "default",
+    "hover",
+    "loading",
+    "error"
+  ],
+  "variants": {
+    "hierarchy": [
+      "基础图片",
+      "可预览图片",
+      "懒加载",
+      "适配裁切",
+      "加载失败",
+      "标题描述"
+    ]
+  },
+  "rules": [
+    "必须提供 alt，装饰图给空 alt",
+    "固定容器比例，避免加载完成时布局跳动",
+    "加载失败必须展示占位与重试，不留破图",
+    "预览遮罩必须支持 Esc 关闭"
+  ],
+  "pairs_with": [
+    "Upload: 上传完成后以缩略图展示",
+    "Card: 图文卡片的封面",
+    "Grid: 图片墙等分排布",
+    "Skeleton: 加载前占位"
+  ],
+  "decision_priority": [
+    "若为符号语义 → Icon 优先",
+    "若为状态插画 → Empty/Result 内置优先",
+    "若为文件列表 → Upload/List 优先"
+  ],
+  "anti_patterns": [
+    "无 alt，读屏用户完全无法获知内容",
+    "不固定容器尺寸，图片加载后页面剧烈跳动",
+    "加载失败留破图图标，无重试入口",
+    "预览弹层不能 Esc 关闭，键盘用户被困"
+  ]
+}

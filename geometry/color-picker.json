@@ -1,0 +1,216 @@
+{
+ "do_not_edit": true,
+ "generated_by": "scripts/gen-geometry.py",
+ "sources": [
+  "preview/component-color-picker.html"
+ ],
+ "slug": "color-picker",
+ "rules": [
+  {
+   "origin": "preview/component-color-picker.html",
+   "selector": ".cecoder-color-picker-trigger",
+   "local_vars": null,
+   "geometry": {
+    "gap": {
+     "raw": "var(--spacing-4)",
+     "computed": "8px"
+    },
+    "height": {
+     "raw": "32px",
+     "computed": "32px"
+    },
+    "padding": {
+     "raw": "0 var(--spacing-6)",
+     "computed": "0 12px"
+    },
+    "border": {
+     "raw": "1px solid var(--color-border-2)",
+     "computed": "1px solid rgb(229, 229, 229)"
+    },
+    "border-radius": {
+     "raw": "8px",
+     "computed": "8px"
+    },
+    "font-size": {
+     "raw": "var(--font-size-body-3)",
+     "computed": "14px"
+    },
+    "box-shadow": {
+     "raw": "0 1px 2px rgba(15, 23, 42, 0.04), 0 0 0 1px var(--color-bg-2)",
+     "computed": "0 1px 2px rgba(15, 23, 42, 0.04), 0 0 0 1px #ffffff"
+    }
+   }
+  },
+  {
+   "origin": "preview/component-color-picker.html",
+   "selector": ".cecoder-color-picker-trigger:hover",
+   "local_vars": null,
+   "geometry": {
+    "box-shadow": {
+     "raw": "none",
+     "computed": "none"
+    }
+   }
+  },
+  {
+   "origin": "preview/component-color-picker.html",
+   "selector": ".cecoder-color-picker-trigger:active",
+   "local_vars": null,
+   "geometry": {
+    "box-shadow": {
+     "raw": "none",
+     "computed": "none"
+    }
+   }
+  },
+  {
+   "origin": "preview/component-color-picker.html",
+   "selector": ".cecoder-color-picker-swatch",
+   "local_vars": null,
+   "geometry": {
+    "width": {
+     "raw": "14px",
+     "computed": "14px"
+    },
+    "height": {
+     "raw": "14px",
+     "computed": "14px"
+    },
+    "border-radius": {
+     "raw": "var(--border-radius-small)",
+     "computed": "2px"
+    },
+    "border": {
+     "raw": "1px solid var(--color-border-2)",
+     "computed": "1px solid rgb(229, 229, 229)"
+    }
+   }
+  },
+  {
+   "origin": "preview/component-color-picker.html",
+   "selector": ".cecoder-color-picker-popup",
+   "local_vars": null,
+   "geometry": {
+    "top": {
+     "raw": "calc(100% + 4px)",
+     "computed": "calc(100% + 4px)"
+    },
+    "left": {
+     "raw": "0",
+     "computed": "0"
+    },
+    "border": {
+     "raw": "1px solid var(--color-border-2)",
+     "computed": "1px solid rgb(229, 229, 229)"
+    },
+    "border-radius": {
+     "raw": "var(--border-radius-large)",
+     "computed": "8px"
+    },
+    "box-shadow": {
+     "raw": "var(--shadow2-down)",
+     "computed": "0 4px 10px rgba(0, 0, 0, 0.1)"
+    },
+    "padding": {
+     "raw": "var(--spacing-6)",
+     "computed": "12px"
+    }
+   }
+  },
+  {
+   "origin": "preview/component-color-picker.html",
+   "selector": ".cecoder-color-picker-swatches",
+   "local_vars": null,
+   "geometry": {
+    "gap": {
+     "raw": "var(--spacing-4)",
+     "computed": "8px"
+    }
+   }
+  },
+  {
+   "origin": "preview/component-color-picker.html",
+   "selector": ".cecoder-color-picker-block",
+   "local_vars": null,
+   "geometry": {
+    "width": {
+     "raw": "24px",
+     "computed": "24px"
+    },
+    "height": {
+     "raw": "24px",
+     "computed": "24px"
+    },
+    "border-radius": {
+     "raw": "var(--border-radius-small)",
+     "computed": "2px"
+    },
+    "border": {
+     "raw": "1px solid var(--color-border-2)",
+     "computed": "1px solid rgb(229, 229, 229)"
+    }
+   }
+  },
+  {
+   "origin": "preview/component-color-picker.html",
+   "selector": ".cecoder-color-picker-block-selected",
+   "local_vars": null,
+   "geometry": {
+    "border": {
+     "raw": "2px solid var(--color-primary-6)",
+     "computed": "2px solid rgb(55, 112, 247)"
+    }
+   }
+  },
+  {
+   "origin": "preview/component-color-picker.html",
+   "selector": ".cecoder-color-picker-divider",
+   "local_vars": null,
+   "geometry": {
+    "height": {
+     "raw": "1px",
+     "computed": "1px"
+    },
+    "margin": {
+     "raw": "var(--spacing-6) 0",
+     "computed": "12px 0"
+    }
+   }
+  },
+  {
+   "origin": "preview/component-color-picker.html",
+   "selector": ".cecoder-color-picker-custom",
+   "local_vars": null,
+   "geometry": {
+    "gap": {
+     "raw": "var(--spacing-4)",
+     "computed": "8px"
+    }
+   }
+  },
+  {
+   "origin": "preview/component-color-picker.html",
+   "selector": ".cecoder-color-picker-label",
+   "local_vars": null,
+   "geometry": {
+    "font-size": {
+     "raw": "var(--font-size-body-2)",
+     "computed": "13px"
+    }
+   }
+  },
+  {
+   "origin": "preview:inline-style",
+   "selector": "(各演示实例的 style=\"\"，按出现次数排序)",
+   "observed_inline": {
+    "width": [
+     [
+      "110px",
+      1
+     ]
+    ]
+   },
+   "geometry": {}
+  }
+ ]
+}

@@ -1,0 +1,76 @@
+{
+  "component": "Radio",
+  "aliases": [
+    "单选",
+    "互斥选项",
+    "分段选择器",
+    "按钮组切换"
+  ],
+  "purpose": "在一组互斥选项中只允许选中一个，并立即或随表单提交该唯一值。",
+  "use_when": [
+    "选项互斥且数量在 2 至 7 之间",
+    "选项需要全部平铺让用户直接对比",
+    "需要用户确认一个明确的唯一取值",
+    "分段切换时使用 button 变体替代 Tabs"
+  ],
+  "do_not_use_when": [
+    {
+      "condition": "可同时选中多个",
+      "instead": "Checkbox"
+    },
+    {
+      "condition": "选项数量超过 7 个或需搜索",
+      "instead": "Select"
+    },
+    {
+      "condition": "切换后内容面板整体更换",
+      "instead": "Tabs"
+    },
+    {
+      "condition": "表达的是开/关二态并即时生效",
+      "instead": "Switch"
+    }
+  ],
+  "states": [
+    "default",
+    "hover",
+    "checked",
+    "focus",
+    "disabled"
+  ],
+  "variants": {
+    "hierarchy": [
+      "default",
+      "button"
+    ],
+    "size": [
+      "mini",
+      "small",
+      "medium",
+      "large"
+    ]
+  },
+  "rules": [
+    "组内必须有且仅有一个默认选中项，或全部未选但标注必填",
+    "Radio.Group 内选项值唯一，不重复",
+    "选中态不能只靠颜色区分，需有形状或图标",
+    "选项文案控制在 12 字以内"
+  ],
+  "pairs_with": [
+    "Form: 用 Radio.Group 承载单值字段",
+    "Tabs: 切换内容面板时改用 Tabs",
+    "Tag: 只读展示选中值时使用",
+    "Alert: 选项有风险时在下方说明"
+  ],
+  "decision_priority": [
+    "若可多选 → Checkbox 优先",
+    "若切换内容面板 → Tabs 优先于 Radio button",
+    "若选项过多 → Select 优先于 Radio 平铺"
+  ],
+  "anti_patterns": [
+    "用 Radio 做内容面板切换，刷新后状态丢失",
+    "选项超过 10 个仍平铺，页面被占满",
+    "以颜色作为唯一选中标识",
+    "同组内出现两个选中项（受控值错误）"
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "component": "ColorPicker",
+  "aliases": [
+    "取色器",
+    "选色",
+    "色板"
+  ],
+  "purpose": "从预设色板或色相面板中选取颜色值，并回填指定格式的色值字符串。",
+  "use_when": [
+    "主题配置、品牌色设置需要选色",
+    "标签、分类需要配置自定义颜色",
+    "需要输入精确色值（hex/rgb）的场景",
+    "需要在预设色板中快速选取"
+  ],
+  "do_not_use_when": [
+    {
+      "condition": "颜色来自有限且固定的语义档位",
+      "instead": "Select 的固定枚举"
+    },
+    {
+      "condition": "用户不需要关心具体色值",
+      "instead": "Radio 的 button 变体选择预设主题"
+    },
+    {
+      "condition": "只需要展示颜色不需要编辑",
+      "instead": "Tag 或带色圆点"
+    },
+    {
+      "condition": "选择的是图片素材",
+      "instead": "Upload 的 picture-card 变体"
+    }
+  ],
+  "states": [
+    "default",
+    "hover",
+    "active",
+    "disabled",
+    "selected"
+  ],
+  "variants": {
+    "hierarchy": [
+      "default",
+      "preset",
+      "custom-trigger"
+    ],
+    "size": [
+      "mini",
+      "small",
+      "medium",
+      "large"
+    ]
+  },
+  "rules": [
+    "必须同时提供预设色板与自定义输入两条路径",
+    "色值格式全站统一，不同时暴露 hex 与 rgb",
+    "透明度支持需在契约允许范围内，不擅自扩展",
+    "弹层必须支持点击外部关闭与 Esc 关闭"
+  ],
+  "pairs_with": [
+    "Form: 挂在 FormItem 下，校验色值合法性",
+    "Tag: 选色后回填标签底色",
+    "Input: 提供色值文本输入作为替代路径",
+    "Popover: 面板以浮层形式展示"
+  ],
+  "decision_priority": [
+    "若颜色是固定语义档 → Select 优先于 ColorPicker",
+    "若只需在几个预设主题间选 → Radio 优先于 ColorPicker",
+    "若需要精细调色 → 自定义面板优先于纯预设"
+  ],
+  "anti_patterns": [
+    "只给预设不给自定义，无法满足品牌色需求",
+    "色值格式在不同页面不一致，hex 与 rgba 混用",
+    "面板不显示当前颜色，用户不知改了什么",
+    "允许选任意色但不校验对比度，文字不可读"
+  ]
+}

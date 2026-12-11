@@ -1,0 +1,71 @@
+{
+  "component": "Dropdown",
+  "aliases": [
+    "下拉菜单",
+    "更多操作",
+    "省略号菜单",
+    "右键菜单"
+  ],
+  "purpose": "把次级操作收纳进弹出菜单，点击或悬停触发，减少主界面按钮数量。",
+  "use_when": [
+    "表格行的操作用「更多」收纳超过 3 个的动作",
+    "工具栏空间不足时收纳低频操作",
+    "需要右键呼出上下文相关操作",
+    "一个触发元素对应多个并列动作"
+  ],
+  "do_not_use_when": [
+    {
+      "condition": "需要从候选项中选出一个值并回填",
+      "instead": "Select"
+    },
+    {
+      "condition": "需要在动作前做二次确认",
+      "instead": "Popconfirm"
+    },
+    {
+      "condition": "操作数量不超过 2 个且空间充足",
+      "instead": "Button 直接平铺"
+    },
+    {
+      "condition": "承载的是表单字段选择而非动作",
+      "instead": "Select 或 Cascader"
+    }
+  ],
+  "states": [
+    "default",
+    "hover",
+    "disabled",
+    "selected",
+    "expanded"
+  ],
+  "variants": {
+    "hierarchy": [
+      "hover",
+      "click",
+      "contextMenu"
+    ]
+  },
+  "rules": [
+    "菜单项必须是动作，不是表单输入",
+    "危险动作必须单独分组并标 danger 色",
+    "弹层必须支持 Esc 关闭与点击外部关闭",
+    "触发元素必须有明确的可点击暗示（省略号图标或下拉箭头）"
+  ],
+  "pairs_with": [
+    "Button: 省略号图标按钮作为触发元素",
+    "Table: 行操作列末尾收纳次级操作",
+    "Divider: 菜单内按语义分组",
+    "Modal: 菜单项触发弹窗完成任务"
+  ],
+  "decision_priority": [
+    "若需要选值 → Select 优先于 Dropdown",
+    "若动作不可逆 → Popconfirm 优先于直接执行",
+    "若动作不超过 2 个 → 平铺 Button 优先于收纳"
+  ],
+  "anti_patterns": [
+    "把表单输入塞进下拉菜单",
+    "菜单项数量过多不分组，用户难以扫描",
+    "危险操作与普通操作混排，无视觉区隔",
+    "触发器是纯文本且无箭头，用户不知道可点"
+  ]
+}

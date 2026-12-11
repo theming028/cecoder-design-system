@@ -1,0 +1,73 @@
+{
+ "do_not_edit": true,
+ "generated_by": "scripts/gen-geometry.py",
+ "sources": [
+  "preview/component-anchor.html"
+ ],
+ "slug": "anchor",
+ "rules": [
+  {
+   "origin": "preview/component-anchor.html",
+   "selector": ".cecoder-anchor",
+   "local_vars": null,
+   "geometry": {
+    "width": {
+     "raw": "220px",
+     "computed": "220px"
+    }
+   }
+  },
+  {
+   "origin": "preview/component-anchor.html",
+   "selector": ".cecoder-anchor-link",
+   "local_vars": null,
+   "geometry": {
+    "padding": {
+     "raw": "7px 12px 7px 16px",
+     "computed": "7px 12px 7px 16px"
+    },
+    "font-size": {
+     "raw": "var(--font-size-body-3)",
+     "computed": "14px"
+    }
+   }
+  },
+  {
+   "origin": "preview/component-anchor.html",
+   "selector": ".cecoder-anchor-link-active",
+   "local_vars": null,
+   "geometry": {
+    "font-weight": {
+     "raw": "600",
+     "computed": "600"
+    }
+   }
+  },
+  {
+   "origin": "preview/component-anchor.html",
+   "selector": ".cecoder-anchor-sublist",
+   "local_vars": null,
+   "geometry": {
+    "padding-left": {
+     "raw": "20px",
+     "computed": "20px"
+    }
+   }
+  },
+  {
+   "origin": "preview/component-anchor.html",
+   "selector": ".cecoder-anchor-sublist .cecoder-anchor-link",
+   "local_vars": null,
+   "geometry": {
+    "font-size": {
+     "raw": "var(--font-size-body-2)",
+     "computed": "13px"
+    },
+    "padding": {
+     "raw": "6px 12px 6px 16px",
+     "computed": "6px 12px 6px 16px"
+    }
+   }
+  }
+ ]
+}

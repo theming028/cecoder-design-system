@@ -1,0 +1,71 @@
+{
+  "component": "Timeline",
+  "aliases": [
+    "时间轴",
+    "操作日志",
+    "流程记录",
+    "动态"
+  ],
+  "purpose": "按时间或阶段顺序展示事件序列，形成可追溯的过程记录。",
+  "use_when": [
+    "展示操作日志与变更历史",
+    "审批流程的流转记录",
+    "按时间排列的动态列表",
+    "需要标注每个节点的状态（成功/进行中/失败）"
+  ],
+  "do_not_use_when": [
+    {
+      "condition": "展示流程还需前进的未来步骤",
+      "instead": "Steps"
+    },
+    {
+      "condition": "需要展示评论讨论",
+      "instead": "Comment"
+    },
+    {
+      "condition": "事件没有时间属性只是并列信息",
+      "instead": "List"
+    },
+    {
+      "condition": "需要展示任务完成百分比",
+      "instead": "Progress"
+    }
+  ],
+  "states": [
+    "default",
+    "loading",
+    "empty"
+  ],
+  "variants": {
+    "hierarchy": [
+      "vertical",
+      "horizontal",
+      "custom-dot",
+      "pending"
+    ]
+  },
+  "rules": [
+    "每条必须包含时间、事件描述与操作者",
+    "时间格式统一，倒序展示最新在前",
+    "进行中节点必须有 pending 视觉标识",
+    "节点数量多时必须支持加载更多"
+  ],
+  "pairs_with": [
+    "Avatar: 标注操作者",
+    "Tag: 标注事件类型",
+    "Card: 时间轴作为卡片主体",
+    "Empty: 无记录时展示空态",
+    "Comment: 评论与事件混合展示"
+  ],
+  "decision_priority": [
+    "若为未来流程步骤 → Steps 优先于 Timeline",
+    "若为讨论内容 → Comment 优先",
+    "若无时间属性 → List 优先"
+  ],
+  "anti_patterns": [
+    "缺少时间或操作者，无法追溯",
+    "时间格式混用，出现 10分钟前 与 2026-01-01 10:00",
+    "进行中与已完成节点视觉相同",
+    "记录过多一次性全渲染导致页面卡顿"
+  ]
+}

@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>日期选择 DatePicker</title>
+  <link rel="stylesheet" href="preview-scaffold.css">
+  <link rel="stylesheet" href="../colors_and_type.css">
+  <link rel="stylesheet" href="../components.css">
+  <style>
+    .cecoder-date-picker { position: relative; display: inline-block; }
+    .cecoder-date-picker-popup {
+      position: absolute; top: calc(100% + 4px); left: 0; z-index: 10;
+      background: var(--color-bg-popup); border: 1px solid var(--color-border-2);
+      border-radius: var(--border-radius-large); box-shadow: var(--shadow2-down);
+      padding: var(--spacing-6);
+    }
+    .cecoder-date-picker-panels { display: flex; gap: var(--spacing-9); }
+    .cecoder-calendar { width: 224px; }
+    .cecoder-calendar-header {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: var(--spacing-4);
+    }
+    .cecoder-calendar-title { font-size: var(--font-size-body-3); font-weight: 600; color: var(--color-text-1); }
+    .cecoder-calendar-nav {
+      border: none; background: none; cursor: pointer; color: var(--color-text-3);
+      width: 24px; height: 24px; border-radius: var(--border-radius-small);
+      display: inline-flex; align-items: center; justify-content: center; padding: 0;
+    }
+    .cecoder-calendar-nav:hover { background: var(--color-fill-1); color: var(--color-text-1); }
+    .cecoder-calendar-weekdays, .cecoder-calendar-grid {
+      display: grid; grid-template-columns: repeat(7, 32px); gap: 0;
+    }
+    .cecoder-calendar-weekdays span {
+      width: 32px; height: 28px; display: inline-flex; align-items: center; justify-content: center;
+      font-size: var(--font-size-body-1); color: var(--color-text-3);
+    }
+    .cecoder-calendar-cell {
+      width: 32px; height: 32px; display: inline-flex; align-items: center; justify-content: center;
+      border-radius: 50%; font-size: var(--font-size-body-2); color: var(--color-text-1);
+      cursor: pointer; box-sizing: border-box;
+      transition: background var(--transition-duration-1);
+    }
+    .cecoder-calendar-cell:hover { background: var(--color-fill-2); } /* hover 与 Dropdown 菜单项一致 */
+    /* 选中/范围端点单元格 hover 保持主色填充，不落入 fill-2 */
+    .cecoder-calendar-cell-selected:hover, .cecoder-calendar-cell-range-start:hover, .cecoder-calendar-cell-range-end:hover { background: var(--color-primary-6); }
+    .cecoder-calendar-cell-other { color: var(--color-text-4); }
+    .cecoder-calendar-cell-today { border: 1px solid var(--color-primary-6); color: var(--color-primary-6); }
+    .cecoder-calendar-cell-selected { background: var(--color-primary-6); color: var(--color-white); }
+    .cecoder-calendar-cell-in-range { background: var(--color-primary-1); border-radius: 0; }
+    .cecoder-calendar-cell-range-start, .cecoder-calendar-cell-range-end {
+      background: var(--color-primary-6); color: var(--color-white); border-radius: 50%;
+    }
+    .cecoder-calendar-cell-empty { visibility: hidden; }
+
+    /* 交互动效：面板展开/收起（点击过渡，standard 缓动） */
+    .cecoder-date-picker-popup {
+      opacity: 0; visibility: hidden;
+      transform: scale(0.97) translateY(4px);
+      transition: opacity var(--transition-duration-2) var(--transition-timing-function-standard),
+                  transform var(--transition-duration-2) var(--transition-timing-function-spring),
+                  visibility var(--transition-duration-2) var(--transition-timing-function-standard);
+      will-change: opacity, transform;
+    }
+    .cecoder-date-picker-popup.cecoder-panel-open {
+      opacity: 1; visibility: visible;
+      transform: scale(1) translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <div class="pv-layout">
+    <aside class="pv-sidebar">
+      <div class="pv-nav">
+        <div class="pv-menu-group">入口</div>
+        <a href="../home.html">首页</a>
+        <a href="../docs/GETTING-STARTED.html">使用说明书</a>
+        <div class="pv-menu-group">组件</div>
+        <a href="../index.html#general">通用</a>
+        <a href="../index.html#layout">布局</a>
+        <a href="../index.html#navigation">导航</a>
+        <a href="../index.html#data-entry" class="active">数据录入</a>
+        <a href="../index.html#data-display">数据展示</a>
+        <a href="../index.html#feedback">反馈</a>
+        <a href="../index.html#other">其他</a>
+        <div class="pv-menu-group">资源</div>
+        <a href="../index.html#uikits">页面样板</a>
+        <a href="../index.html#docs">规范文档</a>
+      </div>
+    </aside>
+    <main class="pv-content">
+  <a class="pv-back" href="../index.html#data-entry">← 返回组件库</a>
+  <div class="pv-header">
+    <h1>DatePicker</h1>
+    <p>日期选择器：触发框回显日期，日历面板单日选中高亮、今天描边、其他月置灰，支持范围选择。</p>
+  </div>
+
+  <!-- ============ 变体：单日选择 ============ -->
+  <!-- @copyable-start -->
+  <div class="pv-section">
+    <div class="pv-section__title">Single 单日选择</div>
+    <div class="row" style="min-height:340px; align-items:flex-start;">
+      <div class="cecoder-date-picker" data-component="date-picker" data-variant="single" data-state="default" style="width:240px;">
+        <div class="cecoder-input-wrapper" role="combobox" aria-expanded="true" tabindex="0">
+          <input class="cecoder-input" value="2026/08/12" readonly>
+          <span class="cecoder-input-suffix">
+            <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><rect x="2" y="3.5" width="12" height="10.5" rx="1.5"/><path d="M2 7h12M5.5 2v3M10.5 2v3"/></svg>
+          </span>
+        </div>
+        <div class="cecoder-date-picker-popup">
+          <div class="cecoder-calendar">
+            <div class="cecoder-calendar-header">
+              <button class="cecoder-calendar-nav" type="button" aria-label="上个月">
+                <svg viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M7.5 2l-4 4 4 4"/></svg>
+              </button>
+              <span class="cecoder-calendar-title">2026年8月</span>
+              <button class="cecoder-calendar-nav" type="button" aria-label="下个月">
+                <svg viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M4.5 2l4 4-4 4"/></svg>
+              </button>
+            </div>
+            <div class="cecoder-calendar-weekdays"><span>日</span><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span></div>
+            <div class="cecoder-calendar-grid">
+              <span class="cecoder-calendar-cell cecoder-calendar-cell-other">26</span>
+              <span class="cecoder-calendar-cell cecoder-calendar-cell-other">27</span>
+              <span class="cecoder-calendar-cell cecoder-calendar-cell-other">28</span>
+              <span class="cecoder-calendar-cell cecoder-calendar-cell-other">29</span>
+              <span class="cecoder-calendar-cell cecoder-calendar-cell-other">30</span>
+              <span class="cecoder-calendar-cell cecoder-calendar-cell-other">31</span>
+              <span class="cecoder-calendar-cell">1</span>
+              <span class="cecoder-calendar-cell">2</span>
+              <span class="cecoder-calendar-cell">3</span>
+              <span class="cecoder-calendar-cell">4</span>
+              <span class="cecoder-calendar-cell">5</span>
+              <span class="cecoder-calendar-cell">6</span>
+              <span class="cecoder-calendar-cell">7</span>
+              <span class="cecoder-calendar-cell">8</span>
+              <span class="cecoder-calendar-cell">9</span>
+              <span class="cecoder-calendar-cell">10</span>
+              <span class="cecoder-calendar-cell">11</span>
+              <span class="cecoder-calendar-cell cecoder-calendar-cell-selected">12</span>
+              <span class="cecoder-calendar-cell">13</span>
+              <span class="cecoder-calendar-cell">14</span>
+              <span class="cecoder-calendar-cell">15</span>
+              <span class="cecoder-calendar-cell">16</span>
+              <span class="cecoder-calendar-cell">17</span>
+              <span class="cecoder-calendar-cell">18</span>
+              <span class="cecoder-calendar-cell">19</span>
+              <span class="cecoder-calendar-cell">20</span>
+              <span class="cecoder-calendar-cell">21</span>
+              <span class="cecoder-calendar-cell">22</span>
+              <span class="cecoder-calendar-cell">23</span>
+              <span class="cecoder-calendar-cell">24</span>
+              <span class="cecoder-calendar-cell">25</span>
+              <span class="cecoder-calendar-cell">26</span>
+              <span class="cecoder-calendar-cell">27</span>
+              <span class="cecoder-calendar-cell cecoder-calendar-cell-today">28</span>
+              <span class="cecoder-calendar-cell">29</span>
+              <span class="cecoder-calendar-cell">30</span>
+              <span class="cecoder-calendar-cell">31</span>
+              <span class="cecoder-calendar-cell cecoder-calendar-cell-other">1</span>
+              <span class="cecoder-calendar-cell cecoder-calendar-cell-other">2</span>
+              <span class="cecoder-calendar-cell cecoder-calendar-cell-other">3</span>
+              <span class="cecoder-calendar-cell cecoder-calendar-cell-other">4</span>
+              <span class="cecoder-calendar-cell cecoder-calendar-cell-other">5</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ 变体：范围选择 ============ -->
+  <div class="pv-section">
+    <div class="pv-section__title">Range 范围选择（起始日 + 结束日，中间浅蓝填充）</div>
+    <div class="row" style="min-height:340px; align-items:flex-start;">
+      <div class="cecoder-date-picker" data-component="date-picker" data-variant="range" data-state="default" style="width:280px;">
+        <div class="cecoder-input-wrapper" role="combobox" aria-expanded="true" tabindex="0">
+          <input class="cecoder-input" value="2026/07/15 ~ 2026/08/10" readonly>
+          <span class="cecoder-input-suffix">
+            <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><rect x="2" y="3.5" width="12" height="10.5" rx="1.5"/><path d="M2 7h12M5.5 2v3M10.5 2v3"/></svg>
+          </span>
+        </div>
+        <div class="cecoder-date-picker-popup">
+          <div class="cecoder-date-picker-panels">
+            <div class="cecoder-calendar">
+              <div class="cecoder-calendar-header">
+                <button class="cecoder-calendar-nav" type="button" aria-label="上个月">
+                  <svg viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M7.5 2l-4 4 4 4"/></svg>
+                </button>
+                <span class="cecoder-calendar-title">2026年7月</span>
+                <button class="cecoder-calendar-nav" type="button" aria-label="下个月">
+                  <svg viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M4.5 2l4 4-4 4"/></svg>
+                </button>
+              </div>
+              <div class="cecoder-calendar-weekdays"><span>日</span><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span></div>
+              <div class="cecoder-calendar-grid">
+                <span class="cecoder-calendar-cell cecoder-calendar-cell-other">28</span>
+                <span class="cecoder-calendar-cell cecoder-calendar-cell-other">29</span>
+                <span class="cecoder-calendar-cell cecoder-calendar-cell-other">30</span>
+                <span class="cecoder-calendar-cell">1</span>
+                <span class="cecoder-calendar-cell">2</span>
+                <span class="cecoder-calendar-cell">3</span>
+                <span class="cecoder-calendar-cell">4</span>
+                <span class="cecoder-calendar-cell">5</span>
+                <span class="cecoder-calendar-cell">6</span>
+                <span class="cecoder-calendar-cell">7</span>
+                <span class="cecoder-calendar-cell">8</span>
+                <span class="cecoder-calendar-cell">9</span>
+                <span class="cecoder-calendar-cell">10</span>
+                <span class="cecoder-calendar-cell">11</span>
+                <span class="cecoder-calendar-cell">12</span>
+                <span class="cecoder-calendar-cell">13</span>
+                <span class="cecoder-calendar-cell">14</span>
+                <span class="cecoder-calendar-cell cecoder-calendar-cell-range-start">15</span>
+                <span class="cecoder-calendar-cell cecoder-calendar-cell-in-range">16</span>
+                <span class="cecoder-calendar-cell cecoder-calendar-cell-in-range">17</span>
+                <span class="cecoder-calendar-cell cecoder-calendar-cell-in-range">18</span>
+                <span class="cecoder-calendar-cell cecoder-calendar-cell-in-range">19</span>
+                <span class="cecoder-calendar-cell cecoder-calendar-cell-in-range">20</span>
+                <span class="cecoder-calendar-cell cecoder-calendar-cell-in-range">21</span>
+                <span class="cecoder-calendar-cell cecoder-calendar-cell-in-range">22</span>
+                <span class="cecoder-calendar-cell cecoder-calendar-cell-in-range">23</span>
+                <span class="cecoder-calendar-cell cecoder-calendar-cell-in-range">24</span>
+                <span class="cecoder-calendar-cell cecoder-calendar-cell-in-range">25</span>
+                <span class="cecoder-calendar-cell cecoder-calendar-cell-in-range">26</span>
+                <span class="cecoder-calendar-cell cecoder-calendar-cell-in-range">27</span>
+                <span class="cecoder-calendar-cell cecoder-calendar-cell-in-range">28</span>
+                <span class="cecoder-calendar-cell cecoder-calendar-cell-in-range">29</span>
+                <span class="cecoder-calendar-cell cecoder-calendar-cell-in-range">30</span>
+                <span class="cecoder-calendar-cell cecoder-calendar-cell-in-range">31</span>
+                <span class="cecoder-calendar-cell cecoder-calendar-cell-empty"></span>
+              </div>
+            </div>
+            <div class="cecoder-calendar">
+              <div class="cecoder-calendar-header">
+                <button class="cecoder-calendar-nav" type="button" aria-label="上个月">
+                  <svg viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M7.5 2l-4 4 4 4"/></svg>
+                </button>
+                <span class="cecoder-calendar-title">2026年8月</span>
+                <button class="cecoder-calendar-nav" type="button" aria-label="下个月">
+                  <svg viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M4.5 2l4 4-4 4"/></svg>
+                </button>
+              </div>
+              <div class="cecoder-calendar-weekdays"><span>日</span><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span></div>
+              <div class="cecoder-calendar-grid">
+                <span class="cecoder-calendar-cell cecoder-calendar-cell-other">26</span>
+                <span class="cecoder-calendar-cell cecoder-calendar-cell-other">27</span>
+                <span class="cecoder-calendar-cell cecoder-calendar-cell-other">28</span>
+                <span class="cecoder-calendar-cell cecoder-calendar-cell-other">29</span>
+                <span class="cecoder-calendar-cell cecoder-calendar-cell-other">30</span>
+                <span class="cecoder-calendar-cell cecoder-calendar-cell-other">31</span>
+                <span class="cecoder-calendar-cell cecoder-calendar-cell-in-range">1</span>
+                <span class="cecoder-calendar-cell cecoder-calendar-cell-in-range">2</span>
+                <span class="cecoder-calendar-cell cecoder-calendar-cell-in-range">3</span>
+                <span class="cecoder-calendar-cell cecoder-calendar-cell-in-range">4</span>
+                <span class="cecoder-calendar-cell cecoder-calendar-cell-in-range">5</span>
+                <span class="cecoder-calendar-cell cecoder-calendar-cell-in-range">6</span>
+                <span class="cecoder-calendar-cell cecoder-calendar-cell-in-range">7</span>
+                <span class="cecoder-calendar-cell cecoder-calendar-cell-in-range">8</span>
+                <span class="cecoder-calendar-cell cecoder-calendar-cell-in-range">9</span>
+                <span class="cecoder-calendar-cell cecoder-calendar-cell-range-end">10</span>
+                <span class="cecoder-calendar-cell">11</span>
+                <span class="cecoder-calendar-cell">12</span>
+                <span class="cecoder-calendar-cell">13</span>
+                <span class="cecoder-calendar-cell">14</span>
+                <span class="cecoder-calendar-cell">15</span>
+                <span class="cecoder-calendar-cell">16</span>
+                <span class="cecoder-calendar-cell">17</span>
+                <span class="cecoder-calendar-cell">18</span>
+                <span class="cecoder-calendar-cell">19</span>
+                <span class="cecoder-calendar-cell">20</span>
+                <span class="cecoder-calendar-cell">21</span>
+                <span class="cecoder-calendar-cell">22</span>
+                <span class="cecoder-calendar-cell">23</span>
+                <span class="cecoder-calendar-cell">24</span>
+                <span class="cecoder-calendar-cell">25</span>
+                <span class="cecoder-calendar-cell">26</span>
+                <span class="cecoder-calendar-cell">27</span>
+                <span class="cecoder-calendar-cell cecoder-calendar-cell-today">28</span>
+                <span class="cecoder-calendar-cell">29</span>
+                <span class="cecoder-calendar-cell">30</span>
+                <span class="cecoder-calendar-cell">31</span>
+                <span class="cecoder-calendar-cell cecoder-calendar-cell-other">1</span>
+                <span class="cecoder-calendar-cell cecoder-calendar-cell-other">2</span>
+                <span class="cecoder-calendar-cell cecoder-calendar-cell-other">3</span>
+                <span class="cecoder-calendar-cell cecoder-calendar-cell-other">4</span>
+                <span class="cecoder-calendar-cell cecoder-calendar-cell-other">5</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+<script>
+/* ============================================================
+ * 源启 DatePicker 交互脚本（component-date-picker）
+ * 1) 点击触发框：展开/收起日历面板（display + 过渡动画，同步 aria-expanded）
+ * 2) 点击日期格：单日变体互斥选中（cecoder-calendar-cell-selected）+ 回显触发框 + 收起
+ * 3) 范围变体：第一击记开始、第二击记结束，回显 "开始 ~ 结束"（不做完整区间逻辑）
+ * 4) 跨月格（-other）与空格：忽略，不参与选中与回显
+ * 5) 月份导航按钮：切换面板月份标题（演示）
+ * 6) 点击面板外部：收起
+ * ============================================================ */
+(function () {
+  'use strict';
+
+  function $(sel, root) { return (root || document).querySelector(sel); }
+  function $$(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+
+  $$('.cecoder-date-picker').forEach(function (picker) {
+    var trigger = $('.cecoder-input-wrapper', picker);
+    var popup = $('.cecoder-date-picker-popup', picker);
+    var input = trigger ? $('.cecoder-input', trigger) : null;
+    if (!trigger || !popup || !input) return;
+    popup.classList.add('cecoder-panel-open'); // 初始展示面板保持展开态（静态演示可见）
+
+    var isRange = picker.getAttribute('data-variant') === 'range';
+    var range = { start: null, end: null };
+
+    function setOpen(open) {
+      trigger.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if (open) {
+        // 展开：先显示，再于下一帧加 open class 触发过渡
+        popup.style.display = 'block';
+        requestAnimationFrame(function () {
+          if (popup.isConnected) popup.classList.add('cecoder-panel-open');
+        });
+      } else {
+        // 收起：移除 open class 播放退场，200ms 过渡结束后隐藏
+        popup.classList.remove('cecoder-panel-open');
+        setTimeout(function () {
+          if (popup.isConnected && !popup.classList.contains('cecoder-panel-open')) {
+            popup.style.display = 'none';
+          }
+        }, 200);
+      }
+    }
+
+    // 1) 触发框点击：展开/收起
+    trigger.addEventListener('click', function (ev) {
+      ev.stopPropagation();
+      setOpen(!popup.classList.contains('cecoder-panel-open'));
+    });
+
+    // 6) 点击面板外部收起
+    document.addEventListener('click', function (ev) {
+      if (!picker.contains(ev.target) && popup.classList.contains('cecoder-panel-open')) setOpen(false);
+    });
+
+    // 5) 月份导航：标题加减一个月
+    $$('.cecoder-calendar-nav', picker).forEach(function (nav) {
+      nav.addEventListener('click', function () {
+        var back = nav.getAttribute('aria-label') === '上个月';
+        $$('.cecoder-calendar', picker).forEach(function (cal) {
+          var title = $('.cecoder-calendar-title', cal);
+          if (!title) return;
+          var m = title.textContent.match(/(\d{4})年(\d{1,2})月/);
+          if (!m) return;
+          var y = +m[1], mo = +m[2] + (back ? -1 : 1);
+          if (mo < 1) { mo = 12; y -= 1; }
+          if (mo > 12) { mo = 1; y += 1; }
+          title.textContent = y + '年' + mo + '月';
+        });
+      });
+    });
+
+    // 2) 3) 4) 日期格点击
+    $$('.cecoder-calendar-cell', picker).forEach(function (cell) {
+      if (cell.classList.contains('cecoder-calendar-cell-empty')) return;
+      cell.addEventListener('click', function (ev) {
+        ev.stopPropagation();
+        // 4) 跨月格忽略
+        if (cell.classList.contains('cecoder-calendar-cell-other')) return;
+        var day = parseInt(cell.textContent, 10);
+        if (isNaN(day)) return;
+        var cal = cell.closest('.cecoder-calendar');
+        var title = cal ? $('.cecoder-calendar-title', cal) : null;
+        var m = title ? title.textContent.match(/(\d{4})年(\d{1,2})月/) : null;
+        var date = (m ? +m[1] : 2026) + '/' + pad2(m ? +m[2] : 8) + '/' + pad2(day);
+
+        if (isRange) {
+          // 3) 简单起止：无开始或已有起止则记开始，否则记结束
+          if (!range.start || (range.start && range.end)) { range.start = date; range.end = null; }
+          else { range.end = date; }
+          input.value = range.end ? range.start + ' ~ ' + range.end : range.start;
+          return;
+        }
+
+        // 2) 单日互斥选中 + 回显 + 收起
+        $$('.cecoder-calendar-cell', picker).forEach(function (c) {
+          c.classList.remove('cecoder-calendar-cell-selected');
+        });
+        cell.classList.add('cecoder-calendar-cell-selected');
+        input.value = date;
+        setOpen(false);
+      });
+    });
+  });
+})();
+</script>
+    <!-- @copyable-end -->
+    </main>
+  </div>
+<script src="preview-copy.js"></script>
+</body>
+</html>

@@ -1,0 +1,83 @@
+{
+ "do_not_edit": true,
+ "generated_by": "scripts/gen-geometry.py",
+ "sources": [],
+ "slug": "slider",
+ "rules": [
+  {
+   "origin": "preview:inline-style",
+   "selector": "(各演示实例的 style=\"\"，按出现次数排序)",
+   "observed_inline": {
+    "border-radius": [
+     [
+      "2px",
+      8
+     ],
+     [
+      "50%",
+      5
+     ]
+    ],
+    "font-size": [
+     [
+      "var(--font-size-body-1)",
+      6
+     ]
+    ],
+    "height": [
+     [
+      "4px",
+      8
+     ],
+     [
+      "12px",
+      5
+     ],
+     [
+      "6px",
+      5
+     ],
+     [
+      "24px",
+      4
+     ]
+    ],
+    "line-height": [
+     [
+      "16px",
+      5
+     ]
+    ],
+    "padding": [
+     [
+      "0 4px",
+      5
+     ]
+    ],
+    "width": [
+     [
+      "12px",
+      5
+     ],
+     [
+      "1px",
+      5
+     ],
+     [
+      "320px",
+      4
+     ],
+     [
+      "50%",
+      2
+     ],
+     [
+      "60%",
+      2
+     ]
+    ]
+   },
+   "geometry": {}
+  }
+ ]
+}

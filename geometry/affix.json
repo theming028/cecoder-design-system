@@ -1,0 +1,86 @@
+{
+ "do_not_edit": true,
+ "generated_by": "scripts/gen-geometry.py",
+ "sources": [
+  "preview/component-affix.html"
+ ],
+ "slug": "affix",
+ "rules": [
+  {
+   "origin": "preview/component-affix.html",
+   "selector": ".cecoder-affix-scroll",
+   "local_vars": null,
+   "geometry": {
+    "height": {
+     "raw": "260px",
+     "computed": "260px"
+    },
+    "border": {
+     "raw": "1px solid var(--color-border-2)",
+     "computed": "1px solid rgb(229, 229, 229)"
+    },
+    "border-radius": {
+     "raw": "var(--border-radius-medium)",
+     "computed": "4px"
+    }
+   }
+  },
+  {
+   "origin": "preview/component-affix.html",
+   "selector": ".cecoder-affix",
+   "local_vars": null,
+   "geometry": {
+    "top": {
+     "raw": "0",
+     "computed": "0"
+    },
+    "gap": {
+     "raw": "16px",
+     "computed": "16px"
+    },
+    "padding": {
+     "raw": "8px 16px",
+     "computed": "8px 16px"
+    },
+    "box-shadow": {
+     "raw": "inset 0 -1px 0 var(--color-border-1, #eaedf1)",
+     "computed": "inset 0 -1px 0 rgb(242, 242, 242)"
+    },
+    "font-size": {
+     "raw": "var(--font-size-body-3)",
+     "computed": "14px"
+    }
+   }
+  },
+  {
+   "origin": "preview/component-affix.html",
+   "selector": ".cecoder-affix-static",
+   "local_vars": null,
+   "geometry": {
+    "box-shadow": {
+     "raw": "none",
+     "computed": "none"
+    }
+   }
+  },
+  {
+   "origin": "preview/component-affix.html",
+   "selector": ".cecoder-affix-content",
+   "local_vars": null,
+   "geometry": {
+    "padding": {
+     "raw": "16px",
+     "computed": "16px"
+    },
+    "font-size": {
+     "raw": "var(--font-size-body-3)",
+     "computed": "14px"
+    },
+    "line-height": {
+     "raw": "1.9",
+     "computed": "1.9"
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>Icon 图标</title>
+  <link rel="stylesheet" href="preview-scaffold.css">
+  <link rel="stylesheet" href="../colors_and_type.css">
+  <link rel="stylesheet" href="../components.css">
+</head>
+<body>
+  <div class="pv-layout">
+    <aside class="pv-sidebar">
+      <div class="pv-nav">
+        <div class="pv-menu-group">入口</div>
+        <a href="../home.html">首页</a>
+        <a href="../docs/GETTING-STARTED.html">使用说明书</a>
+        <div class="pv-menu-group">组件</div>
+        <a href="../index.html#general" class="active">通用</a>
+        <a href="../index.html#layout">布局</a>
+        <a href="../index.html#navigation">导航</a>
+        <a href="../index.html#data-entry">数据录入</a>
+        <a href="../index.html#data-display">数据展示</a>
+        <a href="../index.html#feedback">反馈</a>
+        <a href="../index.html#other">其他</a>
+        <div class="pv-menu-group">资源</div>
+        <a href="../index.html#uikits">页面样板</a>
+        <a href="../index.html#docs">规范文档</a>
+      </div>
+    </aside>
+    <main class="pv-content">
+  <a class="pv-back" href="../index.html#general">← 返回组件库</a>
+  <div class="pv-header">
+    <h1>Icon 图标</h1>
+    <p>源启图标体系：方向性 / 提示建议性 / 编辑类 / 数据类四类图标，含 loading 旋转与 12/16/24/32px 尺寸对照。SVG 均使用 stroke="currentColor" 随父级取色。</p>
+  </div>
+
+  <!-- ============ 变体：方向性图标 ============ -->
+  <!-- @copyable-start -->
+  <div class="pv-section">
+    <div class="pv-section__title">Directional 方向性图标</div>
+    <div class="pv-section__sub">用于表示方向、翻页、展开收起，多用于导航与操作引导。</div>
+    <div class="row" style="gap:12px;">
+      <div class="cecoder-icon-item" data-component="icon" data-variant="directional" data-state="default" style="display:flex; flex-direction:column; align-items:center; gap:6px; width:84px; padding:12px 8px; border:1px solid var(--color-border-1); border-radius:var(--border-radius-medium); color:var(--color-text-2);">
+        <svg class="cecoder-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 13V3M4 7l4-4 4 4"/></svg>
+        <span style="font-size:var(--font-size-body-1); color:var(--color-text-3);">上</span>
+      </div>
+      <div class="cecoder-icon-item" data-component="icon" data-variant="directional" data-state="default" style="display:flex; flex-direction:column; align-items:center; gap:6px; width:84px; padding:12px 8px; border:1px solid var(--color-border-1); border-radius:var(--border-radius-medium); color:var(--color-text-2);">
+        <svg class="cecoder-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3v10M4 9l4 4 4-4"/></svg>
+        <span style="font-size:var(--font-size-body-1); color:var(--color-text-3);">下</span>
+      </div>
+      <div class="cecoder-icon-item" data-component="icon" data-variant="directional" data-state="default" style="display:flex; flex-direction:column; align-items:center; gap:6px; width:84px; padding:12px 8px; border:1px solid var(--color-border-1); border-radius:var(--border-radius-medium); color:var(--color-text-2);">
+        <svg class="cecoder-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M13 8H3M7 4l-4 4 4 4"/></svg>
+        <span style="font-size:var(--font-size-body-1); color:var(--color-text-3);">左</span>
+      </div>
+      <div class="cecoder-icon-item" data-component="icon" data-variant="directional" data-state="default" style="display:flex; flex-direction:column; align-items:center; gap:6px; width:84px; padding:12px 8px; border:1px solid var(--color-border-1); border-radius:var(--border-radius-medium); color:var(--color-text-2);">
+        <svg class="cecoder-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+        <span style="font-size:var(--font-size-body-1); color:var(--color-text-3);">右</span>
+      </div>
+      <div class="cecoder-icon-item" data-component="icon" data-variant="directional" data-state="default" style="display:flex; flex-direction:column; align-items:center; gap:6px; width:84px; padding:12px 8px; border:1px solid var(--color-border-1); border-radius:var(--border-radius-medium); color:var(--color-text-2);">
+        <svg class="cecoder-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10l4-4 4 4"/></svg>
+        <span style="font-size:var(--font-size-body-1); color:var(--color-text-3);">向上翻页</span>
+      </div>
+      <div class="cecoder-icon-item" data-component="icon" data-variant="directional" data-state="default" style="display:flex; flex-direction:column; align-items:center; gap:6px; width:84px; padding:12px 8px; border:1px solid var(--color-border-1); border-radius:var(--border-radius-medium); color:var(--color-text-2);">
+        <svg class="cecoder-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6l4 4 4-4"/></svg>
+        <span style="font-size:var(--font-size-body-1); color:var(--color-text-3);">向下翻页</span>
+      </div>
+      <div class="cecoder-icon-item" data-component="icon" data-variant="directional" data-state="default" style="display:flex; flex-direction:column; align-items:center; gap:6px; width:84px; padding:12px 8px; border:1px solid var(--color-border-1); border-radius:var(--border-radius-medium); color:var(--color-text-2);">
+        <svg class="cecoder-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 4l-4 4 4 4"/></svg>
+        <span style="font-size:var(--font-size-body-1); color:var(--color-text-3);">向左翻页</span>
+      </div>
+      <div class="cecoder-icon-item" data-component="icon" data-variant="directional" data-state="default" style="display:flex; flex-direction:column; align-items:center; gap:6px; width:84px; padding:12px 8px; border:1px solid var(--color-border-1); border-radius:var(--border-radius-medium); color:var(--color-text-2);">
+        <svg class="cecoder-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4l4 4-4 4"/></svg>
+        <span style="font-size:var(--font-size-body-1); color:var(--color-text-3);">向右翻页</span>
+      </div>
+      <div class="cecoder-icon-item" data-component="icon" data-variant="directional" data-state="default" style="display:flex; flex-direction:column; align-items:center; gap:6px; width:84px; padding:12px 8px; border:1px solid var(--color-border-1); border-radius:var(--border-radius-medium); color:var(--color-text-2);">
+        <svg class="cecoder-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="3.5" cy="8" r="1"/><circle cx="8" cy="8" r="1"/><circle cx="12.5" cy="8" r="1"/></svg>
+        <span style="font-size:var(--font-size-body-1); color:var(--color-text-3);">更多</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ 变体：提示建议性图标 ============ -->
+  <div class="pv-section">
+    <div class="pv-section__title">Suggestion 提示建议性图标</div>
+    <div class="pv-section__sub">用于状态反馈、结果提示、信息查询，通常搭配语义色使用。</div>
+    <div class="row" style="gap:12px;">
+      <div class="cecoder-icon-item" data-component="icon" data-variant="suggestion" data-state="default" style="display:flex; flex-direction:column; align-items:center; gap:6px; width:84px; padding:12px 8px; border:1px solid var(--color-border-1); border-radius:var(--border-radius-medium); color:var(--color-text-2);">
+        <svg class="cecoder-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="6"/><path d="M5.6 8.4l1.8 1.8 3.2-4.2"/></svg>
+        <span style="font-size:var(--font-size-body-1); color:var(--color-text-3);">对勾</span>
+      </div>
+      <div class="cecoder-icon-item" data-component="icon" data-variant="suggestion" data-state="default" style="display:flex; flex-direction:column; align-items:center; gap:6px; width:84px; padding:12px 8px; border:1px solid var(--color-border-1); border-radius:var(--border-radius-medium); color:var(--color-text-2);">
+        <svg class="cecoder-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="8" cy="8" r="6"/><path d="M5.6 5.6l4.8 4.8M10.4 5.6l-4.8 4.8"/></svg>
+        <span style="font-size:var(--font-size-body-1); color:var(--color-text-3);">关闭</span>
+      </div>
+      <div class="cecoder-icon-item" data-component="icon" data-variant="suggestion" data-state="default" style="display:flex; flex-direction:column; align-items:center; gap:6px; width:84px; padding:12px 8px; border:1px solid var(--color-border-1); border-radius:var(--border-radius-medium); color:var(--color-text-2);">
+        <svg class="cecoder-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="8" cy="8" r="6"/><path d="M8 7.2V11"/><path d="M8 4.9v.1"/></svg>
+        <span style="font-size:var(--font-size-body-1); color:var(--color-text-3);">信息</span>
+      </div>
+      <div class="cecoder-icon-item" data-component="icon" data-variant="suggestion" data-state="default" style="display:flex; flex-direction:column; align-items:center; gap:6px; width:84px; padding:12px 8px; border:1px solid var(--color-border-1); border-radius:var(--border-radius-medium); color:var(--color-text-2);">
+        <svg class="cecoder-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="8" cy="8" r="6"/><path d="M6.4 6.6a1.7 1.7 0 113 1.1c-.8.8-1.6 1-1.6 2.2"/><path d="M8 12.3v.1"/></svg>
+        <span style="font-size:var(--font-size-body-1); color:var(--color-text-3);">问号</span>
+      </div>
+      <div class="cecoder-icon-item" data-component="icon" data-variant="suggestion" data-state="default" style="display:flex; flex-direction:column; align-items:center; gap:6px; width:84px; padding:12px 8px; border:1px solid var(--color-border-1); border-radius:var(--border-radius-medium); color:var(--color-text-2);">
+        <svg class="cecoder-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2.8l1.7 3.4 3.8.6-2.8 2.7.7 3.8-3.4-1.8-3.4 1.8.7-3.8-2.8-2.7 3.8-.6L8 2.8z"/></svg>
+        <span style="font-size:var(--font-size-body-1); color:var(--color-text-3);">警告</span>
+      </div>
+      <div class="cecoder-icon-item" data-component="icon" data-variant="suggestion" data-state="default" style="display:flex; flex-direction:column; align-items:center; gap:6px; width:84px; padding:12px 8px; border:1px solid var(--color-border-1); border-radius:var(--border-radius-medium); color:var(--color-text-2);">
+        <svg class="cecoder-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="7" cy="7" r="4.5"/><path d="M10.4 10.4L14 14"/></svg>
+        <span style="font-size:var(--font-size-body-1); color:var(--color-text-3);">搜索</span>
+      </div>
+      <div class="cecoder-icon-item" data-component="icon" data-variant="suggestion" data-state="default" style="display:flex; flex-direction:column; align-items:center; gap:6px; width:84px; padding:12px 8px; border:1px solid var(--color-border-1); border-radius:var(--border-radius-medium); color:var(--color-text-2);">
+        <svg class="cecoder-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 11.5V7.5a3.5 3.5 0 017 0v4"/><path d="M4.5 11.5h7"/><path d="M6.6 11.5a1.4 1.4 0 002.8 0"/></svg>
+        <span style="font-size:var(--font-size-body-1); color:var(--color-text-3);">通知</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ 变体：编辑类图标 ============ -->
+  <div class="pv-section">
+    <div class="pv-section__title">Editing 编辑类图标</div>
+    <div class="pv-section__sub">用于内容编辑、增删改操作与文件处理。</div>
+    <div class="row" style="gap:12px;">
+      <div class="cecoder-icon-item" data-component="icon" data-variant="editing" data-state="default" style="display:flex; flex-direction:column; align-items:center; gap:6px; width:84px; padding:12px 8px; border:1px solid var(--color-border-1); border-radius:var(--border-radius-medium); color:var(--color-text-2);">
+        <svg class="cecoder-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10.6 3.4l2 2L5.5 12.5 3 13l.5-2.5 7.1-7.1z"/><path d="M9.5 4.5l2 2"/></svg>
+        <span style="font-size:var(--font-size-body-1); color:var(--color-text-3);">编辑</span>
+      </div>
+      <div class="cecoder-icon-item" data-component="icon" data-variant="editing" data-state="default" style="display:flex; flex-direction:column; align-items:center; gap:6px; width:84px; padding:12px 8px; border:1px solid var(--color-border-1); border-radius:var(--border-radius-medium); color:var(--color-text-2);">
+        <svg class="cecoder-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="6.2" y="6.2" width="6.8" height="6.8" rx="1"/><path d="M4.4 9.6V4.4a1 1 0 011-1h5.2"/></svg>
+        <span style="font-size:var(--font-size-body-1); color:var(--color-text-3);">复制</span>
+      </div>
+      <div class="cecoder-icon-item" data-component="icon" data-variant="editing" data-state="default" style="display:flex; flex-direction:column; align-items:center; gap:6px; width:84px; padding:12px 8px; border:1px solid var(--color-border-1); border-radius:var(--border-radius-medium); color:var(--color-text-2);">
+        <svg class="cecoder-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4.5h10"/><path d="M6.5 4.5V3.2a1 1 0 011-1h1a1 1 0 011 1v1.3"/><path d="M4.6 4.5l.6 8a1.5 1.5 0 001.5 1.4h2.6a1.5 1.5 0 001.5-1.4l.6-8"/></svg>
+        <span style="font-size:var(--font-size-body-1); color:var(--color-text-3);">删除</span>
+      </div>
+      <div class="cecoder-icon-item" data-component="icon" data-variant="editing" data-state="default" style="display:flex; flex-direction:column; align-items:center; gap:6px; width:84px; padding:12px 8px; border:1px solid var(--color-border-1); border-radius:var(--border-radius-medium); color:var(--color-text-2);">
+        <svg class="cecoder-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M8 3.2v9.6M3.2 8h9.6"/></svg>
+        <span style="font-size:var(--font-size-body-1); color:var(--color-text-3);">加号</span>
+      </div>
+      <div class="cecoder-icon-item" data-component="icon" data-variant="editing" data-state="default" style="display:flex; flex-direction:column; align-items:center; gap:6px; width:84px; padding:12px 8px; border:1px solid var(--color-border-1); border-radius:var(--border-radius-medium); color:var(--color-text-2);">
+        <svg class="cecoder-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M3.2 8h9.6"/></svg>
+        <span style="font-size:var(--font-size-body-1); color:var(--color-text-3);">减号</span>
+      </div>
+      <div class="cecoder-icon-item" data-component="icon" data-variant="editing" data-state="default" style="display:flex; flex-direction:column; align-items:center; gap:6px; width:84px; padding:12px 8px; border:1px solid var(--color-border-1); border-radius:var(--border-radius-medium); color:var(--color-text-2);">
+        <svg class="cecoder-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2.6v7.4M5.2 7l2.8 2.8L10.8 7M3.4 13.4h9.2"/></svg>
+        <span style="font-size:var(--font-size-body-1); color:var(--color-text-3);">下载</span>
+      </div>
+      <div class="cecoder-icon-item" data-component="icon" data-variant="editing" data-state="default" style="display:flex; flex-direction:column; align-items:center; gap:6px; width:84px; padding:12px 8px; border:1px solid var(--color-border-1); border-radius:var(--border-radius-medium); color:var(--color-text-2);">
+        <svg class="cecoder-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 10.8V3.4M5.2 6.2L8 3.4l2.8 2.8M3.4 13.4h9.2"/></svg>
+        <span style="font-size:var(--font-size-body-1); color:var(--color-text-3);">上传</span>
+      </div>
+      <div class="cecoder-icon-item" data-component="icon" data-variant="editing" data-state="default" style="display:flex; flex-direction:column; align-items:center; gap:6px; width:84px; padding:12px 8px; border:1px solid var(--color-border-1); border-radius:var(--border-radius-medium); color:var(--color-text-2);">
+        <svg class="cecoder-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M2.6 4.8h4.6M9.6 4.8h3.8M2.6 11.2h3.8M8.8 11.2h4.6"/><circle cx="8.2" cy="4.8" r="1.5"/><circle cx="7.2" cy="11.2" r="1.5"/></svg>
+        <span style="font-size:var(--font-size-body-1); color:var(--color-text-3);">设置</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ 变体：数据类图标 ============ -->
+  <div class="pv-section">
+    <div class="pv-section__title">Data 数据类图标</div>
+    <div class="pv-section__sub">用于数据展示、图表、列表与存储场景。</div>
+    <div class="row" style="gap:12px;">
+      <div class="cecoder-icon-item" data-component="icon" data-variant="data" data-state="default" style="display:flex; flex-direction:column; align-items:center; gap:6px; width:84px; padding:12px 8px; border:1px solid var(--color-border-1); border-radius:var(--border-radius-medium); color:var(--color-text-2);">
+        <svg class="cecoder-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M3.4 13.6V9M8 13.6V4M12.6 13.6V6.8"/><path d="M2 13.6h12"/></svg>
+        <span style="font-size:var(--font-size-body-1); color:var(--color-text-3);">柱状图</span>
+      </div>
+      <div class="cecoder-icon-item" data-component="icon" data-variant="data" data-state="default" style="display:flex; flex-direction:column; align-items:center; gap:6px; width:84px; padding:12px 8px; border:1px solid var(--color-border-1); border-radius:var(--border-radius-medium); color:var(--color-text-2);">
+        <svg class="cecoder-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="6"/><path d="M8 8l5.4-3.4A6 6 0 008 2v6z"/></svg>
+        <span style="font-size:var(--font-size-body-1); color:var(--color-text-3);">饼图</span>
+      </div>
+      <div class="cecoder-icon-item" data-component="icon" data-variant="data" data-state="default" style="display:flex; flex-direction:column; align-items:center; gap:6px; width:84px; padding:12px 8px; border:1px solid var(--color-border-1); border-radius:var(--border-radius-medium); color:var(--color-text-2);">
+        <svg class="cecoder-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2.6 11.8l3.4-3.4 2.8 2.2L13.4 4.6"/><circle cx="6" cy="8.4" r=".9"/><circle cx="9.4" cy="10.6" r=".9"/></svg>
+        <span style="font-size:var(--font-size-body-1); color:var(--color-text-3);">折线图</span>
+      </div>
+      <div class="cecoder-icon-item" data-component="icon" data-variant="data" data-state="default" style="display:flex; flex-direction:column; align-items:center; gap:6px; width:84px; padding:12px 8px; border:1px solid var(--color-border-1); border-radius:var(--border-radius-medium); color:var(--color-text-2);">
+        <svg class="cecoder-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3.6" width="10" height="8.8" rx="1"/><path d="M3 6.8h10M6.6 6.8v5.6"/></svg>
+        <span style="font-size:var(--font-size-body-1); color:var(--color-text-3);">表格</span>
+      </div>
+      <div class="cecoder-icon-item" data-component="icon" data-variant="data" data-state="default" style="display:flex; flex-direction:column; align-items:center; gap:6px; width:84px; padding:12px 8px; border:1px solid var(--color-border-1); border-radius:var(--border-radius-medium); color:var(--color-text-2);">
+        <svg class="cecoder-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="8" cy="4.6" rx="5" ry="1.9"/><path d="M3 4.6v6.8c0 1 2.2 1.9 5 1.9s5-.9 5-1.9V4.6M3 8c0 1 2.2 1.9 5 1.9S13 9 13 8"/></svg>
+        <span style="font-size:var(--font-size-body-1); color:var(--color-text-3);">数据库</span>
+      </div>
+      <div class="cecoder-icon-item" data-component="icon" data-variant="data" data-state="default" style="display:flex; flex-direction:column; align-items:center; gap:6px; width:84px; padding:12px 8px; border:1px solid var(--color-border-1); border-radius:var(--border-radius-medium); color:var(--color-text-2);">
+        <svg class="cecoder-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="10" height="9.2" rx="1"/><path d="M5.5 2.6v2.8M10.5 2.6v2.8M3 7.2h10"/></svg>
+        <span style="font-size:var(--font-size-body-1); color:var(--color-text-3);">日历</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ 变体：Loading 加载中 ============ -->
+  <div class="pv-section">
+    <div class="pv-section__title">Loading 加载中</div>
+    <div class="pv-section__sub">class="cecoder-icon cecoder-icon-loading" 触发旋转：cecoder-icon-loading 挂载 components.css 的 cecoder-spin 动画（1s 线性无限旋转）。</div>
+    <div class="row align-center">
+      <div class="cecoder-icon-item" data-component="icon" data-variant="loading" data-state="loading" style="display:flex; flex-direction:column; align-items:center; gap:6px; width:84px; padding:12px 8px; border:1px solid var(--color-border-1); border-radius:var(--border-radius-medium); color:var(--color-primary-6);">
+        <svg class="cecoder-icon cecoder-icon-loading" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M8 2.6a5.4 5.4 0 015.4 5.4"/></svg>
+        <span style="font-size:var(--font-size-body-1); color:var(--color-text-3);">加载中</span>
+      </div>
+      <div class="cecoder-icon-item" data-component="icon" data-variant="loading" data-state="loading" style="display:flex; flex-direction:column; align-items:center; gap:6px; width:84px; padding:12px 8px; border:1px solid var(--color-border-1); border-radius:var(--border-radius-medium); color:var(--color-text-2);">
+        <svg class="cecoder-icon cecoder-icon-loading" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M8 2.6a5.4 5.4 0 015.4 5.4"/></svg>
+        <span style="font-size:var(--font-size-body-1); color:var(--color-text-3);">中性色</span>
+      </div>
+      <span style="font-size:var(--font-size-body-2); color:var(--color-text-3);">弧线缺口图标配合旋转动画，视觉上呈环形加载；颜色继承父级 currentColor。</span>
+    </div>
+  </div>
+
+  <!-- ============ 变体：尺寸对照 ============ -->
+  <div class="pv-section">
+    <div class="pv-section__title">Size 尺寸对照（12 / 16 / 24 / 32px）</div>
+    <div class="pv-section__sub">默认 16px；stroke-width 1.5 与 viewBox 0 0 16 16 保持不变，仅缩放 width/height。</div>
+    <div class="row align-center" style="gap:32px;">
+      <div class="cecoder-icon-item" data-component="icon" data-variant="size" data-state="default" style="display:flex; flex-direction:column; align-items:center; gap:6px; color:var(--color-text-2);">
+        <svg class="cecoder-icon" width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="7" cy="7" r="4.5"/><path d="M10.4 10.4L14 14"/></svg>
+        <span style="font-size:var(--font-size-body-1); color:var(--color-text-3);">12px</span>
+      </div>
+      <div class="cecoder-icon-item" data-component="icon" data-variant="size" data-state="default" style="display:flex; flex-direction:column; align-items:center; gap:6px; color:var(--color-text-2);">
+        <svg class="cecoder-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="7" cy="7" r="4.5"/><path d="M10.4 10.4L14 14"/></svg>
+        <span style="font-size:var(--font-size-body-1); color:var(--color-text-3);">16px</span>
+      </div>
+      <div class="cecoder-icon-item" data-component="icon" data-variant="size" data-state="default" style="display:flex; flex-direction:column; align-items:center; gap:6px; color:var(--color-text-2);">
+        <svg class="cecoder-icon" width="24" height="24" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="7" cy="7" r="4.5"/><path d="M10.4 10.4L14 14"/></svg>
+        <span style="font-size:var(--font-size-body-1); color:var(--color-text-3);">24px</span>
+      </div>
+      <div class="cecoder-icon-item" data-component="icon" data-variant="size" data-state="default" style="display:flex; flex-direction:column; align-items:center; gap:6px; color:var(--color-text-2);">
+        <svg class="cecoder-icon" width="32" height="32" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="7" cy="7" r="4.5"/><path d="M10.4 10.4L14 14"/></svg>
+        <span style="font-size:var(--font-size-body-1); color:var(--color-text-3);">32px</span>
+      </div>
+    </div>
+  </div>
+    <!-- @copyable-end -->
+    </main>
+  </div>
+<script src="preview-copy.js"></script>
+</body>
+</html>

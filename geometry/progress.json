@@ -1,0 +1,143 @@
+{
+ "do_not_edit": true,
+ "generated_by": "scripts/gen-geometry.py",
+ "sources": [
+  "components.css"
+ ],
+ "slug": "progress",
+ "rules": [
+  {
+   "origin": "components.css",
+   "selector": ".cecoder-progress-line",
+   "local_vars": null,
+   "geometry": {
+    "gap": {
+     "raw": "8px",
+     "computed": "8px"
+    }
+   }
+  },
+  {
+   "origin": "components.css",
+   "selector": ".cecoder-progress-inner",
+   "local_vars": null,
+   "geometry": {
+    "height": {
+     "raw": "8px",
+     "computed": "8px"
+    },
+    "border-radius": {
+     "raw": "var(--border-radius-medium)",
+     "computed": "4px"
+    }
+   }
+  },
+  {
+   "origin": "components.css",
+   "selector": ".cecoder-progress-bar",
+   "local_vars": null,
+   "geometry": {
+    "height": {
+     "raw": "100%",
+     "computed": "100%"
+    },
+    "border-radius": {
+     "raw": "var(--border-radius-medium)",
+     "computed": "4px"
+    }
+   }
+  },
+  {
+   "origin": "components.css",
+   "selector": ".cecoder-progress-bar::after",
+   "local_vars": null,
+   "geometry": {
+    "inset": {
+     "raw": "0",
+     "computed": "0"
+    }
+   }
+  },
+  {
+   "origin": "components.css",
+   "selector": ".cecoder-progress-buffer",
+   "local_vars": null,
+   "geometry": {
+    "inset": {
+     "raw": "0",
+     "computed": "0"
+    }
+   }
+  },
+  {
+   "origin": "components.css",
+   "selector": ".cecoder-progress-text",
+   "local_vars": null,
+   "geometry": {
+    "font-size": {
+     "raw": "var(--font-size-body-1)",
+     "computed": "12px"
+    },
+    "min-width": {
+     "raw": "36px",
+     "computed": "36px"
+    }
+   }
+  },
+  {
+   "origin": "preview:inline-style",
+   "selector": "(各演示实例的 style=\"\"，按出现次数排序)",
+   "observed_inline": {
+    "font-size": [
+     [
+      "14px",
+      2
+     ]
+    ],
+    "gap": [
+     [
+      "16px",
+      1
+     ],
+     [
+      "32px",
+      1
+     ]
+    ],
+    "height": [
+     [
+      "80px",
+      3
+     ]
+    ],
+    "width": [
+     [
+      "80px",
+      3
+     ],
+     [
+      "45%",
+      1
+     ],
+     [
+      "100%",
+      1
+     ],
+     [
+      "60%",
+      1
+     ],
+     [
+      "80%",
+      1
+     ],
+     [
+      "35%",
+      1
+     ]
+    ]
+   },
+   "geometry": {}
+  }
+ ]
+}

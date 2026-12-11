@@ -1,0 +1,77 @@
+{
+  "component": "Card",
+  "aliases": [
+    "卡片",
+    "区块容器",
+    "面板",
+    "信息组"
+  ],
+  "purpose": "把相关信息与操作收进一个带边界的容器，形成可独立阅读与操作的信息单元。",
+  "use_when": [
+    "把标题、内容与操作组成一个信息单元",
+    "仪表盘中并列展示多个指标区块",
+    "列表项需要承载结构化信息与操作",
+    "内容需要与页面其他部分视觉区隔"
+  ],
+  "do_not_use_when": [
+    {
+      "condition": "只是简单分栏布局",
+      "instead": "Grid 的 Row/Col"
+    },
+    {
+      "condition": "内容需要通过标签切换",
+      "instead": "Tabs 承载多面板"
+    },
+    {
+      "condition": "需要一次性的次级任务流程",
+      "instead": "Drawer 或 Modal"
+    },
+    {
+      "condition": "需要展示键值对详情",
+      "instead": "Descriptions"
+    }
+  ],
+  "states": [
+    "default",
+    "hover",
+    "loading"
+  ],
+  "variants": {
+    "hierarchy": [
+      "基础卡片",
+      "图文卡片",
+      "悬浮卡片",
+      "加载卡片",
+      "操作区卡片",
+      "无边框卡片"
+    ]
+  },
+  "rules": [
+    "同层级卡片的标题字号、内边距、圆角必须一致",
+    "卡内主操作不超过一个，其余收进更多菜单",
+    "加载态用骨架而非转圈，避免布局跳动",
+    "卡片不嵌套超过两层"
+  ],
+  "pairs_with": [
+    "Grid: 多卡按栅格排布，同行等高",
+    "Statistic: 指标卡内展示关键数值",
+    "Button: 卡头右侧次级操作",
+    "Empty: 卡内无数据时展示空态",
+    "Table: 表格作为卡片主体"
+  ],
+  "decision_priority": [
+    "若只是布局分区 → Grid 优先于 Card",
+    "若需切换内容 → Tabs + Card 优先于堆叠多卡",
+    "若为次级任务 → Drawer 优先于新开卡片"
+  ],
+  "anti_patterns": [
+    "卡片套卡片套卡片，边框线层层堆叠",
+    "同行卡片高度参差",
+    "加载用转圈导致内容加载后布局跳动",
+    "每张卡都放一个 primary 按钮，主次全失"
+  ],
+  "lint": {
+    "max_primary_per_card": 1,
+    "max_nest_depth": 2
+  }
+}

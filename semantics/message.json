@@ -1,0 +1,71 @@
+{
+  "component": "Message",
+  "aliases": [
+    "轻提示",
+    "toast",
+    "操作反馈"
+  ],
+  "purpose": "以轻量浮层短暂展示操作结果，自动消失，不打断用户当前流程。",
+  "use_when": [
+    "操作成功后的简短确认",
+    "操作失败的轻量提示",
+    "复制成功等即时反馈",
+    "无需用户处理的临时状态告知"
+  ],
+  "do_not_use_when": [
+    {
+      "condition": "需要在页面内长期保留的说明",
+      "instead": "Alert"
+    },
+    {
+      "condition": "需要用户处理的通知内容",
+      "instead": "Notification"
+    },
+    {
+      "condition": "必须让用户确认才能继续的提示",
+      "instead": "Modal"
+    },
+    {
+      "condition": "字段级校验错误",
+      "instead": "Form 的字段错误提示"
+    }
+  ],
+  "states": [
+    "default",
+    "hover",
+    "focus"
+  ],
+  "variants": {
+    "hierarchy": [
+      "info",
+      "success",
+      "error",
+      "warning",
+      "loading",
+      "normal"
+    ]
+  },
+  "rules": [
+    "展示时长 3 秒左右，hover 时可暂停消失",
+    "同一时刻最多同时展示 3 条",
+    "文案控制在一行，不超过 20 字",
+    "错误提示必须说明失败原因，不只写\"操作失败\""
+  ],
+  "pairs_with": [
+    "Button: 操作完成后触发",
+    "Form: 提交成功或失败反馈",
+    "Table: 批量操作结果反馈",
+    "Alert: 需要长期保留时改用 Alert"
+  ],
+  "decision_priority": [
+    "若需长期保留 → Alert 优先",
+    "若需用户处理 → Notification 优先",
+    "若需确认拦截 → Modal 优先"
+  ],
+  "anti_patterns": [
+    "重要错误只用 3 秒 toast 提示，用户没看到就消失",
+    "同时弹出七八条 toast 堆满屏幕",
+    "文案只写\"操作失败\"不说原因",
+    "把需要用户决策的内容做成 toast"
+  ]
+}

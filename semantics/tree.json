@@ -1,0 +1,74 @@
+{
+  "component": "Tree",
+  "aliases": [
+    "树形目录",
+    "文件树",
+    "组织架构树"
+  ],
+  "purpose": "展示层级数据并支持逐级展开、选择、勾选与拖拽排序，让用户直接操作树结构。",
+  "use_when": [
+    "文件目录、组织架构等层级数据浏览",
+    "需要在树上勾选多个节点",
+    "需要拖拽调整层级或顺序",
+    "层级较深且需要常驻可见"
+  ],
+  "do_not_use_when": [
+    {
+      "condition": "只需在下拉浮层中选择节点",
+      "instead": "TreeSelect"
+    },
+    {
+      "condition": "需要选择完整路径",
+      "instead": "Cascader"
+    },
+    {
+      "condition": "数据是扁平列表",
+      "instead": "List 或 Table"
+    },
+    {
+      "condition": "层级较浅且条目少",
+      "instead": "Collapse 分组"
+    }
+  ],
+  "states": [
+    "default",
+    "hover",
+    "selected",
+    "checked",
+    "disabled",
+    "expanded"
+  ],
+  "variants": {
+    "hierarchy": [
+      "default",
+      "checkable",
+      "line",
+      "draggable",
+      "virtualized"
+    ]
+  },
+  "rules": [
+    "父子勾选联动规则必须明确并在界面说明",
+    "层级超过 4 层必须支持搜索定位",
+    "展开状态需在刷新后保留",
+    "节点数量很大时必须启用虚拟滚动"
+  ],
+  "pairs_with": [
+    "TreeSelect: 需要收进下拉时改用",
+    "Checkbox: 勾选态视觉与复选一致",
+    "Icon: 展开箭头与节点类型图标",
+    "Empty: 空树展示空态",
+    "Input: 树内搜索框定位节点"
+  ],
+  "decision_priority": [
+    "若需下拉收纳 → TreeSelect 优先",
+    "若需完整路径 → Cascader 优先",
+    "若层级浅 → Collapse 优先于 Tree"
+  ],
+  "anti_patterns": [
+    "父子联动规则不说明，勾选结果出乎意料",
+    "深层节点无搜索，用户层层展开寻找",
+    "展开状态刷新后丢失，每次都回到折叠",
+    "节点上千条不虚拟滚动，页面卡死"
+  ]
+}

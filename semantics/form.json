@@ -1,0 +1,82 @@
+{
+  "component": "Form",
+  "aliases": [
+    "表单",
+    "新建弹窗内容",
+    "编辑页",
+    "字段校验"
+  ],
+  "purpose": "组织一组字段的布局、校验与提交，把散落的输入控件收敛成一次结构化数据提交。",
+  "use_when": [
+    "需要收集多个字段并统一提交",
+    "字段之间存在联动或依赖校验",
+    "需要统一的标签对齐与错误提示位置",
+    "新建、编辑类页面或弹层"
+  ],
+  "do_not_use_when": [
+    {
+      "condition": "只收集单个字段",
+      "instead": "Input 配合 Button 直接提交"
+    },
+    {
+      "condition": "需要筛选而非提交数据",
+      "instead": "筛选栏结构配合 Select/Date-picker"
+    },
+    {
+      "condition": "需要分步骤填写",
+      "instead": "Steps 组合多个 Form"
+    },
+    {
+      "condition": "只是展示只读信息",
+      "instead": "Descriptions"
+    }
+  ],
+  "states": [
+    "default",
+    "error",
+    "disabled"
+  ],
+  "variants": {
+    "hierarchy": [
+      "horizontal",
+      "vertical",
+      "inline",
+      "disabled"
+    ],
+    "size": [
+      "mini",
+      "small",
+      "medium",
+      "large"
+    ]
+  },
+  "rules": [
+    "每个字段必须有 label，必填项加必填标记",
+    "错误提示挂在字段下方，不集中堆在顶部",
+    "提交失败后焦点跳到第一个错误字段",
+    "提交按钮在提交中必须进入 loading 并禁止重复提交",
+    "同一表单内 label 宽度与对齐方式统一"
+  ],
+  "pairs_with": [
+    "Input: 作为字段控件挂载在 FormItem 下",
+    "Button: 底部提交与取消，右侧对齐",
+    "Alert: 表单级错误在顶部汇总",
+    "Steps: 分步表单的每一阶段",
+    "Modal: 弹窗内表单需限制高度并可滚动"
+  ],
+  "decision_priority": [
+    "若非提交语义 → 筛选栏结构优先于 Form",
+    "若字段互相独立且只有一个 → 裸控件优先",
+    "若字段超过 15 个 → 分组或分步优先于单页长表单"
+  ],
+  "anti_patterns": [
+    "错误只标红不给文案，用户不知错在哪",
+    "提交中按钮仍可点击，产生重复数据",
+    "label 与 placeholder 混用，输入后失去字段含义",
+    "表单校验通过但后端报错时无字段级定位"
+  ],
+  "lint": {
+    "require_label_per_field": true,
+    "forbid_submit_without_loading": true
+  }
+}
