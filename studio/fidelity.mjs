@@ -4,7 +4,8 @@ const api=JSON.parse(readFileSync(new URL('nova-api.json',import.meta.url),'utf8
 const nova=new Set(Object.values(api.modules).flat())
 const present=x=>typeof x==='string'&&x.trim().length>0
 const finite=x=>typeof x==='number'&&Number.isFinite(x)
-export function verifyFidelity(doc={}){
+const contract=JSON.parse(readFileSync(new URL('../router.json',import.meta.url),'utf8')).designContract
+export function verifyFidelity(doc={},strict=false){
  const errors=[]
  if(!['html-renovation','mastergo-to-html'].includes(doc?.route))errors.push('未知保真路线')
  const index=(list,label)=>{
@@ -19,7 +20,17 @@ export function verifyFidelity(doc={}){
   for(const id of t.keys())if(!s.has(id))errors.push(`${label} 多出 ${id}`)
   return s.size
  }
- const counts={components:pair(doc?.source?.components,doc?.target?.components,'组件',(_,b,id)=>{
+ const checkRoles=strict===true||doc?.contractVersion!==undefined
+ if(checkRoles&&doc?.contractVersion!==contract.version)errors.push('缺少或不支持的 contractVersion')
+ const counts={components:pair(doc?.source?.components,doc?.target?.components,'组件',(a,b,id)=>{
+  if(checkRoles){
+   const role=a.designRole
+   if(!present(a.basis)||!present(b.bindingRef))errors.push(`${id} 缺角色依据或绑定证据`)
+   if(role==='extension'){
+    if(!present(a.expectedExport)||!nova.has(a.expectedExport)||!present(a.reviewRef)||!Array.isArray(b.exports)||!b.exports.includes(a.expectedExport))errors.push(`${id} 扩展角色缺批准依据或导出不符`)
+   }else if(!present(role)||!Object.hasOwn(contract.roles,role))errors.push(`${id} 未决设计角色`)
+   else if(!Array.isArray(b.exports)||!b.exports.includes(contract.roles[role][0]))errors.push(`${id} ${role} 应复用 ${contract.roles[role][0]}`)
+  }
   if(!['direct','wrap','compose'].includes(b.implementation)||!Array.isArray(b.exports)||!b.exports.length||!b.exports.every(n=>nova.has(n))||!present(b.proof))errors.push(`${id} 缺真实 Nova 对账`)
  }), views:pair(doc?.source?.views,doc?.target?.views,'视口与状态',(a,b,id)=>{
   for(const field of ['width','height','dpr','scrollX','scrollY'])if(!finite(a[field])||(['width','height','dpr'].includes(field)&&a[field]<=0)||a[field]!==b[field])errors.push(`${id} ${field} 不一致`)
@@ -49,6 +60,6 @@ export function captureFidelityView({id,styleKeys}){
  return {id,width:innerWidth,height:innerHeight,dpr:devicePixelRatio,scrollX,scrollY,anchors};
 }
 if(process.argv[1]&&pathToFileURL(process.argv[1]).href===import.meta.url){
- try{const report=verifyFidelity(JSON.parse(readFileSync(process.argv[2],'utf8')));console.log(JSON.stringify(report,null,2));if(report.errors.length)process.exitCode=2}
+ try{const report=verifyFidelity(JSON.parse(readFileSync(process.argv[2],'utf8')),process.argv.includes('--strict'));console.log(JSON.stringify(report,null,2));if(report.errors.length)process.exitCode=2}
  catch(e){console.error(e.message);process.exitCode=2}
 }

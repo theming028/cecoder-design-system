@@ -99,7 +99,7 @@ if (process.argv[2] === "--selftest") {
   let evidence,lockedView;
   if(!legacy){
     evidence=JSON.parse(fs.readFileSync(fidelityFile));
-    const gate=verifyFidelity(evidence);
+    const gate=verifyFidelity(evidence,true);
     if(!gate.errors.length){
       if(evidence.route!==(design?'mastergo-to-html':'html-renovation'))gate.errors.push('保真对账路线不匹配');
       if(!Array.isArray(manifest.source)||JSON.stringify(manifest.source.map(x=>x?.id).sort())!==JSON.stringify(evidence.source.components.map(x=>x.id).sort()))gate.errors.push('审计清单与保真组件实例不一致');

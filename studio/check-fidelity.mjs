@@ -55,7 +55,15 @@ try{
    }finally{await a.close();await b.close()}
   }
   assert.equal(verifyFidelity(doc).status,'declared-pass',JSON.stringify(verifyFidelity(doc)));
+  assert.equal(verifyFidelity(doc,true).status,'blocked');
+  doc.contractVersion=1;
+  Object.assign(doc.source.components[0],{designRole:'action',basis:'Enter 保存并更新结果'});
+  doc.target.components[0].bindingRef='evidence.txt#save';
+  assert.equal(verifyFidelity(doc,true).status,'declared-pass');
   const negative=[
+   d=>d.source.components[0].designRole='choice',d=>d.target.components[0].exports=['DropdownMenu'],
+   d=>delete d.source.components[0].basis,d=>delete d.target.components[0].bindingRef,
+   d=>d.source.components[0].designRole='extension',d=>d.contractVersion=2,
    d=>d.target.components.pop(),d=>d.target.components.push(d.target.components[0]),
    d=>d.target.components[0].exports=['NotNova'],d=>delete d.target.components[0].proof,
    d=>d.target.views[0].anchors[1].parent=null,d=>d.target.views[0].anchors[1].order=9,

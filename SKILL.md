@@ -14,6 +14,12 @@ description: >-
 
 选路后优先执行 `node studio/context.mjs 路线ID [章节或组件名…]`，只返回必要规范和匹配项。例如 `node studio/context.mjs new-page prd DataList`。可加 state（状态）、offline（离线）、accept（验收）；翻新可加 decision、sort、mapping。组件用精确导出名或目录 slug，映射需另核实。组合装配另查 process-shell；未含专项规则时再查 WORKFLOW.md 对应段落，不通读源码目录或运行时。
 
+## 交付分工与规范入口
+
+产品经理提供可信原型、关键任务与不能改变的业务结果；设计师指明批准画板或允许优化的区域，签核视觉差异；开发者核对真实组件、绑定、键盘路径与运行证据。可由同一人承担，材料已明确时不重复询问。AI 负责整理声明，不要求同事手填 JSON。
+
+除仅装配外，必读 WORKFLOW.md「设计基础与组件决策」和 router.json 的 designContract（context 默认返回）。两条保真路线新对账使用 `contractVersion:1`，执行 `node studio/fidelity.mjs 对账.json --strict`；旧对账需核实角色、来源和绑定后才可进入正式审计，不仅补版本号。
+
 ## 决定做什么
 
 - **html-renovation**：HTML 原型是布局、视觉和业务基准。只在原位置逐实例替换真实 Nova 组件；保留组件外样式、容器、断点与原交互，不自动重排。只有截图无法验证业务行为。

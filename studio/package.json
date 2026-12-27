@@ -1,7 +1,7 @@
 {
   "name": "studio",
   "private": true,
-  "version": "0.6.0-beta.2",
+  "version": "0.6.0-beta.3",
   "scripts": {
     "dist:validate": "python release.py use --validate",
     "dist:check": "python release.py use && python release.py dev",

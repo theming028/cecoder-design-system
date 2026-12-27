@@ -1,5 +1,13 @@
 # CECoder Design System · Studio 预览版
 
+## 设计基础与组件决策
+
+两条输入路线共用 `router.json → designContract`。`foundations` 为排版、间距与表面 Token 索引；具体数值的适用范围见 scope。执行 `node studio/context.mjs review 组件slug` 按需取得 `decision`：when 适用、exclude 排除、verify 必测、variants/states 是目录期望而非实现承诺。`studio/decisions.mjs` 负责全部目录项，candidates 仅为候选构件，空数组走原生/布局/扩展评审；组合和兼容层不能按单个导出报完成。明确角色优先，例图标按钮用 IconButton 而非普通 Button。先判任务、信息层级和交互结果，再查角色对应的 Nova 导出和变体；表中是标准组合的根导出，不是把每个触发器独立装成根。不能用类名、固定业务词或相似外观代替行为。无等价项查真实 API 另列依据，冲突交复核。
+
+- 排版：页面主标题标识当前任务，区块标题统领同级内容，条目标题随重复实体出现；指标值、字段名与正文不是标题。用标题语义、所辖范围与重复关系交叉判断，不能只看字号。记录每级的字号、字重、行高、换行与省略，按批准层级或实际 Nova 变体取值，不把正文默认值铺满全页。
+- 布局：按实际内容宽度记录容器、列轨、间距、对齐、滚动和断点。检查长中文、长英文、缩放和键盘焦点；不靠缩字或截断操作解决溢出。基准圆角 `--radius`，边框 `--border`，焦点 `--ring`，具体变体以源码为准。图标保留来源、尺寸和语义，装饰图标不重复朗读。
+- 同一外观先判断结果：导航保留链接目的地及打开方式；动作才用按钮。点击后回写值与执行命令分流；可搜索选择另核实是否需 Popover + Command。纯文本、静态标题、原生例外、待确认项单列并保留来源，不塞入 Nova 复用分母。
+
 文字链接无底色、悬停不加下划线，悬停与按下分别使用 ce-primary-hover 和 ce-primary-active。“更多”展开保留分隔线与原位置。危险按钮悬停使用 ce-button-danger-hover。卡片式未选页签用 gray-1；普通文字下拉触发器自带下箭头。命令搜索框保留中性边框，聚焦的单行与多行输入悬停不换底色。运行 node studio/check-link-focus.mjs 验收。菜单项间隔 2px，分隔线与条目同宽，容器和条目水平内距保持 8px。表头排序、筛选图标 12px。选中卡片描边用 ce-card-selected-border（浅色 Blue 200）。TagInput 内边距 3px；Tag color 支持 tagColors 的 11 个色族。IconButton 需传 label，shape 为 rounded 或 circle。简单行内询问使用 nova/popconfirm.tsx，永久删除等高风险操作使用带明确后果说明的 AlertDialog；弹窗示例见 nova/dialog-samples.tsx。运行 node studio/check-menu-dialog.mjs 验收。
 
 默认正文 14px。正文、按钮、字段标签、导航、选项和表格（含列头）用常规 400（ce-regular）；页面、区块和组件标题用中粗 500（ce-medium）。输入框、文本域及下拉的未选提示用 ce-placeholder（浅色 gray-6、深色 gray-5），已输入或选中值、字段标签和错误提示不跟随；占位提示不代替标签。根 rem 保持 16px。命令搜索框与标准输入框同形，焦点保持中性边框。标签输入内部间距为 4px。Studio 入口加载 overlay-scroll.js，悬浮滑块不占布局空间，常规厚度 6px、闲置淡出；保留原生滚轮、触摸与键盘滚动，强制颜色模式使用原生滚动条。检查脚本：node studio/check-overlay.mjs。控件与下方 FieldDescription 间距 8px；PasswordInput 内置右侧显隐，左 12px、右预留 40px。复选和单选未选描边 2px gray-4；勾选动效 160ms，遵守减少动态效果。独立日历复用 shadow-menu，嵌入浮窗不重复投影。列表已选项与代码区用 gray-1；分页浅色选中边框 blue-400。表格状态操作使用 ce-table-action 纯文字对齐表头；空状态容器 48px，内部图标 24px、color-text-3。折叠正文用 color-text-2。标签输入单行 32px，溢出横滚；可选标签与当前页共用蓝色选中底，当前页悬停不变。
@@ -25,7 +33,11 @@ P5-A：新建与允许重排的翻新按任务选主模式，例 `node studio/pa
 
 HTML 翻新和设计稿转代码共用。先锁定源容器、区块与子项顺序、对齐、尺寸、间距、主题、滚动与源已有断点；以稳定 ID 盘点所有组件、动态分支与浮层。HTML 原位保留布局容器和可核验页面样式，清除对旧组件本体的样式和脚本依赖，只绑定确认的行为；设计稿按原层级和约束搭建布局容器。不新增或重排区域、不套页面模式、不另造响应式。不因换件顺带换壳。局部包装只适配源外框、尺寸和视觉角色，不用覆盖旧控件冒充。Studio 字体沿用现有要求；若换件后字宽、行高或组件默认视觉影响源设计，局部适配或登记冲突，不静默通过。
 
-逐视口、逐对应状态填写保真对账 JSON，运行 `node studio/fidelity.mjs 对账.json`。`route` 为 html-renovation 或 mastergo-to-html；`source` 与 `target` 各为 `{components:[{id, ...}],views:[{id,width,height,dpr,scrollX,scrollY,anchors:[{id,parent,order,rect:[x,y,w,h],style:{...}}]}]}`。源列表按实例或“实例+状态”唯一 ID 冻结并人工查漏。目标组件另填 `exports`（真实 Nova 导出名数组）、`implementation`（direct/wrap/compose）、`proof`（源码/运行态复用证据位置）；未迁移组件不能填成功。锚点包括区块和控件外框，style 至少填写实际测得的 gap、背景、布局、溢出、字级等适用项，目标按同字段采集。`evidence` 包含 `outside`（逐状态组件允许变化区域以外的同帧差异）、`interaction`（实际业务或批准的交互回放）、`review`（源盘点与源码/运行时核验），各填 `{status:"pass",ref:"证据定位"}`；`unresolved:[]` 无待决。脚本比对名单与实测布局数据，不鉴定证据真假；不可用自填数据代替截图、源码和行为复核。缺证据时只交候选结果。
+新对账必须在根声明 `contractVersion:1`，执行 `node studio/fidelity.mjs 对账.json --strict`；旧清单无版本仅供兼容回放。源组件增加 `designRole` 和 `basis`，目标增加 `bindingRef`。例如源 `{id:'filter',designRole:'choice',basis:'展开后选项写回筛选字段，见源回放#2'}` 对应目标 `{id:'filter',exports:['Select','SelectTrigger','SelectContent'],implementation:'compose',proof:'mount.json#filter',bindingRef:'replay.json#filter'}`。复合项按根核对，子件另验；表外组件或单列子件用 `designRole:'extension'`，源另填批准的 `expectedExport` 与 `reviewRef`。不明确不得走扩展绕过。脚本只校验声明，不证明角色判断或回放真实。
+
+先按状态冻结源清单：HTML 经授权在隔离环境观察首屏、异步稳定后、展开、输入、选择和关闭；MasterGo 按批准 Frame、变体和原型连线取证，不推断未定义行为。按稳定实例 ID 关联同一对象，重复行带业务键；对照可见画面与 DOM/图层反查遗漏，隐藏、延时、未到达和跨状态冲突逐项登记。不可运行或缺材料时写入 `unresolved`，不报全量覆盖。
+
+逐视口、逐对应状态填写保真对账 JSON。`route` 为 html-renovation 或 mastergo-to-html；`source` 与 `target` 各为 `{components:[{id, ...}],views:[{id,width,height,dpr,scrollX,scrollY,anchors:[{id,parent,order,rect:[x,y,w,h],style:{...}}]}]}`。源列表按实例或“实例+状态”唯一 ID 冻结并人工查漏。目标组件另填 `exports`（真实 Nova 导出名数组）、`implementation`（direct/wrap/compose）、`proof`（源码/运行态复用证据位置）；未迁移组件不能填成功。锚点包括区块和控件外框，style 至少填写实际测得的 gap、背景、布局、溢出、字级等适用项，目标按同字段采集。`evidence` 包含 `outside`（逐状态组件允许变化区域以外的同帧差异）、`interaction`（实际业务或批准的交互回放）、`review`（源盘点与源码/运行时核验），各填 `{status:"pass",ref:"证据定位"}`；`unresolved:[]` 无待决。脚本比对名单与实测布局数据，不鉴定证据真假；不可用自填数据代替截图、源码和行为复核。缺证据时只交候选结果。
 
 两条路线均可执行 `node studio/page.mjs --slots layout.html app.js result.html`。`layout.html` 是经审查的可信布局副本（HTML 保留原容器与页面样式；设计稿按批准图层建立）；不搬运未知脚本。紧接 `<head>` 加 `<!-- ce:head -->`，在 `</body>` 前加 `<!-- ce:mount -->`；原位预留唯一、空且不嵌套的 `data-ce-slot="源ID"` 容器，并写 `data-origin`、组件 slug 与变体。`app.js` 首行为 `// components: Button, Input`，定义 `const slots = {save:['Button',{onClick: save},'保存']}`（`save` 业务函数需自己实现）。工具保留其余布局副本字节，只注入离线资源；挂载时把实例审计标记转交给真实组件根，布局锚点留在容器。需要支持 CSS @scope 的浏览器，组件的字体与样式限制在槽内子树；组件注册的动画和自定义属性仍需检查命名冲突。不覆盖或同时装配。该方式适合可独立挂载控件；需同一 React 树、上下文或槽外 Portal 浮层时按批准布局手写组合实现。字体与包装仍可能影响布局，必须实测，不得把生成当验收。
 
@@ -46,7 +58,9 @@ HTML 翻新和设计稿转代码共用。先锁定源容器、区块与子项顺
 
 ## HTML 翻新
 
-先读「保真换件」。默认保留原布局及页面风格；Studio 的静态预览/导出只是映射草稿，不保证保真。下面历史重构规则仅用于明确要求重排的单独工作，不作为保真翻新步骤。
+先读「保真换件」。默认保留原布局及页面风格；Studio 的静态预览/导出只是映射草稿，不保证保真。按授权选尺度：L1 保真换件为默认；L2 体验优化可在明确授权区域调整层级、密度、操作分组，保留主要结构；L3 设计重构需另行明确授权信息架构与导航变化。仅说“翻新”时可提出一项有依据的 L2 建议（如首条记录被筛选区挤出首屏），不直接实施。L2/L3 另存设计候选，逐区列原问题、改动、授权与前后实测（首条内容位置、关键任务步骤、焦点顺序等）；保留原件和业务对账，不降低原布局门禁、不把重排报成保真通过。MasterGo 不套用翻新等级。下面历史重构规则仅用于明确要求重排的单独工作，不作为保真翻新步骤。
+
+有授权和浏览器环境时，从 `studio/inventory.mjs` 导入 `captureInventory`，在隔离副本每次执行 `await page.evaluate(captureInventory,'状态名')`，首屏与业务稳定后分别采样。按 rows.slug 查 decision，group/controls 关联复合项；review、gaps、遮挡和截图反查差额逐项处理。路径仅单帧定位，不按路径跨帧合并；不采集字段值。无浏览器依赖时交静态候选与待测路径。此采集不适用于推断设计稿行为。
 
 静态清单显示缺失，不等于原型没有数据。先以纯文本检查内联脚本中的初始数据、分页状态、筛选后总数、事件委托和隐藏弹层；禁止执行、复制运行未知脚本。区分父记录与子记录，分页以实际切片对象为准。交叉核对初始值、渲染计算和点击处理后，在独立业务组件中重建，记录来源与未决项。存在多种冲突值、外部接口或权限不明时才追问；不得用示例数字放行静态导出。回放第二页、子项搜索、无结果重置、状态汇总、删除取消和指标下钻，分别核对显示与实际行为。
 

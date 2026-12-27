@@ -4,7 +4,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 S = ROOT / 'studio'
-COMMON = '''WORKFLOW.md index.html space.html route.mjs context.mjs catalog.json base.css brand.css
+COMMON = '''WORKFLOW.md index.html space.html route.mjs context.mjs decisions.mjs inventory.mjs catalog.json base.css brand.css
 nova-api.json nova-runtime.css nova-runtime.js page.mjs pattern.mjs patterns.mjs design-decision.mjs fidelity.mjs
 renovation-registry.json mapping-proof.mjs page-layout.mjs page-layout.css mastergo-plan.mjs audit.mjs
 mount.mjs workspace-policy.mjs asset-workspace.json approval-workspace.json approval.js
@@ -76,6 +76,23 @@ def smoke(blob):
         for case in ['new-page prd DataList','process-shell','review state PageState','mastergo-to-html Button','html-renovation mapping table']:
             result=node('studio/context.mjs',*case.split())
             require(json.loads(result.splitlines()[0])['route']==case.split()[0] and '## ' in result,case)
+        catalog=json.loads((Path(d)/'studio/catalog.json').read_bytes())
+        for route in ['html-renovation','mastergo-to-html']:
+            ctx=node('studio/context.mjs',route,*[c['slug'] for c in catalog])
+            header=json.loads(ctx.splitlines()[0]);contract=header['designContract']
+            require('## 设计基础与组件决策' in ctx and len(header['items'])==len(catalog),route)
+            css=''.join((Path(d)/'studio'/n).read_text(encoding='utf8') for n in ['base.css','brand.css'])
+            foundation=contract['foundations']
+            for token in [foundation['font'],*foundation['surface'].values(),*[row[2] for row in foundation['type'].values()]]:
+                require(token+':' in css,'缺 Token '+token)
+            for c,item in zip(catalog,header['items']):
+                decision=item['decision']
+                require(item['component']['slug']==c['slug'] and all(decision[k] for k in ['when','exclude','verify','states','variants']) and all((Path(d)/p).is_file() for p in item['source']),c['slug'])
+        node('--input-type=module','-e',"import {captureInventory} from './studio/inventory.mjs'; if(typeof captureInventory!=='function')process.exit(1)")
+        (Path(d)/'layout.html').write_text('<!doctype html><html><head><!-- ce:head --></head><body><main><div data-ce-slot="save" data-origin="save" data-ce-component="button" data-ce-variant="primary"></div></main><!-- ce:mount --></body></html>',encoding='utf8')
+        (Path(d)/'slots.js').write_text("// components: Button\nconst slots={save:['Button',{type:'button'},'Save']};",encoding='utf8')
+        node('studio/page.mjs','--slots','layout.html','slots.js','out.html')
+        require(b'readCECoderSlots' in (Path(d)/'out.html').read_bytes(),'slots')
         node('studio/pattern.mjs','list','692')
         node('studio/prd.mjs','studio/prd-example.json','approval.html')
         node('studio/page.mjs','studio/state-demo.js','state.html','studio/state-workspace.json')
