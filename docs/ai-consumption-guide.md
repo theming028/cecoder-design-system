@@ -1,5 +1,7 @@
 # AI 消费层指南（AI Consumption Guide）
 
+新任务先读 [Studio 工作流](../studio/WORKFLOW.md)，按 router.json 的 studioRules 分流。以下为旧版检索能力，仅供参考。
+
 > 定位：本文件回答一个问题——**AI 拿到 PRD/原型/设计稿后，如何确定性地把“看到的元素”映射到“该引用的资产”**。
 > 人类消费层（SKILL.md/tokens.md/patterns.md 的叙述）解决“读得懂”，本层解决“查得到、引用得准、烂不掉”。
 > 适用对象：所有以本仓库为规范源生成 UI 的 agent / 脚本；人读同样有效。

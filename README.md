@@ -1,4 +1,18 @@
-# 源启全量规范目录（cecoder/）
+# CECoder Design System
+
+**给 AI：** 从 [SKILL.md](SKILL.md) → [router.json](router.json) 进入，默认 Studio。下方旧版目录仅用于明确的兼容任务，原入口存于 legacy-skill.txt、legacy-router.json。不要把旧版 DSL 当作默认实现。
+
+**给使用者：** 把完整解压目录和原型交给能读取文件的 AI，直接说「请先读 SKILL.md，按 CECoder 原位换件：保留原型布局、滚动和业务操作，另存可运行页面。」如需装配可追加「验证后接入公共工序区，左右不变」。
+
+当前品牌规范见 [设计变量](studio/index.html#tokens) 与 [实施要求](studio/WORKFLOW.md)。品牌蓝、背景、字体及投影以 Studio 样式为准；根目录 design-tokens.json 保留旧版契约供迁移对照。
+
+第一次使用？下载 [Studio 0.6.0-beta.2 使用包](CECoder-Studio-0.6.0-beta.2-use.zip)，完整解压后双击 [00-从这里开始.html](00-从这里开始.html)。选场景、准备材料、复制任务说明，按清单验收。无需安装开发环境即可浏览。请保留 studio 目录，勿单独转发入口文件。
+
+[打开 Studio](studio/index.html) · [公共工作空间](studio/space.html) · [新工作流与验收](studio/WORKFLOW.md) · [组件映射](studio/catalog.json)
+
+新应用采用 cecoder 组件库 + React 19 + Tailwind 4。Studio 为预览版，不是旧组件的一比一生产替代；每个迁移实例必须单独验收。旧资产保留以支持存量页面与迁移对账。
+
+## 源启全量规范目录（旧版）
 
 > 本目录是 **CECoder 设计系统规范层**，以源启官方命名为唯一标准。
 > 目标：覆盖源启 Design React 2.66.16 全部 71 个组件的 UI 与交互要素，供人类设计师与 AI agent 共同消费。

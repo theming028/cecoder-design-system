@@ -28,8 +28,9 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-SKILL = ROOT / 'SKILL.md'
-ROUTER = ROOT / 'router.json'
+# Preserve the original DSL consistency checks on the isolated legacy pair.
+SKILL = ROOT / 'legacy-skill.txt'
+ROUTER = ROOT / 'legacy-router.json'
 EMITTERS = ROOT / 'dsl' / 'emitters.json'
 
 
@@ -70,6 +71,22 @@ def parse_decision_gate(txt):
 def main(argv):
     as_json = '--json' in argv
     problems = []
+    try:
+        current = json.loads((ROOT / 'router.json').read_text(encoding='utf-8'))
+        entry = (ROOT / 'SKILL.md').read_text(encoding='utf-8')
+        guide = (ROOT / current['studioGuide']).read_text(encoding='utf-8').splitlines()
+        routes = current['studioRules']
+        expected = {'html-renovation', 'new-page', 'mastergo-to-html', 'process-shell', 'review'}
+        if current['defaultSystem'] != 'studio' or current['entryDoc'] != 'SKILL.md' or len(routes) != len(expected) or {r['id'] for r in routes} != expected:
+            raise ValueError('Studio route set or default differs')
+        for r in routes:
+            if '**' + r['id'] + '**' not in entry or '## ' + r['workflow'] not in guide:
+                raise ValueError('Missing route or workflow: ' + r['id'])
+            for path in r['read'] + current['componentAssets'] + current['legacy']['read']:
+                if not (ROOT / path).exists():
+                    raise ValueError('Missing resource: ' + path)
+    except (OSError, KeyError, TypeError, ValueError) as exc:
+        problems.append({'code':'studio_route_drift', 'severity':'P1', 'msg':str(exc)})
 
     if not SKILL.exists():
         print('SKILL.md 缺失', file=sys.stderr)
