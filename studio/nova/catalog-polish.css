@@ -14,7 +14,7 @@
 [data-demo=tree] .spec>[data-migration]{width:min(320px,100%)}
 [data-demo] .spec>.ce-nav-demo{max-width:480px}
 [data-demo=menu] [data-slot=navigation-menu-link]{justify-content:center;align-items:center;padding-block:0}
-.ce-directory details>summary,.ce-directory>.line,.ce-tree-virtual,.ce-directory .ce-children>label,.ce-directory .ce-children>div>button:first-child{display:flex;align-items:center;justify-content:flex-start;gap:8px;min-height:32px;padding:0 8px;cursor:pointer;list-style:none;border-radius:var(--radius-md);font-weight:400;line-height:20px}
+.ce-directory details>summary,.ce-directory>.line,.ce-tree-virtual,.ce-directory .ce-children>label,.ce-directory .ce-children>div>button:first-child{display:flex;align-items:center;justify-content:flex-start;gap:8px;min-height:32px;padding:0 8px;cursor:pointer;list-style:none;border-radius:calc(8px * var(--ce-surface-scale,1));corner-shape:var(--ce-surface-shape,round);font-weight:400;line-height:20px}
 .ce-directory details>summary::-webkit-details-marker{display:none}
 .ce-directory details>summary::marker{content:''}
 .ce-branch-icon{display:inline-flex;align-items:center;gap:6px;color:var(--muted-foreground);flex:none}

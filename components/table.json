@@ -108,7 +108,7 @@
     {
       "part": "th",
       "element": "th.cecoder-table-th",
-      "description": "表头单元格：含排序/筛选图标区、列宽拖拽手柄（columnResizable）"
+      "description": "表头单元格：默认使用 --color-bg-2 背景、12px、500 字重和 --color-text-3 文字色。表头及行分隔线使用 --color-border-1，操作分隔线使用 --color-border-2。含排序/筛选图标区、列宽拖拽手柄（columnResizable）"
     },
     {
       "part": "tbody",

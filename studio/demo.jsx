@@ -41,6 +41,7 @@ const Avatar = () => (
       </U.BreadcrumbList>
     </U.Breadcrumb>
   );
+import {Tabs,TabsList,TabsTrigger,TabsContent} from './nova/tabs';
 import {Combobox,ComboboxInput,ComboboxContent,ComboboxList,ComboboxItem,ComboboxEmpty} from "./nova/combobox";
 export function Demo({ s }) {
   let [n, N] = state(1),
@@ -567,14 +568,14 @@ export function Demo({ s }) {
       );
     case "tabs":
       return (
-        <U.Tabs defaultValue="a">
-          <U.TabsList>
-            <U.TabsTrigger value="a">任务</U.TabsTrigger>
-            <U.TabsTrigger value="b">记录</U.TabsTrigger>
-          </U.TabsList>
-          <U.TabsContent value="a">待处理 3 项</U.TabsContent>
-          <U.TabsContent value="b">已有 6 条记录</U.TabsContent>
-        </U.Tabs>
+        <Tabs defaultValue="a">
+          <TabsList>
+            <TabsTrigger value="a">任务</TabsTrigger>
+            <TabsTrigger value="b">记录</TabsTrigger>
+          </TabsList>
+          <TabsContent value="a">待处理 3 项</TabsContent>
+          <TabsContent value="b">已有 6 条记录</TabsContent>
+        </Tabs>
       );
     case "tooltip":
       return (

@@ -6,7 +6,9 @@
 
 当前品牌规范见 [设计变量](studio/index.html#tokens) 与 [实施要求](studio/WORKFLOW.md)。品牌蓝、背景、字体及投影以 Studio 样式为准；根目录 design-tokens.json 保留旧版契约供迁移对照。
 
-第一次使用？下载 [Studio 0.6.0-beta.2 使用包](CECoder-Studio-0.6.0-beta.2-use.zip)，完整解压后双击 [00-从这里开始.html](00-从这里开始.html)。选场景、准备材料、复制任务说明，按清单验收。无需安装开发环境即可浏览。请保留 studio 目录，勿单独转发入口文件。
+第一次使用？下载 [Studio 产品与设计使用包 · 全局复查版](CECoder-Studio-产品与设计使用包-全局复查版.zip)，完整解压后双击 [00-从这里开始.html](00-从这里开始.html)。选场景、准备材料、复制任务说明，按清单验收。无需安装开发环境即可浏览。请保留 studio 目录，勿单独转发入口文件。
+
+[产品与设计使用指南](01-产品与设计使用指南.html) · [组件交互预览](docs/previews/组件交互预览.html) · [超椭圆控件预览](docs/previews/超椭圆控件预览.html) · [超椭圆容器预览](docs/previews/超椭圆容器预览.html)
 
 [打开 Studio](studio/index.html) · [公共工作空间](studio/space.html) · [新工作流与验收](studio/WORKFLOW.md) · [组件映射](studio/catalog.json)
 

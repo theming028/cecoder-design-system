@@ -102,14 +102,22 @@ try{
     colors:['#probe','#comment','#select'].map((s,i)=>getComputedStyle(document.querySelector(s),i===2?null:'::placeholder').color)
    }));
    const after=await get(),target=dark?'rgb(134, 134, 134)':'rgb(134, 134, 134)';
-   assert.deepEqual(after.weights,['500','400','400','400','400']);assert.deepEqual(after.colors,[target,target,target]);
+   assert.deepEqual(after.weights,['500','400','500','400','400']);assert.deepEqual(after.colors,[target,target,target]);
    const control=p.locator('#probe'),now=PNG.sync.read(await control.screenshot({animations:'disabled'}));
    const prior=await p.addStyleTag({content:'#probe::placeholder{color:var(--muted-foreground)}'});
    const old=PNG.sync.read(await control.screenshot({animations:'disabled'}));
+   // Measure the probe with the active platform font and the input's actual inset.
+   const [left,right]=await control.evaluate(e=>{
+    const style=getComputedStyle(e),ctx=document.createElement('canvas').getContext('2d');
+    ctx.font=style.font;
+    const start=parseFloat(style.borderLeftWidth)+parseFloat(style.paddingLeft);
+    return [Math.floor(start)-1,Math.ceil(start+ctx.measureText(e.placeholder).width)+1];
+   });
+   assert(left>5&&right<now.width/2,'占位文字应位于输入框左半部');
    const changedRows=[];
    for(let y=0;y<now.height;y++){
     let count=0;
-    for(let x=0;x<now.width;x++){const i=(y*now.width+x)*4;if([0,1,2].some(k=>now.data[i+k]!==old.data[i+k])){assert(x>5&&x<120&&y>3&&y<now.height-4,'占位差异不应碰到边框或右侧');count++}}
+    for(let x=0;x<now.width;x++){const i=(y*now.width+x)*4;if([0,1,2].some(k=>now.data[i+k]!==old.data[i+k])){assert(x>=left&&x<right&&y>3&&y<now.height-4,'占位差异不应碰到边框或右侧');count++}}
     if(count)changedRows.push([y,count]);
    }
    assert(changedRows.length>0);await prior.evaluate(n=>n.remove());

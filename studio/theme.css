@@ -134,7 +134,8 @@ small:not(.preview *),
 }
 .panel {
   border: 1px solid var(--border);
-  border-radius: 12px;
+  corner-shape: var(--ce-surface-shape, round);
+  border-radius: calc(12px * var(--ce-surface-scale,1));
   padding: 22px;
   min-width: 0;
 }
@@ -151,7 +152,8 @@ small:not(.preview *),
     linear-gradient(115deg, #0b1f40, #0d4288);
   color: white;
   padding: 36px;
-  border-radius: 18px;
+  corner-shape: var(--ce-surface-shape, round);
+  border-radius: calc(18px * var(--ce-surface-scale,1));
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 32px;

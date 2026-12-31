@@ -30,7 +30,7 @@ function Examples({name:n}:{name:string}){
  switch(n){
  case 'input':return <>{group('必填与校验',<><Input aria-label="项目名称" required value={text} onChange={e=>T(e.target.value)} placeholder="项目名称，至少两个字" aria-invalid={text.trim().length<2}/>{text.trim().length<2&&<small role="alert">请至少输入两个字</small>}</>)}{group('禁用与只读',<><Input disabled placeholder="暂无编辑权限"/><Input aria-label="只读项目名称" readOnly value="只读项目名称"/></>)}{group('密码与显隐',<PasswordInput aria-label="示例密码" placeholder="输入示例内容"/>)}{group('文件选择',<Input type="file" aria-label="选择文件"/>)}</>
  case 'textarea':return <>{group('字数限制与提交',<><Textarea placeholder="输入备注" maxLength={80} value={text} onChange={e=>{T(e.target.value);O(false)}} aria-invalid={!!text&&!text.trim()}/><small>{text.length} / 80</small><Button disabled={!text.trim()} onClick={()=>O(true)}>{on?'已记录':'提交'}</Button></>)}{group('禁用',<Textarea disabled placeholder="当前不可编辑"/>)}</>
- case 'button':return group('图标、圆角、加载与禁用',<><Button><Plus/>新建</Button><Button variant="outline" className="rounded-full">筛选</Button><Submit/><Button disabled>不可用</Button></>)
+ case 'button':return group('图标、圆角、加载与禁用',<><Button><Plus/>新建</Button><Button variant="outline">筛选</Button><Submit/><Button disabled>不可用</Button></>)
  case 'badge':return group('图标、加载与状态色',<><Badge><Check/>已验证</Badge><Badge variant="secondary"><LoaderCircle className="animate-spin"/>处理中</Badge><Badge className="bg-[var(--green-1)] text-[color:var(--green-8)]">已发布</Badge></>)
  case 'select':return ['分组','多选','禁用','校验失败'].map(m=>group(m,<Picker mode={m}/>))
  case 'native-select':return ['分组','禁用','校验失败'].map(m=>group(m,<Picker mode={m}/>))

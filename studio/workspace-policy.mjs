@@ -4,11 +4,17 @@ export const family=css.match(/--ce-font:([^;}]+)/)[1];
 export const fontRule=`:root{--ce-font:${family}!important}html,body,body *,body *::before,body *::after{font-family:var(--ce-font)!important}`;
 export function inspectUI(expected){
  const errors=[],warnings=[],norm=s=>s.replace(/[\s"']/g,'').toLowerCase();
+ // Resolve CSS family aliases in the same browser as the audited element.
+ const probe=document.createElement('span');
+ probe.style.setProperty('font-family',expected,'important');
+ document.body.appendChild(probe);
+ const resolvedFamily=getComputedStyle(probe).fontFamily;
+ probe.remove();
  const slots={...Object.fromEntries(['page-state','form-section','detail-group','sticky-actions','resource-picker','task-status-panel','ai-result-panel'].map(k=>[k,[k]])),'list-toolbar':['list-toolbar'],'data-list':['data-list'],'metric-group':['metric-group'],'filter-group':['filter-group'],'directory-nav':['directory-nav'],'page-header':['page-header'],button:['button'],select:['select-trigger','combobox-input'],input:['input','textarea','input-group-control'],table:['table'],progress:['progress'],pagination:['pagination'],tabs:['tabs'],breadcrumb:['breadcrumb'],avatar:['avatar']};
  for(const n of document.querySelectorAll('body,body *')){
   if(!n.getClientRects().length||getComputedStyle(n).visibility==='hidden')continue;
   const key=n.dataset.origin||n.id||n.localName;
-  if((n.matches('input,button,textarea,select')||[...n.childNodes].some(x=>x.nodeType===3&&x.textContent.trim()))&&norm(getComputedStyle(n).fontFamily)!==norm(expected))errors.push('字体不符 '+key);
+  if((n.matches('input,button,textarea,select')||[...n.childNodes].some(x=>x.nodeType===3&&x.textContent.trim()))&&norm(getComputedStyle(n).fontFamily)!==norm(resolvedFamily))errors.push('字体不符 '+key);
   if(n.matches('select,input[type=date],input[type=time],input[type=datetime-local]'))errors.push('原生控件需替换或复核 '+key);
   if(n.matches('[data-origin]')){
    const kind=n.dataset.ceComponent,list=slots[kind];

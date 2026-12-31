@@ -568,7 +568,7 @@ Form 的 `labelCol`/`wrapperCol` 与看板图表区均基于 **24 列栅格**。
 
 **D. 关键样式必守契约（最容易出细节偏差处）**
 - **Button 按压动效**：用「同色 spread 收起」实现 1px 表面内缩，**不用 scale**；press 80ms、release 180ms `cubic-bezier(0.23,1,0.32,1)`；hover 背景向浅一档（primary-6→primary-5），active 向深一档 + 收起 spread。`.cecoder-btn:focus-visible` 必须给出可见焦点环 `box-shadow: 0 0 0 2px var(--color-primary-light-2)`。
-- **Table 选中/斑马**：选中行 = `.cecoder-table-tr-checked`，`--color-primary-1` 底 + 主色竖条；表头 `.cecoder-table-th` 用 `--color-bg-2`、行间分割 `--color-border-1`、hover 行 `--color-fill-1`（0.2s）。
+- **Table 选中/斑马**：选中行 = `.cecoder-table-tr-checked`，`--color-primary-1` 底 + 主色竖条；表头 `.cecoder-table-th` 用 `--color-bg-2`、12px、500 字重和 `--color-text-3`，横向行分隔用 `--color-border-1`（Studio 使用 `--ce-table-divider`），操作链接之间的竖线用 `--color-border-2`（Studio 使用 `--border`），hover 行 `--color-fill-1`（0.2s）。
 - **Modal / Drawer 弹层三要素（硬规则）**：`focus trap` + `Esc 关闭` + `遮罩点击关闭`；遮罩用 `--color-mask-bg`（亮 rgba(31,31,31,.6) / 暗 rgba(0,0,0,.6)），面板 `--color-bg-2` + `shadow3-down` + `--border-radius-medium`（Modal）/ `--border-radius-large`（Drawer）。关闭后焦点归还触发元素。
 - **z-index 堆叠（不得随意改）**：Affix 999 < Popup/Tooltip/Popover 1000 < Drawer/Modal/ImagePreview 1001 < Message/Notification 1003。
 - **表单错误态**：错误控件 `.cecoder-input-error`，`--color-danger-6` 边框 + 光晕 + 红字，并 `aria-invalid` + `aria-describedby` 关联错误文本。

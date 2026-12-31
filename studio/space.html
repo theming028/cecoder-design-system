@@ -96,7 +96,7 @@
 }
 /* 新建日程：与首页「数字分身」(.feat) 完全同构，保持组件一致性
    对应 index.html 的 .feat / .feat .feat-ico / .feat .feat-txt：
-     · 36 高胶囊，圆角 18（= 高度一半）
+     · 36 高超椭圆按钮
      · 底色 fill-2，hover → fill-3
      · 左侧 28 圆图标位，left/top 各 4（与胶囊同色，hover 变白）
      · 文字 14px / 500 / line-height 22，left 40、top 7
@@ -105,7 +105,7 @@
 .cbs-create{
   position:relative;display:flex;align-items:center;
   height:36px;margin:0 6px 12px;padding:0;border:0;
-  border-radius:18px;background:var(--color-fill-2);
+  border-radius:var(--ce-button-radius);background:var(--color-fill-2);
   cursor:pointer;flex:none;white-space:nowrap;
   transition:background-color .18s ease;
   font-family:inherit;
@@ -230,12 +230,7 @@
 }
 .cal-title .cal-title-sub{font-size:12px;font-weight:400;color:var(--cal-t3);margin-left:6px}
 .cal-top-sp{flex:1 1 auto;min-width:8px}
-/* 分段控件：半圆胶囊 + 滑动指示器。
-   容器 28 高（2 内距 + 24 按钮），圆角取 14 = 高度一半 → 两端半圆。
-   选中项同样取 12 = 按钮高度一半，与外层同心，视觉上是「胶囊里套胶囊」。
-   原先外层 7 / 内层 5 是圆角矩形，在灰底上像两个方块叠着。
-
-   滑块 .cal-seg-thumb 与首页 .ws-seg 的 .seg-thumb 同一套思路，但不用 translateX(%)：
+/* 分段控件使用超椭圆，滑块 .cal-seg-thumb 与首页 .ws-seg 的 .seg-thumb 同一套思路，但不用 translateX(%)：
    三段等宽不成立（日/周/月 是 padding 撑宽的，且容器有 2px gap），
    百分比平移会逐段累积偏差。改由 JS 实测 offsetLeft/offsetWidth 写 left/width，
    gap 与 padding 怎么改都不会错位。 */
@@ -250,10 +245,10 @@
   display:flex;align-items:center;gap:2px;padding:2px;
   /* #E9E9E9 沿用原填充色。原先它与列竖线同值容易糊在一起，
      现在列竖线已加深到 #E0E0E0，两者可区分，无需改色。 */
-  background:#E9E9E9;border-radius:14px;flex:none;
+  background:#E9E9E9;border-radius:var(--ce-button-radius);flex:none;
 }
 .cal-seg-thumb{
-  position:absolute;left:0;top:2px;height:24px;width:0;border-radius:12px;
+  position:absolute;left:0;top:2px;height:24px;width:0;border-radius:var(--ce-button-radius);
   background:#FFFFFF;box-shadow:0 1px 2px 0 rgba(0,0,0,.10),0 0 0 1px rgba(0,0,0,.04);
   transition:left .26s cubic-bezier(.4,0,.2,1),width .26s cubic-bezier(.4,0,.2,1);
   pointer-events:none;
@@ -262,7 +257,7 @@
 .cal-seg-thumb.no-anim{transition:none}
 .cal-seg-b{
   position:relative;z-index:1;
-  height:24px;padding:0 12px;border:0;border-radius:12px;background:none;
+  height:24px;padding:0 12px;border:0;border-radius:var(--ce-button-radius);background:none;
   font-size:12px;color:var(--cal-t2);cursor:pointer;
   transition:color .18s ease;
 }
@@ -1533,9 +1528,9 @@ body{
 .i18{position:relative;width:18px;height:18px}
 /* .i28 已删：全站零引用（36 高胶囊里的 28 图标由 .feat-ico 自己定尺寸） */
 
-/* 新会话 / 数字分身：36 高的胶囊，28 图标 + 14 文字 */
+/* 新会话 / 数字分身：36 高的超椭圆按钮，28 图标 + 14 文字 */
 .feat{
-  position:absolute;left:0;width:100%;height:36px;border-radius:18px;
+  position:absolute;left:0;width:100%;height:36px;border-radius:var(--ce-button-radius);
   background:var(--color-fill-2);
   cursor:pointer;transition:background-color .18s ease;
 }
@@ -1553,7 +1548,7 @@ body{
 /* 快捷键提示：11px 灰字，距右 12 */
 .feat-arrow{
   position:absolute;right:0;top:0;flex:0 0 32px;width:32px;height:36px;
-  border:0;border-radius:0 18px 18px 0;
+  border:0;border-radius:0 var(--ce-button-radius) var(--ce-button-radius) 0;
   display:flex;align-items:center;justify-content:center;
   color:var(--color-text-3);cursor:pointer;
   transition:background-color .18s ease;
@@ -1603,7 +1598,7 @@ body{
 
 /* 搜索（设计稿 33:4297）：点搜索图标后，整行临时换成 256×32 的通栏搜索框 */
 .sb-search{
-  position:absolute;left:0;top:104px;width:100%;height:32px;border-radius:32px;
+  position:absolute;left:0;top:104px;width:100%;height:32px;border-radius:var(--ce-button-radius);
   background:var(--color-bg-1);
   box-shadow:inset 0 0 0 1.6px var(--color-primary-6);
   display:flex;align-items:center;
@@ -2008,7 +2003,7 @@ body{
 /* 空间导航：行高 36、半圆角、行间距 4；分隔线上下各 4（含 gap 共 8） */
 .mg-nav{position:absolute;left:0;top:96px;width:100%;display:flex;flex-direction:column;gap:4px}
 .mg-item{
-  position:relative;width:100%;height:36px;border-radius:18px;flex:none;
+  position:relative;width:100%;height:36px;border-radius:var(--ce-button-radius);flex:none;
   display:flex;align-items:center;gap:4px;padding:0 10px 0 4px;
   font-size:14px;line-height:22px;color:var(--color-text-1);
   cursor:pointer;transition:background-color .16s ease;
@@ -2694,7 +2689,7 @@ body{
 .tool-round:hover{background:var(--color-fill-3)}
 .tool-round .i14{position:absolute;left:9px;top:9px}
 .tool-mode{
-  position:absolute;left:40px;top:0;height:32px;border-radius:32px;
+  position:absolute;left:40px;top:0;height:32px;border-radius:var(--ce-button-radius);
   display:flex;align-items:center;justify-content:flex-start;gap:4px;padding:5px 12px;
   /* 宽度跟随内容：换档（如「完全权限」4 字）时自动收窄，不留固定宽度的空档 */
   cursor:pointer;transition:background-color .18s ease;
@@ -2704,7 +2699,7 @@ body{
 
 .composer-right{position:absolute;left:708px;top:108px;width:240px;height:32px}
 .model-sel{
-  position:absolute;left:0;top:0;width:160px;height:32px;border-radius:32px;
+  position:absolute;left:0;top:0;width:160px;height:32px;border-radius:var(--ce-button-radius);
   display:flex;align-items:center;gap:4px;padding:7px 8px;
   cursor:pointer;transition:background-color .18s ease;
 }
@@ -3348,18 +3343,18 @@ body.is-setting-drag{user-select:none}
 /* 顶部两个分段 Tab */
 .ws-tabs{
   position:absolute;left:16px;top:16px;width:calc(100% - 32px);height:32px;
-  border-radius:32px;background:var(--color-fill-2);display:flex;
+  border-radius:var(--ce-button-radius);background:var(--color-fill-2);display:flex;
 }
-/* 滑块：白色药丸在两段之间滑动 */
+/* 滑块：白色滑块在两段之间滑动 */
 .tab-thumb{
-  position:absolute;left:0;top:0;width:50%;height:32px;border-radius:32px;
+  position:absolute;left:0;top:0;width:50%;height:32px;border-radius:var(--ce-button-radius);
   background:var(--color-bg-1);box-shadow:inset 0 0 0 1px var(--color-border-2);
   transition:transform .26s cubic-bezier(.4,0,.2,1);
 }
 .ws-tabs.is-b .tab-thumb{transform:translateX(100%)}
 .ws-tab{
   position:relative;z-index:1;
-  flex:1 1 0;height:32px;border:0;border-radius:32px;background:transparent;
+  flex:1 1 0;height:32px;border:0;border-radius:var(--ce-button-radius);background:transparent;
   display:flex;align-items:center;justify-content:center;gap:0;
   font-size:14px;line-height:22px;font-weight:500;color:var(--color-text-1);
   cursor:pointer;transition:color .18s ease;
@@ -3418,7 +3413,7 @@ body.is-setting-drag{user-select:none}
 }
 .ws-round:hover{background:var(--color-fill-2)}
 .ws-dd{
-  height:32px;padding:0 12px;border:0;border-radius:32px;background:transparent;
+  height:32px;padding:0 12px;border:0;border-radius:var(--ce-button-radius);background:transparent;
   display:flex;align-items:center;gap:4px;cursor:pointer;
   box-shadow:inset 0 0 0 1px var(--color-border-2);
   font-size:14px;line-height:19px;color:var(--color-text-2);
@@ -3427,7 +3422,7 @@ body.is-setting-drag{user-select:none}
 .ws-dd:hover{background:var(--color-fill-2)}
 .ws-right{position:absolute;right:12px;top:84px;height:32px;display:flex;align-items:center;gap:8px}
 .ws-model{
-  height:32px;padding:0 8px;border:0;border-radius:32px;background:transparent;
+  height:32px;padding:0 8px;border:0;border-radius:var(--ce-button-radius);background:transparent;
   display:flex;align-items:center;gap:4px;cursor:pointer;
   font-size:14px;line-height:19px;color:var(--color-text-2);white-space:nowrap;
   transition:background-color .16s ease;
@@ -3441,10 +3436,10 @@ body.is-setting-drag{user-select:none}
 .ws-send:hover{opacity:.88}
 .ws-send:active{transform:scale(.94)}
 
-/* ============ 工作空间二级栏：标题 / 双胶囊 / 任务树 ============ */
+/* ============ 工作空间二级栏：标题 / 双按钮 / 任务树 ============ */
 .ws-acts{position:absolute;left:0;top:0;width:100%;height:36px;display:flex;gap:4px}
 .ws-pill{
-  flex:1 1 0;min-width:0;height:36px;border:0;border-radius:18px;
+  flex:1 1 0;min-width:0;height:36px;border:0;border-radius:var(--ce-button-radius);
   background:var(--color-fill-2);display:flex;align-items:center;justify-content:center;gap:4px;
   font-size:14px;line-height:22px;font-weight:500;color:var(--color-text-1);cursor:pointer;
   transition:background-color .18s ease;
@@ -3453,12 +3448,12 @@ body.is-setting-drag{user-select:none}
 /* 「新任务」左右两半是同一个按钮：hover 任一半边整块一起变色 */
 .ws-split:hover .ws-pill,.ws-split:hover .ws-split-arrow{background:var(--color-fill-3)}
 .ws-split{flex:1 1 0;min-width:0;display:flex;height:36px}
-/* 相邻两侧内角收紧为 4px（外侧仍保持 18px 胶囊） */
-.ws-acts>.ws-pill.js-new-conv{border-radius:18px 4px 4px 18px}
+/* 相邻两侧内角收紧为 4px */
+.ws-acts>.ws-pill.js-new-conv{border-radius:var(--ce-button-radius) var(--ce-join-radius) var(--ce-join-radius) var(--ce-button-radius)}
 /* 「新任务」左半段跟随容器自适应（拖宽二级栏时与「新会话」保持等宽），右半箭头固定 32 */
-.ws-split .ws-pill{flex:1 1 auto;min-width:0;border-radius:4px 0 0 4px}
+.ws-split .ws-pill{flex:1 1 auto;min-width:0;border-radius:var(--ce-join-radius) 0 0 var(--ce-join-radius)}
 .ws-split-arrow{
-  flex:0 0 32px;height:36px;border:0;border-radius:0 18px 18px 0;
+  flex:0 0 32px;height:36px;border:0;border-radius:0 var(--ce-button-radius) var(--ce-button-radius) 0;
   background:var(--color-fill-2);display:flex;align-items:center;justify-content:center;
   cursor:pointer;color:var(--color-text-3);transition:background-color .18s ease;
   box-shadow:inset 1px 0 0 0 #EBECED;   /* 设计稿 33:04857 内侧左描边 */
@@ -3471,18 +3466,18 @@ body.is-setting-drag{user-select:none}
 .ws-tools{position:absolute;left:0;top:68px;width:100%;height:32px}
 .ws-seg{
   position:absolute;left:0;top:2px;width:136px;height:28px;
-  border-radius:32px;background:var(--color-fill-1);display:flex;align-items:center;
+  border-radius:var(--ce-button-radius);background:var(--color-fill-1);display:flex;align-items:center;
 }
-/* 滑块：两段等宽（66 + 2 内边距），白色药丸整体平移，动效才不会和文字错位 */
+/* 滑块：两段等宽（66 + 2 内边距），白色滑块整体平移，动效才不会和文字错位 */
 .seg-thumb{
-  position:absolute;left:0;top:0;width:50%;height:28px;border-radius:32px;
+  position:absolute;left:0;top:0;width:50%;height:28px;border-radius:var(--ce-button-radius);
   background:var(--color-bg-1);box-shadow:inset 0 0 0 1px var(--color-border-2);
   transition:transform .26s cubic-bezier(.4,0,.2,1);
 }
 .ws-seg.is-b .seg-thumb{transform:translateX(100%)}
 .ws-seg-btn{
   position:relative;z-index:1;
-  flex:0 0 auto;width:50%;height:28px;border:0;border-radius:32px;background:transparent;
+  flex:0 0 auto;width:50%;height:28px;border:0;border-radius:var(--ce-button-radius);background:transparent;
   display:flex;align-items:center;justify-content:center;gap:0;
   font-size:13px;line-height:22px;font-weight:400;color:var(--color-text-1);cursor:pointer;
   transition:color .18s ease;
@@ -3499,9 +3494,9 @@ body.is-setting-drag{user-select:none}
 .ws-seg-btn .seg-ico .i14{flex:0 0 14px}
 .ws-tool-acts{position:absolute;right:0;top:4px;width:88px;height:24px;display:flex;gap:8px}
 .ws-tool-acts .iconbtn{position:relative;width:24px;height:24px;border-radius:4px}
-/* 搜索态：整行临时换成通栏搜索框（与侧栏同款：胶囊 + 主色描边，从右侧展开） */
+/* 搜索态：整行临时换成通栏搜索框（与侧栏同款：超椭圆 + 主色描边，从右侧展开） */
 .ws-search{
-  position:absolute;left:0;top:0;width:100%;height:32px;border-radius:32px;
+  position:absolute;left:0;top:0;width:100%;height:32px;border-radius:var(--ce-button-radius);
   background:var(--color-bg-1);
   box-shadow:inset 0 0 0 1.6px var(--color-primary-6);
   display:flex;align-items:center;
@@ -4665,16 +4660,16 @@ body.is-dock-resizing .dock-resizer::after{background:var(--color-primary-6)}
   font-size:12px;line-height:1;color:var(--color-text-3)}
 .dash-hd-r{margin-left:auto;display:flex;align-items:center;gap:8px}
 .dash-range{height:32px;padding:0 12px;display:inline-flex;align-items:center;gap:7px;border:0;cursor:pointer;
-  border-radius:999px;background:var(--color-bg-1);box-shadow:inset 0 0 0 1px var(--color-border-2);
+  border-radius:var(--ce-button-radius);background:var(--color-bg-1);box-shadow:inset 0 0 0 1px var(--color-border-2);
   font-size:13px;color:var(--color-text-2);font-variant-numeric:tabular-nums}
 /* 次要按钮规范：hover 只提亮底色，描边保持 --color-border-2 不变 */
 .dash-range{transition:background-color .16s ease}
 .dash-range:hover{background:var(--color-fill-1)}
 .dash-range svg{flex:none;color:var(--color-text-3)}
 .dash-ar{color:var(--color-text-4)}
-.dash-seg{height:32px;padding:3px;display:inline-flex;align-items:center;border-radius:999px;
+.dash-seg{height:32px;padding:3px;display:inline-flex;align-items:center;border-radius:var(--ce-button-radius);
   background:var(--color-bg-1);box-shadow:inset 0 0 0 1px var(--color-border-2)}
-.dash-seg button{height:26px;padding:0 12px;border:0;border-radius:999px;background:transparent;cursor:pointer;
+.dash-seg button{height:26px;padding:0 12px;border:0;border-radius:var(--ce-button-radius);background:transparent;cursor:pointer;
   font-size:13px;line-height:1;color:var(--color-text-2)}
 .dash-seg button:hover{background:var(--color-fill-1)}
 /* 选中段（蓝底白字）同样中粗 500 */
@@ -5120,7 +5115,7 @@ body.is-dock-resizing .dock-resizer::after{background:var(--color-primary-6)}
 .ntb-field .ntb-dd{left:88px;right:-1px;width:auto;padding:6px}
 .ntb-dd.is-open{display:flex}
 .ntb-dd.is-shown{opacity:1;transform:none}
-/* 单个 item：高 32，左内距 8（图标距下拉左缘 = 容器内距 6 + 8 = 14） */
+/* 单个 item 高 32，左右内距 12 */
 .ntb-dd-item{
   flex:none;width:100%;height:32px;padding:0 12px 0 8px;border:0;border-radius:8px;
   display:flex;align-items:center;gap:10px;background:transparent;
@@ -5286,8 +5281,7 @@ body.is-dock-resizing .dock-resizer::after{background:var(--color-primary-6)}
 }
 /*
  * 标准尺寸按钮（对齐官方 Button size="sm"）：
- * 高 32、字号 13/行高 20、内距 0 12、圆角 16（--dsw-radius-lg）。
- * 32 高配 16 圆角 = 半圆胶囊，圆角恰为高度的一半，两端是正圆弧。
+ * 高 32、字号 13/行高 20、内距 0 12、统一按钮圆角。
  * 图标 13×13，与文字间距由 Button 内部的 gap 决定，这里取 6。
  * 自动化页的 .am-btn 用的是同一套数值 —— 官方里「添加插件」和
  * 自动化的「新建」本就是同一个 Button size="sm" variant="primary"。
@@ -5295,7 +5289,7 @@ body.is-dock-resizing .dock-resizer::after{background:var(--color-primary-6)}
 .plg-btn{
   display:inline-flex;align-items:center;justify-content:center;gap:6px;
   height:32px;padding:0 12px;box-sizing:border-box;
-  border:.5px solid var(--color-border-2);border-radius:16px;background:var(--color-bg-1);
+  border:.5px solid var(--color-border-2);border-radius:var(--ce-button-radius);background:var(--color-bg-1);
   font-family:inherit;font-size:13px;line-height:20px;color:var(--color-text-1);
   cursor:pointer;white-space:nowrap;
   transition:background-color .14s ease,border-color .14s ease;
@@ -5310,7 +5304,7 @@ body.is-dock-resizing .dock-resizer::after{background:var(--color-primary-6)}
 /*
  * 「添加插件」是分裂按钮（官方 AddPluginMenu）：
  * 左侧主按钮（点击直接打开安装）+ 右侧紧贴的箭头按钮（点击展开安装方式菜单）。
- * 两者同高 32，左半只留左侧圆角、右半只留右侧圆角，合起来是一枚完整胶囊；
+ * 两者同高 32，左半只留左侧圆角、右半只留右侧圆角，合起来是一枚完整按钮；
  * 相接处的圆角归零，中间一条 0.5px 30% 白的分隔线。
  */
 .plg-add-group{display:inline-flex;flex:none;align-items:stretch}
@@ -5322,8 +5316,7 @@ body.is-dock-resizing .dock-resizer::after{background:var(--color-primary-6)}
   width:32px;padding:0;
   border-top-left-radius:0;border-bottom-left-radius:0;
   /* 右侧外缘要圆：箭头按钮是这组的最后一格，右角由它承担 */
-  /* 圆角必须跟主按钮一致（16 = 高度的一半），否则拼出来的胶囊右端是方角 */
-  border-top-right-radius:16px;border-bottom-right-radius:16px;
+  border-top-right-radius:var(--ce-button-radius);border-bottom-right-radius:var(--ce-button-radius);
   /* 选择器必须带上 .is-primary：那条规则的 border-color 是 (0,2,0)，
      单写 .plg-add-more (0,1,0) 会被它压掉，分隔线就变成主色、跟底色糊在一起。
      0.5px 在高分屏下渲染为半像素细线，与官方一致。 */
@@ -5495,13 +5488,12 @@ body.is-dock-resizing .dock-resizer::after{background:var(--color-primary-6)}
 .am-create-group{display:inline-flex;align-items:stretch}
 
 /* ---- 通用按钮：对齐官方 Button（outline / primary） ----
-   标准尺寸 = 官方 .headerAction：高 32、内距 0 12、圆角 16（= --dsw-radius-lg）。
-   32 高配 16 圆角刚好是「半圆胶囊」—— 圆角等于高度的一半，两端是正圆弧。
+   标准尺寸 = 官方 .headerAction：高 32、内距 0 12、统一按钮圆角。
    这条与插件页的 .plg-btn 必须完全一致：自动化页的「新建」和插件页的
    「添加插件」在官方就是同一个 Button size="sm" variant="primary"。 */
 .am-btn{
   display:inline-flex;align-items:center;justify-content:center;gap:6px;
-  height:32px;padding:0 12px;box-sizing:border-box;border-radius:16px;
+  height:32px;padding:0 12px;box-sizing:border-box;border-radius:var(--ce-button-radius);
   border:.5px solid var(--am-border-l4);
   background:var(--am-bg);color:var(--am-label-1);
   font:inherit;font-size:13px;line-height:20px;white-space:nowrap;cursor:pointer;
@@ -5514,8 +5506,7 @@ body.is-dock-resizing .dock-resizer::after{background:var(--color-primary-6)}
 .am-btn[disabled],.am-btn[aria-disabled="true"]{opacity:.5;cursor:not-allowed}
 .am-btn[disabled]:hover,.am-btn[aria-disabled="true"]:hover{background:var(--am-bg)}
 .am-btn.is-primary[disabled],.am-btn.is-primary[aria-disabled="true"]{background:var(--am-primary)}
-/* 分裂按钮：左半去掉右侧两个圆角，与箭头按钮拼成一枚完整胶囊。
-   左右两半各自只保留外侧圆角，合起来的轮廓仍是 16px 半圆两端。
+/* 分裂按钮：左半去掉右侧两个圆角，与箭头按钮拼成一枚完整按钮。
    ⚠ 下面这条必须把 .is-primary 一起写进选择器（(0,3,0)）：
    .am-btn.is-primary 的 border-color 是 (0,2,0)，单写 .am-create-more (0,1,0)
    会被它整条压掉，中间那条白色分隔线就变成主色、与底色糊成一片
@@ -5525,7 +5516,7 @@ body.is-dock-resizing .dock-resizer::after{background:var(--color-primary-6)}
 .am-create-more{
   width:32px;padding:0;
   border-top-left-radius:0;border-bottom-left-radius:0;
-  border-top-right-radius:16px;border-bottom-right-radius:16px;
+  border-top-right-radius:var(--ce-button-radius);border-bottom-right-radius:var(--ce-button-radius);
   border-color:var(--am-primary);
   border-left:.5px solid rgba(255,255,255,.3);
 }
@@ -5533,12 +5524,12 @@ body.is-dock-resizing .dock-resizer::after{background:var(--color-primary-6)}
 .am-create-more:hover{background:var(--color-primary-5);border-left-color:rgba(255,255,255,.3)}
 .am-create-more svg{width:12px;height:12px}
 
-/* ---- 状态筛选：胶囊 tab（进行中 / 已暂停 / 已结束 / 全部） ---- */
+/* ---- 状态筛选：超椭圆 tab（进行中 / 已暂停 / 已结束 / 全部） ---- */
 .am-filters{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-bottom:14px}
 .am-filter-tabs{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
 .am-filter-tab{
   display:inline-flex;flex:none;align-items:center;
-  height:28px;padding:0 10px;border:0;border-radius:14px;
+  height:28px;padding:0 10px;border:0;border-radius:var(--ce-button-radius);
   background:transparent;color:var(--am-label-3);
   font:inherit;font-size:14px;line-height:22px;white-space:nowrap;cursor:pointer;
   transition:background-color .15s,color .15s;
@@ -5740,10 +5731,10 @@ body.is-dock-resizing .dock-resizer::after{background:var(--color-primary-6)}
 .am-rule-row:last-child,
 .am-rule-row.is-last{border-bottom:0}
 .am-rule-label{flex:none;color:var(--am-label-1);font-size:14px;line-height:1.6}
-/* 右侧「值」按钮：胶囊、透明底，hover 才浮一层灰 */
+/* 右侧「值」按钮：超椭圆、透明底，hover 才浮一层灰 */
 .am-rule-value{
   display:flex;flex:0 1 auto;align-items:center;gap:6px;min-width:0;
-  min-height:32px;padding:0 8px;margin:0;border:none;border-radius:18px;
+  min-height:32px;padding:0 8px;margin:0;border:none;border-radius:var(--ce-button-radius);
   background:transparent;color:var(--am-label-1);
   font:inherit;font-size:14px;line-height:1.6;text-align:left;cursor:pointer;
   transition:background-color .15s;
@@ -5754,12 +5745,12 @@ body.is-dock-resizing .dock-resizer::after{background:var(--color-primary-6)}
 .am-rule-value[disabled]:hover{background:transparent}
 /* .am-rule-input 已删：官方那一版是可内联编辑的输入框，我们这边规则值
    统一用 .am-rule-value（点击后弹层选），没有就地输入态，故零引用。 */
-/* 星期几：七个可切的小胶囊，右对齐换行 */
+/* 星期几：七个可切的小按钮，右对齐换行 */
 .am-rule-weekdays{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:4px;padding:6px 0}
 .am-weekday{
   flex:none;display:inline-flex;align-items:center;justify-content:center;
   min-width:32px;height:28px;padding:0 8px;border:.5px solid var(--am-border-l4);
-  border-radius:14px;background:transparent;color:var(--am-label-2);
+  border-radius:var(--ce-button-radius);background:transparent;color:var(--am-label-2);
   font:inherit;font-size:12px;line-height:18px;cursor:pointer;
   transition:background-color .15s,border-color .15s,color .15s;
 }
@@ -5822,7 +5813,7 @@ body.is-dock-resizing .dock-resizer::after{background:var(--color-primary-6)}
   flex:1;min-width:0;overflow:hidden;color:var(--am-label-3);
   font-size:12px;text-overflow:ellipsis;white-space:nowrap;
 }
-/* 保存条的按钮尺寸已由 .am-btn 统一为 32px 胶囊，这里不再重复声明 */
+/* 保存条的按钮尺寸已由 .am-btn 统一为 32px 高，这里不再重复声明 */
 .am-save-footer .am-btn{font-size:13px}
 
 /* ---- 下拉菜单（创建方式 / 更多操作） ---- */
@@ -6029,6 +6020,70 @@ body.is-dock-resizing .dock-resizer::after{background:var(--color-primary-6)}
 .plg-more[hidden]{display:none}
 .plg-list[hidden]{display:none}
 
+</style>
+<style id="ce-workspace-surfaces">
+:root { --ce-button-radius: 8px; --ce-join-radius: 4px; }
+/* Standalone workspace shell. Keep the embedded department page isolated. */
+@supports (corner-shape: superellipse(2.07038933)) {
+  :root { --ce-squircle-ratio: 1.8; --ce-squircle-shape: superellipse(2.07038933); }
+  :root {
+    --ce-button-radius: calc(8px * var(--ce-squircle-ratio));
+    --ce-join-radius: calc(4px * var(--ce-squircle-ratio));
+  }
+  :is(.cbs-create,.cal-seg,.cal-seg-thumb,.cal-seg-b,.feat,.feat-arrow,.mg-item,.tool-mode,
+      .model-sel,.ws-tabs,.tab-thumb,.ws-tab,.ws-dd,.ws-model,.ws-pill,.ws-split-arrow,
+      .ws-seg,.seg-thumb,.ws-seg-btn,.dash-range,.dash-seg,.dash-seg button,.plg-btn,.plg-add-more,
+      .am-btn,.am-create-more,.am-filter-tab,.am-rule-value,.am-weekday,.sb-search,.ws-search) {
+    corner-shape:var(--ce-squircle-shape);
+  }
+  :is(.cal-dlg,.cal-pp,.cal-dd,.cal-cp,.wsmenu,.mg-card,.row-menu,.ctxmenu,.pmenu,
+      .rail-more-menu,.cm-menu,.wm-menu,.nt-menu,.hmenu,.viewmenu,.ntb-dialog,.ntb-dd,
+      .plg-add-menu,.am-menu,.plg-card,.plg-card-head,.settings,.st-body,.wt-empty,.ws-art,
+      .guide-entry,.dash,.spc,.msg-user-text), .plg-card .plg-title::after {
+    corner-shape:var(--ce-squircle-shape); border-radius:calc(12px * var(--ce-squircle-ratio));
+  }
+  :is(.user-pop,.suggest,.qcard,.am-modal,.msg-bot,.composer-dock,.ws-compose,.am-rule-rows) {
+    corner-shape:var(--ce-squircle-shape); border-radius:calc(16px * var(--ce-squircle-ratio));
+  }
+  :is(.cal-meet-card,.dcard,.dstat,.md-code) {
+    corner-shape:var(--ce-squircle-shape); border-radius:calc(10px * var(--ce-squircle-ratio));
+  }
+  :is(.cal-toast,.ntb-card,.ntb-toast,.ws-task,.fc-main,.fc-sub) {
+    corner-shape:var(--ce-squircle-shape); border-radius:calc(8px * var(--ce-squircle-ratio));
+  }
+  .tipbox { corner-shape:var(--ce-squircle-shape); border-radius:calc(6px * var(--ce-squircle-ratio)); }
+}
+/* Common actions, menus and field focus in the standalone workspace. */
+:is(.cal-btn,.cal-in,.cal-ta,.cal-sel,.am-field-input,.am-search-field,.am-instruction,
+    .ntb-btn,.ntb-add,.settings button:not([aria-label],.st-close),
+    .am-modal .am-btn:not(.am-create-more,.am-create-primary)) {
+  corner-shape:var(--ce-squircle-shape,round);border-radius:var(--ce-button-radius);
+}
+body .ntb-field .ntb-dd, body :is(.wsmenu,.row-menu,.ctxmenu,.pmenu,.rail-more-menu,.cm-menu,.wm-menu,.nt-menu,.hmenu,
+  .viewmenu,.plg-add-menu,.am-menu,.cal-dd,.cal-pp,.cal-cp,.ntb-dd,.user-pop) {
+  padding-inline:12px;corner-shape:var(--ce-squircle-shape,round);
+}
+body :is(.cal-dd-i,.cal-pp-i,.cal-cp-i,.ntb-dd-item,.am-menu-item,.plg-add-item,.wsmenu-new) {padding-inline:12px}
+body :is(.cal-in,.cal-ta,.cal-sel,.am-field-input,.am-search-field,.am-instruction):focus-within {
+  border-color:var(--color-primary-6);box-shadow:inset 0 0 0 .6px var(--color-primary-6);
+}
+body :is(.we-btn,.wb-btn,.mg-iconbtn,.ntb-field,.ntb-editor,.am-stepper input,.cal-search,
+  .cal-search-i,.wsmenu-item,.rm-item,.ctx-item,.p-item,.up-item,.nt-item,.fc-item,.hm-item,
+  .vm-item,.ntb-dd-item,.cal-dd-i,.cal-pp-i,.cal-cp-i,.am-menu-item,.plg-add-item,.wsmenu-new) {
+  corner-shape:var(--ce-squircle-shape,round);border-radius:var(--ce-button-radius);
+}
+body :is(.cal-search-in,.cal-search-i,.wsmenu-item,.rm-item,.ctx-item,.p-item,.up-item,.nt-item,
+  .fc-item,.hm-item,.vm-item) {padding-inline:12px}
+.wsmenu-item .wsmenu-txt {padding-inline-end:18px}
+.wsmenu-item .wsmenu-tick {right:12px}
+body :is(.ntb-field,.ntb-editor,.am-stepper input):focus-within {
+  box-shadow:inset 0 0 0 .6px var(--color-border-3);
+}
+.cal-search:focus-within {box-shadow:inset 0 0 0 .6px var(--color-border-2),var(--shadow-float)}
+.ws-compose:focus-within {box-shadow:0 1px 4px rgba(0,0,0,.04),inset 0 0 0 1.6px var(--color-border-3)}
+.composer-box:focus-within {box-shadow:0 0 0 1.6px var(--color-border-2),var(--shadow-suggest)}
+.tab-thumb,.seg-thumb,.cal-seg-thumb {box-shadow:inset 0 0 0 1px var(--color-border-2)}
+@media (prefers-reduced-motion:reduce) { .tab-thumb,.seg-thumb,.cal-seg-thumb {transition:none} }
 </style>
 </head>
 <body>
