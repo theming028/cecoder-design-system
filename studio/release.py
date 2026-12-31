@@ -4,17 +4,17 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 S = ROOT / 'studio'
-COMMON = '''WORKFLOW.md index.html space.html route.mjs context.mjs decisions.mjs inventory.mjs catalog.json base.css brand.css
+COMMON = '''WORKFLOW.md index.html space.html route.mjs context.mjs recognition.mjs component-aliases.json decisions.mjs inventory.mjs catalog.json base.css brand.css
 nova-api.json nova-runtime.css nova-runtime.js page.mjs pattern.mjs patterns.mjs design-decision.mjs fidelity.mjs
 renovation-registry.json mapping-proof.mjs page-layout.mjs page-layout.css mastergo-plan.mjs audit.mjs
-mount.mjs workspace-policy.mjs asset-workspace.json approval-workspace.json approval.js
+mount.mjs workspace-policy.mjs asset-workspace.json approval-workspace.json approval.js prototype.html upgraded.html upgrade-example.md
 prd.mjs prd-view.js prd-plan.mjs prd-example.json state-demo.js state-workspace.json
 review-draft.js draft-workspace.json LICENSE-Geist.txt LICENSE-shadcn.txt THIRD-PARTY-NOTICES.txt utils.ts'''
 DEV = '''release.py package.json package-lock.json verify-report.mjs build.mjs build-runtime.mjs
 check-p3h.mjs preview-layout.json variant-matrix.json controls.ts MoreExamples.tsx aspect.webp
 geist.woff2 evilrabbit.png maxleiter.png shadcn.png overlay-scroll.js renovation-business.mjs
 renovation-composite.mjs renovation-layout.mjs renovation-rules.mjs renovation-sort.mjs
-app.jsx Coverage.jsx demo.jsx gallery.jsx mastergo-review.jsx page-header-demo.jsx pattern-picker.jsx
+app.jsx upgrade.jsx Coverage.jsx demo.jsx gallery.jsx mastergo-review.jsx page-header-demo.jsx pattern-picker.jsx
 pixel-review.jsx records-demo.jsx renovation-actions.jsx renovation-content.jsx renovation-fields.jsx
 renovation-navigation.jsx renovation-quality.jsx renovation-view.jsx start.jsx token-doc.jsx transform.jsx variants.jsx
 cecoder-states.css pattern-picker.css renovation-actions.css renovation-fields.css renovation-quality.css shadcn.css theme.css token-doc.css'''
@@ -77,7 +77,7 @@ def smoke(blob):
             result=node('studio/context.mjs',*case.split())
             require(json.loads(result.splitlines()[0])['route']==case.split()[0] and '## ' in result,case)
         catalog=json.loads((Path(d)/'studio/catalog.json').read_bytes())
-        for route in ['html-renovation','mastergo-to-html']:
+        for route in ['html-renovation','mastergo-to-html','prototype-upgrade']:
             ctx=node('studio/context.mjs',route,*[c['slug'] for c in catalog])
             header=json.loads(ctx.splitlines()[0]);contract=header['designContract']
             require('## 设计基础与组件决策' in ctx and len(header['items'])==len(catalog),route)

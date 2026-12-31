@@ -1,7 +1,7 @@
 // CECoder 使用版：按目录查决策；+ 为组合，- 表示无直接 Nova 等价。候选不是复用证明。
-import {readFileSync} from 'node:fs'
-const load=file=>JSON.parse(readFileSync(new URL(file,import.meta.url),'utf8'))
-const catalog=load('catalog.json'),api=load('nova-api.json').modules
+import catalog from './catalog.json' with { type: 'json' }
+import manifest from './nova-api.json' with { type: 'json' }
+const api=manifest.modules
 const lines=`affix|-|滚动到阈值吸附|永久固定栏|上下边界、滚动父级及遮挡
 alert|Alert|页内持续提示|短暂消息|语义级别、关闭后内容位置
 anchor|-|页内目录定位|路由切换|哈希、焦点与吸顶偏移
@@ -32,7 +32,7 @@ icon|-|语义或装饰图形|图标操作按钮|资源、尺寸、可访问名�
 image|AspectRatio|有比例约束的图片|实体头像|原资源、裁切、替代文本及失败
 input|Input|单行自由输入|联想或多行|输入法、只读、占位与清空
 input-number|Input|数值编辑|保留前导零的编号|步长、精度、上下限和空值
-input-tag|Input+Tag|录入多个标签|静态标签组|去重、退格删除及超长滚动
+input-tag|TagInput|录入多个标签|静态标签组|去重、退格删除及超长滚动
 layout|-|页面骨架|单个内容块|固定区、滚动区与源断点
 link|-|跳转目的地|执行命令|href、打开方式和键盘访问
 list|Item|同构条目集合|列间比较表|业务键、选中及条目动作

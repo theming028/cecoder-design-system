@@ -12,7 +12,13 @@ description: >-
 
 ## 最小读取
 
-选路后优先执行 `node studio/context.mjs 路线ID [章节或组件名…]`，只返回必要规范和匹配项。例如 `node studio/context.mjs new-page prd DataList`。可加 state（状态）、offline（离线）、accept（验收）；翻新可加 decision、sort、mapping。组件用精确导出名或目录 slug，映射需另核实。组合装配另查 process-shell；未含专项规则时再查 WORKFLOW.md 对应段落，不通读源码目录或运行时。
+选路后优先执行 `node studio/context.mjs 路线ID [章节或组件名…]`，只返回必要规范和匹配项。例如 `node studio/context.mjs new-page prd DataList`。可加 state（状态）、offline（离线）、accept（验收）；翻新可加 decision、sort、mapping。组件可按中文别名、图层名、目录 slug 或精确导出名检索。组合装配另查 process-shell；未含专项规则时再查 WORKFLOW.md 对应段落，不通读源码目录或运行时。
+
+## 翻新和还原先做实例映射
+
+1. 原型按状态用 `studio/inventory.mjs` 的 `captureInventory` 采集，保存 `{state, rows, gaps}`。设计稿按画板提取实例 `id`、`componentName`、`layerName`、`variant`、`state`。保留原始 ID 和父子关系，勿把文案当组件名。
+2. 运行 `node studio/context.mjs html-renovation --nodes nodes.json --compact`，低保真 HTML 视觉升级改用 `prototype-upgrade`，画板改用 `mastergo-to-html`。若没有 Node，按 `studio/component-aliases.json` → `studio/catalog.json` → `studio/decisions.mjs` → `studio/nova-api.json` 对照，并读取对应源文件。详见 `studio/WORKFLOW.md` 首节。
+3. 按 ID 记录候选、行为依据、真实导出、变体与未决项。仅在行为和结构一致后引用 `declaration` 中的具名组件，按 `props` 和源码核对属性。`review`、`unknown` 不自动换件。禁止把目录名称直接当 Nova 导出或属性。逐实例验证渲染和交互后才计为复用。
 
 ## 交付分工与规范入口
 
@@ -22,9 +28,10 @@ description: >-
 
 ## 决定做什么
 
+- **prototype-upgrade**　产品经理已有 AI 生成的 HTML，希望翻新成符合 CECoder 的高保真页面时默认走此路线。先读 `studio/WORKFLOW.md` 的「原型高保真翻新」。原型提供业务、层级、状态和流程，Studio 提供视觉。默认保留分区和顺序，允许重排时才调整布局。不以旧原型像素为验收基准。无需 MasterGo。交付可操作离线 HTML、可编辑实现、组件对照表和验收记录。
 - **html-renovation**：HTML 原型是布局、视觉和业务基准。只在原位置逐实例替换真实 Nova 组件；保留组件外样式、容器、断点与原交互，不自动重排。只有截图无法验证业务行为。
 - **mastergo-to-html**：批准画板是布局和视觉基准。按同一图层层级、尺寸和约束搭建容器；逐实例使用真实 Nova 组件。核实页面、Frame 与读取权限；缺失时说明阻塞，不用类似示例代替。若另有 HTML，仅按授权取业务行为。
-- 两条路线都必须执行 `studio/WORKFLOW.md` 的「保真换件 → 执行规范：基准、实例、状态与证据」（两路 `context.mjs` 默认返回）。检查自绘、隐藏及动态控件和复合子项；真实挂载、最终计算样式与业务重放分别举证。下拉触发器与浮层分别验，不连带修改。未覆盖、越界变化或行为未验证，只交候选；仅在明确要求时另存装配版。
+- 仅 html-renovation 和 mastergo-to-html 两条保真路线必须执行 `studio/WORKFLOW.md` 的「保真换件 → 执行规范：基准、实例、状态与证据」（两路 `context.mjs` 默认返回）。检查自绘、隐藏及动态控件和复合子项；真实挂载、最终计算样式与业务重放分别举证。下拉触发器与浮层分别验，不连带修改。未覆盖、越界变化或行为未验证，只交候选；仅在明确要求时另存装配版。
 - 页面反馈按 `studio/WORKFLOW.md` P5-E 选用 PageState，区分无数据、无结果、无权限和失败；保留输入，禁止重复提交，不凭空补业务状态。
 - **new-page**：从需求新建。明确角色、主任务、字段及结果；模拟数据做标记，不补造权限和业务规则。只读列表或单级审批按 WORKFLOW.md 的 P5-D 由 AI 整理清单并运行 `node studio/prd.mjs 需求.json 新页面.html`；其他需求按模式定制，不删减需求套模板。
 - **process-shell**：将可信独立 HTML 装入公共工作空间。业务仅进入新文件 `#process-slot iframe`，外壳只按确认配置切换菜单状态和框架路径。仅接入时不翻新。先翻新、还原或新建再接入时，先验证独立页，再装配，不能二选一。

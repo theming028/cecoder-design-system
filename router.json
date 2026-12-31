@@ -3,9 +3,9 @@
   "entryDoc": "SKILL.md",
   "defaultSystem": "studio",
   "studioGuide": "studio/WORKFLOW.md",
-  "componentAssets": ["studio/catalog.json", "studio/nova/", "studio/base.css", "studio/brand.css"],
+  "componentAssets": ["studio/component-aliases.json", "studio/recognition.mjs", "studio/nova-api.json", "studio/catalog.json", "studio/nova/", "studio/base.css", "studio/brand.css"],
   "preflight": "node studio/route.mjs html-renovation html；参数为任务 ID 和已确认的材料标记。需后续装配时另加 mount。仅检查声明，不读取用户原件。",
-  "selection": "仅审查优先只读；按批准稿还原、按原型翻新、按需求新建三选一；基准冲突先询问。前两条锁定源布局与风格，只换真实组件，只有明确要求才另存装配版。",
+  "selection": "仅审查优先只读；低保真 HTML 按设计系统升级用 prototype-upgrade，原位换件用 html-renovation，批准稿还原用 mastergo-to-html，新建用 new-page。仅原位换件和批准稿还原锁定源视觉。布局重排和装配分别按用户授权。",
   "designContract": {
     "version": 1,
     "sources": ["studio/base.css", "studio/brand.css", "studio/catalog.json", "studio/nova-api.json"],
@@ -40,6 +40,7 @@
     }
   },
   "studioRules": [
+    {"id":"prototype-upgrade", "start":"upgrade", "when":"产品经理将 AI 原型 HTML 翻新成 CECoder 高保真页面", "baseline":"source-business-studio-visual", "requires":{"html":"脱敏原型 HTML 与必要资源"}, "workflow":"原型高保真翻新", "components":true, "read":["studio/inventory.mjs","studio/decisions.mjs","studio/page.mjs","studio/approval.js"], "produce":["高保真独立 HTML 与可编辑实现","源实例映射、交互验收记录与差异"], "verify":["业务输入、权限、状态、校验及结果不漂移","真实 Nova 组件与品牌变量","同视口回放主路径及异常恢复"]},
     {"id":"html-renovation", "start":"transform", "when":"已有 HTML 翻新", "baseline":"locked-prototype", "requires":{"html":"脱敏 HTML 原型及必要资源"}, "workflow":"HTML 翻新", "components":true, "read":["studio/fidelity.mjs","studio/decisions.mjs","studio/inventory.mjs","studio/renovation-registry.json","studio/mapping-proof.mjs","studio/audit.mjs"], "produce":["原布局独立 HTML","实例映射、保真对账与未解决项"], "verify":["逐实例对账：含自绘、隐藏/动态与复合子项","同状态布局锚点、组件外截图与最终 Token 样式","触发器和浮层独立验收；Nova 真实挂载与业务结果重放"]},
     {"id":"mastergo-to-html", "start":"mastergo", "when":"按 MasterGo 批准稿还原", "baseline":"confirmed-frame", "requires":{"page":"文件与页面标识","frame":"目标画板","access":"已核实读取权限"}, "workflow":"MasterGo → HTML", "components":true, "read":["studio/fidelity.mjs","studio/mastergo-plan.mjs"], "produce":["PLAN.md 与 COMPONENTS.md","mastergo-plan.json 与保真对账","原布局独立 HTML","节点映射与差异图"], "verify":["批准画板与图层一致；逐实例核查复合子项","同视口同 DPR 布局锚点、整帧差异与最终 Token 样式","触发器与浮层分验；Nova 真实调用、交互与未定义状态"]},
     {"id":"new-page", "start":"fresh", "when":"从需求新建", "baseline":"requirements", "requires":{"brief":"角色、主任务与预期结果"}, "workflow":"资产与优先级", "components":true, "read":["studio/pattern.mjs","studio/prd.mjs"], "produce":["独立 HTML","需求映射与模拟数据说明"], "verify":["主任务可完成","空、错、加载与权限分支","键盘可达"]},

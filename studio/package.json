@@ -8,7 +8,7 @@
     "dist:use": "python release.py use --write",
     "dist:dev": "python release.py dev --write",
     "build": "node build.mjs",
-    "test": "node test.mjs && node check-p4a.mjs && node check-p4b.mjs && node check-p5c.mjs && node check-sort.mjs && node check-p4d.mjs && node check-p4e.mjs && node check-p4f.mjs && node check-p5a.mjs && node check-header.mjs && node check-records.mjs && node check-panels.mjs && node check-prd.mjs && node check-state.mjs && node check-fidelity.mjs",
+    "test": "node check-recognition.mjs && node check-upgrade.mjs && node test.mjs && node check-p4a.mjs && node check-p4b.mjs && node check-p5c.mjs && node check-sort.mjs && node check-p4d.mjs && node check-p4e.mjs && node check-p4f.mjs && node check-p5a.mjs && node check-header.mjs && node check-records.mjs && node check-panels.mjs && node check-prd.mjs && node check-state.mjs && node check-fidelity.mjs",
     "verify": "npm run build && npm test",
     "verify:report": "node verify-report.mjs"
   },

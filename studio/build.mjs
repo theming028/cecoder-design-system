@@ -112,6 +112,7 @@ write(
     states: states.map((s) => s.name || s),
   })),
 );
+write('component-aliases.json', Object.fromEntries(routes.map(({slug,sem})=>[slug, sem.aliases])));
 write('renovation-registry.json', makeRegistry(json('catalog.json')));
 console.log(Object.groupBy(routes, (x) => x.kind)["官方"].length, "direct");
 fs.writeFileSync(
@@ -188,3 +189,9 @@ fs.writeFileSync(
   "index.html",
   `<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>CECoder Design System</title><style id="ce-studio-theme">${fs.readFileSync(".generated.css", "utf8")}</style><body><div id="root"></div><script id="app">${script}</script></body></html>`,
 );
+
+// Rebuild the offline before/after example from the exact Nova runtime in this kit.
+const example = '.generated.upgraded.html';
+fs.rmSync(example,{force:true});
+execFileSync(process.execPath,['page.mjs','approval.js',example]);
+fs.renameSync(example,'upgraded.html');

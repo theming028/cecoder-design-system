@@ -12,7 +12,7 @@
 <header>
 <h1>CECoder Studio 使用指南</h1>
 <p>产品经理和设计师可以用 Studio 查组件、选页面方案，并把需求或设计稿整理成 AI 可执行的任务。</p>
-<div class="actions"><a href="00-从这里开始.html">打开 Studio</a><a href="studio/index.html#tokens">查看设计变量</a><a href="studio/index.html#nova/button">浏览组件</a></div>
+<div class="actions"><a href="studio/index.html#start/upgrade">翻新我的 HTML</a><a href="00-从这里开始.html">打开 Studio</a><a href="studio/index.html#tokens">查看设计变量</a><a href="studio/index.html#nova/button">浏览组件</a></div>
 </header>
 <main>
 <section>
@@ -23,18 +23,25 @@
 <li>在能读取本地文件的 AI 工作区打开整个解压目录，把说明和脱敏材料一同交给 AI。Studio 页面负责浏览和整理任务，页面生成在 AI 工作区完成。</li>
 </ol>
 </section>
-<section class="columns">
+<section>
+<h2>产品经理已有 AI 生成的 HTML</h2>
+<p>无需设计稿。把低保真原型中的业务做成可操作的 CECoder 页面。想先看看效果？打开<a href="studio/prototype.html">原型</a>和<a href="studio/upgraded.html">高保真页</a>，分别试一次「待审批 → 详情 → 驳回」。</p>
+<ol><li>打开<a href="studio/index.html#start/upgrade">高保真翻新助手</a>，选择脱敏 HTML。系统只读文件结构，不运行脚本。下载组件清单及对照表。</li>
+<li>用自己的话填写一条关键流程和不可改变的规则。默认保留原页面分区和顺序，只有允许重排时才勾选调整布局。</li>
+<li>让能读写本地文件、运行 Node.js 的 AI 打开完整解压目录。把原型、资源文件夹、组件清单、对照表和生成的任务说明一起交给它。没有动态内容时可补充脱敏录屏。不要只交截图。</li>
+<li>收回独立 HTML、可编辑实现、组件对照表和验收记录。重新打开页面，按照原路径核对结果，并在助手中勾选和下载验收记录。失败项写明步骤、预期和现状交给 AI 修复。</li></ol>
+<p><strong>没有命令行环境时</strong>，可以先完成盘点与任务整理。请在能读取完整目录和运行 Node.js 的 AI 工作区生成离线成品。页面不会自动连接外部模型。</p></section><section class="columns">
 <article>
 <h2>产品经理</h2>
 <h3><a href="studio/index.html#start/fresh">从需求新建页面</a></h3>
 <p>准备 PRD 或简短需求，写清用户角色、字段、主操作、权限和失败后怎么恢复。要求交付可操作 HTML、需求映射和待确认项。</p>
-<h3><a href="studio/index.html#start/transform">翻新已有原型</a></h3>
-<p>提供脱敏 HTML、配套资源和主要操作说明。标出要保留的布局、流程与校验规则，要求交付控件对照表和交互验证记录。</p>
+<h3><a href="studio/index.html#start/transform">保留原样式，原位换件</a></h3>
+<p>提供脱敏 HTML、配套资源和主要操作说明。标出要保留的布局、流程与校验规则，要求 AI 先列出每个控件的来源、点击结果和实际组件名。例如，选择部门后回写字段应查 Select，展开“更多”并执行命令应查 DropdownMenu。待确认项单列，完成后交付交互验证记录。</p>
 </article>
 <article>
 <h2>设计师</h2>
 <h3><a href="studio/index.html#start/mastergo">还原高保真设计稿</a></h3>
-<p>提供有访问权限的 MasterGo 页面、目标画板名、视口尺寸和关键交互。先确认 AI 工作区能读取目标画板，再确认布局方案与组件映射。要求交付 HTML、同尺寸对比图和差异清单。</p>
+<p>提供有访问权限的 MasterGo 页面、目标画板名、视口尺寸和关键交互。先确认 AI 工作区能读取目标画板，再确认布局方案与组件映射。尽量保留组件名、变体和状态，例如 Button / Primary / Disabled。只有截图时补充操作说明。要求交付 HTML、同尺寸对比图和差异清单。</p>
 <h3><a href="studio/index.html#start/space">接入公共工作空间</a></h3>
 <p>提供部门页面 HTML 和一条主要操作路径，检查中间工序可用，并对照左右公共区域。</p>
 </article>

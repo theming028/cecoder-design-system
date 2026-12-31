@@ -137,7 +137,7 @@ function Home() {
             "transform",
             Workflow,
             "产品经理",
-            "导入 HTML，查看实例对账，导出翻新草稿。",
+            "将 AI 原型 HTML 翻新为 CECoder 高保真页。",
           ],
           [
             "mastergo",
@@ -152,7 +152,7 @@ function Home() {
             "保留工作空间双侧框架，仅替换中间内容。",
           ],
         ].map(([k, I, r, d]) => (
-          <button className="panel tile" key={k} onClick={() => go('start/'+k)}>
+          <button className="panel tile" key={k} onClick={() => go('start/'+(k==='transform'?'upgrade':k))}>
             <div className="line dim">
               <I size={19} />
               {r}

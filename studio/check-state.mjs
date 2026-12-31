@@ -50,7 +50,17 @@ try{
  for(const width of [1440,1360]){
   await p.setViewportSize({width,height:900});await p.goto(pathToFileURL(shell).href);const r=p.frameLocator('#process-slot iframe'),field=r.locator('textarea'),search=r.getByLabel('搜索交付记录'),click=name=>btn(r,name).click()
   await field.fill('   ');await click('保存');await r.getByText('请填写交付说明').waitFor();assert(await field.evaluate(n=>n===document.activeElement));await field.fill('未丢失的输入');await search.fill('未匹配');await phase(r,'no-results');await click('清空条件');assert(await search.evaluate(n=>n===document.activeElement));assert.equal(await field.inputValue(),'未丢失的输入')
-  await click('模拟提交失败');await phase(r,'submitting');assert(await field.isDisabled());await phase(r,'submit-error');assert.equal(await field.inputValue(),'未丢失的输入');await btn(r,'重新提交').evaluate(n=>{n.click();n.click()});await phase(r,'success');await r.getByText('本次已保存 1 次').waitFor();assert.equal(await field.inputValue(),'未丢失的输入');assert(await r.locator('body').evaluate(n=>n.scrollWidth<=innerWidth+1))
+  // Record the transient render inside the frame, before the driver can miss the 650 ms window.
+  await r.locator('[data-slot=page-state]').evaluate(host=>{
+   const observer=new MutationObserver(()=>{
+    if(host.dataset.phase!=='submitting')return
+    host.dataset.observedLock=String(host.querySelector('textarea')?.disabled)
+    observer.disconnect()
+   })
+   observer.observe(host,{attributes:true,attributeFilter:['data-phase']})
+  })
+  await click('模拟提交失败')
+  await phase(r,'submit-error');assert.equal(await r.locator('[data-slot=page-state]').getAttribute('data-observed-lock'),'true');assert.equal(await field.inputValue(),'未丢失的输入');await btn(r,'重新提交').evaluate(n=>{n.click();n.click()});await phase(r,'success');await r.getByText('本次已保存 1 次').waitFor();assert.equal(await field.inputValue(),'未丢失的输入');assert(await r.locator('body').evaluate(n=>n.scrollWidth<=innerWidth+1))
  }
  assert.deepEqual(errors,[]);if(process.argv[2])fs.copyFileSync(shell,process.argv[2],fs.constants.COPYFILE_EXCL);console.log('PASS 11 phases, 5 widths, light/dark, keyboard, retry, isolation, double submit, two shells')
 }finally{await b.close();fs.rmSync(tmp,{recursive:true,force:true})}

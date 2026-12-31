@@ -520,6 +520,7 @@ export function Transform() {
   return (
     <>
       <h1>原型组件盘点 · 映射草稿</h1>
+      <a className="text-primary" href="#start/upgrade">想按 CECoder 重做页面视觉？打开 HTML 高保真翻新 →</a>
       <p className="dim my-3">
         本地静态解析 ·
         不执行原脚本，不上传文件。请先去除敏感信息。这里仅用于盘点和试配：预览与导出不保留完整源样式、动态内容或业务事件，不是保真换件成品。
