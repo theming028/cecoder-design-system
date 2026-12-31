@@ -1,0 +1,77 @@
+{
+  "component": "Icon",
+  "aliases": [
+    "图标",
+    "icon",
+    "线性图标"
+  ],
+  "purpose": "以视觉符号辅助文字表达含义，或替代文字承载已约定俗成的动作，降低阅读成本。",
+  "use_when": [
+    "按钮/菜单项前补充语义，让动作更快被识别",
+    "表格操作列用图标收纳空间受限的操作",
+    "状态标记旁用图标强化色弱用户的可辨性",
+    "空状态、结果页用大尺寸图标表达情绪与结论"
+  ],
+  "do_not_use_when": [
+    {
+      "condition": "图标单独承载一个不常见含义，用户需猜测",
+      "instead": "Icon + Typography 文字并置"
+    },
+    {
+      "condition": "用图标替代按钮的点击区域",
+      "instead": "Button 的 icon 属性，由 Button 提供可点击语义"
+    },
+    {
+      "condition": "需要用图片或插画表达复杂场景",
+      "instead": "Image 或 Empty 的图片插画"
+    },
+    {
+      "condition": "图标作为唯一状态区分手段（如仅靠颜色/形状区分）",
+      "instead": "Icon + Tag 文字标签"
+    }
+  ],
+  "states": [
+    "default",
+    "loading"
+  ],
+  "variants": {
+    "hierarchy": [
+      "line",
+      "filled",
+      "iconfont"
+    ],
+    "size": [
+      "mini",
+      "small",
+      "medium",
+      "large",
+      "default"
+    ]
+  },
+  "rules": [
+    "颜色必须继承 currentColor，不单独写颜色值",
+    "同一层级图标尺寸统一，不得混用 16px 与 20px",
+    "仅装饰用途的图标必须加 aria-hidden=\"true\"",
+    "语义图标必须配 aria-label 或毗邻文字",
+    "旋转加载图标使用 loading 态，不自造 CSS 旋转"
+  ],
+  "pairs_with": [
+    "Button: 通过 icon 属性放入，与文案间距 4~8px",
+    "Menu: 作为菜单项前置，所有项图标宽度对齐",
+    "Input: 搜索框前置搜索图标、密码框后置显隐图标",
+    "Empty: 作为空状态大图标，尺寸 48~64px",
+    "TableRow: 操作列图标按钮不超过 3 个，超出收进 Dropdown"
+  ],
+  "decision_priority": [
+    "若图标含义有歧义 → 文字优先于纯图标",
+    "若需要点击 → Button 优先于裸 Icon",
+    "若需表达状态 → Tag 文字优先于图标形变"
+  ],
+  "anti_patterns": [
+    "裸 Icon 挂 click 事件当按钮用，无键盘可达与焦点环",
+    "用颜色区分图标含义，色弱用户无法识别",
+    "同一区域图标尺寸与描边粗细不一致",
+    "自造 SVG 路径替代设计系统图标集",
+    "装饰图标未加 aria-hidden 导致读屏重复播报"
+  ]
+}

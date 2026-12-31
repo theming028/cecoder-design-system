@@ -1,0 +1,71 @@
+{
+  "component": "PageHeader",
+  "aliases": [
+    "页头",
+    "标题区",
+    "返回 + 标题",
+    "页面头部操作区"
+  ],
+  "purpose": "组合返回、面包屑、页面标题与主操作区，为每个业务页提供统一的头部信息结构。",
+  "use_when": [
+    "详情页需要返回上级并提供页面级操作",
+    "新建/编辑页需要标题与提交按钮",
+    "页面需要同时展示层级路径与主操作",
+    "需要在头部下方补充标签页或筛选区"
+  ],
+  "do_not_use_when": [
+    {
+      "condition": "弹层内部需要标题",
+      "instead": "Modal 或 Drawer 自带的标题区"
+    },
+    {
+      "condition": "只是区块小标题",
+      "instead": "Typography 的 title"
+    },
+    {
+      "condition": "列表页只需要一行筛选条件",
+      "instead": "非组件: 直接使用筛选栏结构"
+    },
+    {
+      "condition": "需要的是全局顶栏",
+      "instead": "Layout 的 Header"
+    }
+  ],
+  "states": [
+    "default",
+    "hover"
+  ],
+  "variants": {
+    "hierarchy": [
+      "default",
+      "back",
+      "breadcrumb",
+      "extra",
+      "footer"
+    ]
+  },
+  "rules": [
+    "主操作放在页头右侧，最多一个 primary",
+    "返回按钮必须回到真实上级，不用 history.back 兜底",
+    "标题不得省略号截断，过长时缩短文案",
+    "页头下方扩展区（footer）用于放 Tabs 或筛选，不放主操作"
+  ],
+  "pairs_with": [
+    "Breadcrumb: 置于标题上方",
+    "Button: 右侧主操作与次级操作",
+    "Tabs: 页头 footer 区承载视图切换",
+    "Tag: 标题右侧挂状态标签",
+    "Layout: 置于 Content 顶部"
+  ],
+  "decision_priority": [
+    "若是全局导航条 → Layout Header 优先于 PageHeader",
+    "若在弹层内 → 弹层自带标题区优先",
+    "若页面无上级 → 省略返回按钮"
+  ],
+  "anti_patterns": [
+    "返回按钮用浏览器历史返回，跨入口进入时退到错误页面",
+    "页头右侧堆 4 个以上按钮，主次不分",
+    "标题与面包屑重复同一段文字",
+    "把筛选条件塞进页头右侧操作区"
+  ]
+}

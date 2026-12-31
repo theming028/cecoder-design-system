@@ -1,0 +1,68 @@
+{
+  "component": "Mentions",
+  "aliases": [
+    "@提及",
+    "点名",
+    "提醒成员"
+  ],
+  "purpose": "在文本输入中通过 @ 唤起成员选择，选中后回填为可识别的提及对象。",
+  "use_when": [
+    "评论区需要提醒特定成员",
+    "协作场景中把任务指派给某人",
+    "需要在自由文本里插入结构化引用",
+    "需要区分正文文本与提及对象"
+  ],
+  "do_not_use_when": [
+    {
+      "condition": "选择对象是表单的一个独立字段",
+      "instead": "Select"
+    },
+    {
+      "condition": "需要在多个成员中批量选择",
+      "instead": "Select 的 multiple 变体"
+    },
+    {
+      "condition": "只是展示成员列表",
+      "instead": "Avatar 组合"
+    },
+    {
+      "condition": "提醒对象来自固定层级组织且很深层级",
+      "instead": "TreeSelect"
+    }
+  ],
+  "states": [
+    "default",
+    "hover",
+    "focus",
+    "disabled",
+    "active"
+  ],
+  "variants": {
+    "hierarchy": [
+      "default",
+      "custom-prefix",
+      "custom-option"
+    ]
+  },
+  "rules": [
+    "候选列表必须支持键盘上下选择与 Enter 确认",
+    "提及对象必须以结构化标识存储，不做纯文本拼接",
+    "候选为空时展示空态，不静默无响应",
+    "删除提及对象时需整体删除，不留残缺标记"
+  ],
+  "pairs_with": [
+    "Avatar: 候选项内展示成员头像与姓名",
+    "Input: 作为多行输入承载正文",
+    "Button: 发送评论",
+    "Empty: 无匹配成员时提示"
+  ],
+  "decision_priority": [
+    "若选人是独立字段 → Select 优先",
+    "若无需提醒语义 → 纯文本 Input 优先"
+  ],
+  "anti_patterns": [
+    "提及只存成 \"@张三\" 文本，改昵称后指向失效",
+    "候选列表无键盘支持，纯鼠标点选",
+    "删除提及只删掉一个字符，残留半截标识"
+  ]
+}

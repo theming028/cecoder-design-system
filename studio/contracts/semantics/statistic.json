@@ -1,0 +1,71 @@
+{
+  "component": "Statistic",
+  "aliases": [
+    "KPI",
+    "指标卡",
+    "大数字",
+    "数据统计"
+  ],
+  "purpose": "以突出的数字层级展示关键指标，支持精度、千分位与前后缀单位。",
+  "use_when": [
+    "仪表盘展示核心 KPI 数值",
+    "卡片内突出总量、比率等关键数据",
+    "需要带单位与前后缀的数值展示",
+    "数值有滚动动画强调变化"
+  ],
+  "do_not_use_when": [
+    {
+      "condition": "展示进度比例",
+      "instead": "Progress"
+    },
+    {
+      "condition": "展示简单文本数值列表",
+      "instead": "Descriptions"
+    },
+    {
+      "condition": "需要在表格中展示多行数值",
+      "instead": "Table"
+    },
+    {
+      "condition": "数值需要用户编辑",
+      "instead": "InputNumber"
+    }
+  ],
+  "states": [
+    "default",
+    "value-tone",
+    "loading"
+  ],
+  "variants": {
+    "hierarchy": [
+      "default",
+      "prefix-suffix",
+      "count-up",
+      "loading",
+      "card"
+    ]
+  },
+  "rules": [
+    "数字必须带单位或说明，不出现孤立数字",
+    "精度统一，同类指标小数位一致",
+    "千分位分隔符全站统一",
+    "数值为 0 或空时展示 0 或 -，不留空"
+  ],
+  "pairs_with": [
+    "Card: 指标卡承载 Statistic",
+    "Grid: 多个指标按栅格排布",
+    "Progress: 比率类指标配合进度条",
+    "Typography: 指标名用辅助文字说明"
+  ],
+  "decision_priority": [
+    "若为比例进度 → Progress 优先",
+    "若为键值明细 → Descriptions 优先",
+    "若需编辑 → InputNumber 优先"
+  ],
+  "anti_patterns": [
+    "孤立大数字无单位无说明",
+    "同类指标一处两位小数一处整数",
+    "用 Statistic 展示一段文字",
+    "数值加载中显示 0，造成错误认知"
+  ]
+}

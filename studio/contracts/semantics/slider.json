@@ -1,0 +1,73 @@
+{
+  "component": "Slider",
+  "aliases": [
+    "滑杆",
+    "拖动取值",
+    "区间选择",
+    "刻度"
+  ],
+  "purpose": "通过拖动手柄在连续区间内取值，让用户用位置直观感知数值大小。",
+  "use_when": [
+    "需要在连续区间内粗调数值（音量、比例）",
+    "需要选择一段区间（价格区间）",
+    "数值范围较大且精度要求不高",
+    "需要刻度标记帮助定位"
+  ],
+  "do_not_use_when": [
+    {
+      "condition": "需要精确输入具体数值",
+      "instead": "InputNumber"
+    },
+    {
+      "condition": "取值是离散枚举",
+      "instead": "Select 或 Radio"
+    },
+    {
+      "condition": "只需在少数几档间选择",
+      "instead": "Radio 的 button 变体"
+    },
+    {
+      "condition": "需要在移动端小屏精细调节",
+      "instead": "InputNumber 配合步进"
+    }
+  ],
+  "states": [
+    "default",
+    "hover",
+    "active",
+    "focus",
+    "disabled"
+  ],
+  "variants": {
+    "hierarchy": [
+      "single",
+      "range",
+      "vertical",
+      "marks",
+      "tooltip"
+    ]
+  },
+  "rules": [
+    "必须显示当前值，或在拖动时以 Tooltip 显示",
+    "必须设置 step，保证取值落在业务允许的粒度上",
+    "区间模式下两个手柄不得交叉",
+    "必须支持键盘方向键微调"
+  ],
+  "pairs_with": [
+    "InputNumber: 粗调滑杆 + 精调数字，双向同步",
+    "Form: 挂在 FormItem 下校验范围",
+    "Typography: 两端标注最小值与最大值",
+    "Tooltip: 拖动时展示当前值"
+  ],
+  "decision_priority": [
+    "若需精确输入 → InputNumber 优先于 Slider",
+    "若为离散档位 → Radio 优先于 Slider",
+    "若为区间筛选 → Slider range 优先于两个 InputNumber"
+  ],
+  "anti_patterns": [
+    "不显示当前值，用户不知拖到多少",
+    "不设 step，取值出现 37.428571",
+    "区间手柄可交叉，产生非法区间",
+    "键盘不可调，只能用鼠标拖"
+  ]
+}

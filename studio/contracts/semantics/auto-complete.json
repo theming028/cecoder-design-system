@@ -1,0 +1,76 @@
+{
+  "component": "AutoComplete",
+  "aliases": [
+    "输入联想",
+    "自动补全",
+    "搜索建议"
+  ],
+  "purpose": "在用户键入时给出候选建议，选中后回填文本框，兼顾自由输入与快速选择。",
+  "use_when": [
+    "搜索框需要给出历史记录或热门建议",
+    "输入邮箱、域名等有常见前缀的字段",
+    "用户可自由输入但也希望被引导到规范值",
+    "地址、标签等长尾输入的辅助录入"
+  ],
+  "do_not_use_when": [
+    {
+      "condition": "候选值是封闭枚举，必须从中选一个",
+      "instead": "Select"
+    },
+    {
+      "condition": "候选来自层级结构数据",
+      "instead": "TreeSelect 或 Cascader"
+    },
+    {
+      "condition": "只做纯展示的建议标签，不参与输入",
+      "instead": "Tag"
+    },
+    {
+      "condition": "候选需要用户多选",
+      "instead": "Select 的 multiple 变体"
+    }
+  ],
+  "states": [
+    "default",
+    "hover",
+    "focus",
+    "disabled",
+    "selected"
+  ],
+  "variants": {
+    "hierarchy": [
+      "default",
+      "custom-option",
+      "custom-trigger"
+    ],
+    "size": [
+      "mini",
+      "small",
+      "medium",
+      "large"
+    ]
+  },
+  "rules": [
+    "候选为空时必须展示空态文案，不留空白浮层",
+    "键入后必须做防抖，间隔不少于 200ms",
+    "键盘必须支持上下选择、Enter 确认、Esc 关闭",
+    "允许自由输入时不得强制回填候选值"
+  ],
+  "pairs_with": [
+    "Form: 挂载在 FormItem 下参与校验",
+    "Input: 面板与输入框视觉连续，宽度对齐",
+    "Empty: 无匹配时面板内展示空态",
+    "Spin: 远程请求中在输入框右侧展示加载"
+  ],
+  "decision_priority": [
+    "若候选封闭 → Select 优先于 AutoComplete",
+    "若需多值 → Select multiple 优先于 AutoComplete",
+    "若输入完全自由 → Input 优先，不引入联想负担"
+  ],
+  "anti_patterns": [
+    "候选为空时留一个空白浮层挡住页面",
+    "每次按键都发请求，无防抖",
+    "只支持鼠标点选，键盘无法选择",
+    "把封闭枚举做成联想，用户可输入非法值"
+  ]
+}

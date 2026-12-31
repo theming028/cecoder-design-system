@@ -1,0 +1,73 @@
+{
+  "component": "Steps",
+  "aliases": [
+    "步骤条",
+    "分步向导",
+    "流程进度",
+    "第几步"
+  ],
+  "purpose": "把多步骤流程拆成有序阶段，展示当前进度、已完成的步骤与出错位置。",
+  "use_when": [
+    "向导式表单需要分步填写",
+    "审批或发布流程需要展示阶段进度",
+    "长流程需要让用户知道还剩几步",
+    "需要标记某一步骤执行失败"
+  ],
+  "do_not_use_when": [
+    {
+      "condition": "在并列视图之间切换",
+      "instead": "Tabs"
+    },
+    {
+      "condition": "展示单纯的时间序列事件",
+      "instead": "Timeline"
+    },
+    {
+      "condition": "展示任务完成百分比",
+      "instead": "Progress"
+    },
+    {
+      "condition": "步骤之间没有先后关系",
+      "instead": "Radio 的 button 变体"
+    }
+  ],
+  "states": [
+    "default",
+    "hover",
+    "disabled"
+  ],
+  "variants": {
+    "hierarchy": [
+      "horizontal",
+      "vertical",
+      "clickable"
+    ],
+    "size": [
+      "default",
+      "small"
+    ]
+  },
+  "rules": [
+    "步骤数控制在 3 至 7 之间，过多应合并",
+    "每个步骤状态必须是 wait/process/finish/error 之一",
+    "可点击跳转仅允许回退到已完成的步骤",
+    "步骤标题不超过 8 字，补充说明放副标题"
+  ],
+  "pairs_with": [
+    "Form: 分步表单的每一步是一个 Form",
+    "Button: 底部上一步/下一步操作",
+    "Result: 流程结束后跳转结果页",
+    "Alert: 当前步骤校验失败时在步骤下方提示"
+  ],
+  "decision_priority": [
+    "若为并列切换而非顺序推进 → Tabs 优先于 Steps",
+    "若为事件记录 → Timeline 优先于 Steps",
+    "若仅需百分比进度 → Progress 优先于 Steps"
+  ],
+  "anti_patterns": [
+    "可点击任意步骤，破坏有依赖的填写顺序",
+    "步骤数超过 10 个，用户失去全局感",
+    "失败态只用颜色不写文字说明",
+    "步骤标题写成整句话，横向溢出"
+  ]
+}

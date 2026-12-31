@@ -1,0 +1,59 @@
+{
+  "component": "ConfigProvider",
+  "aliases": [
+    "全局配置",
+    "主题切换",
+    "国际化"
+  ],
+  "purpose": "向子树注入主题、语言、类名前缀与组件默认参数，统一改变一整片区域的行为与外观。",
+  "use_when": [
+    "需要切换亮色与暗色主题",
+    "需要切换界面语言",
+    "需要统一修改组件默认尺寸",
+    "需要为局部区域应用不同的主题配置"
+  ],
+  "do_not_use_when": [
+    {
+      "condition": "只需要改单个组件的属性",
+      "instead": "非组件: 直接传组件 props"
+    },
+    {
+      "condition": "只需覆盖少量样式",
+      "instead": "非组件: CSS 变量或页面级样式覆盖"
+    },
+    {
+      "condition": "需要全局状态管理",
+      "instead": "非组件: 应用级状态管理方案"
+    }
+  ],
+  "states": [
+    "default",
+    "focus"
+  ],
+  "variants": {
+    "hierarchy": [
+      "默认"
+    ]
+  },
+  "rules": [
+    "全应用只应有一个根级 ConfigProvider",
+    "嵌套 ConfigProvider 必须有明确作用域并说明原因",
+    "主题切换必须同步更新 CSS 变量作用域",
+    "不得用它替代设计 Token 定义"
+  ],
+  "pairs_with": [
+    "Layout: 作为应用根节点包裹全站",
+    "Button: 通过它统一默认尺寸",
+    "Menu: 通过它统一暗色主题"
+  ],
+  "decision_priority": [
+    "若只改单个组件 → 组件 props 优先",
+    "若只需局部样式 → CSS 变量覆盖优先",
+    "若需全局主题 → ConfigProvider 优先"
+  ],
+  "anti_patterns": [
+    "用 ConfigProvider 硬编码一套颜色绕过 Token",
+    "嵌套多层 ConfigProvider 导致主题来源不清",
+    "主题切换只改组件不改 CSS 变量，出现半亮半暗"
+  ]
+}

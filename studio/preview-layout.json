@@ -1,0 +1,211 @@
+{
+  "accordion": {
+    "height": 300,
+    "align": "start"
+  },
+  "alert-dialog": {
+    "height": 224,
+    "align": "center"
+  },
+  "alert": {
+    "height": 288,
+    "align": "center"
+  },
+  "aspect-ratio": {
+    "height": 288,
+    "align": "center"
+  },
+  "avatar": {
+    "height": 288,
+    "align": "center"
+  },
+  "badge": {
+    "height": 288,
+    "align": "center"
+  },
+  "breadcrumb": {
+    "height": 288,
+    "align": "center"
+  },
+  "button-group": {
+    "height": 288,
+    "align": "center"
+  },
+  "button": {
+    "height": 288,
+    "align": "center"
+  },
+  "calendar": {
+    "height": 384,
+    "align": "center"
+  },
+  "card": {
+    "height": 480,
+    "align": "center"
+  },
+  "carousel": {
+    "height": 512,
+    "align": "center"
+  },
+  "checkbox": {
+    "height": 320,
+    "align": "center"
+  },
+  "collapsible": {
+    "height": 288,
+    "align": "start"
+  },
+  "combobox": {
+    "height": 288,
+    "align": "center"
+  },
+  "command": {
+    "height": 392,
+    "align": "start"
+  },
+  "context-menu": {
+    "height": 288,
+    "align": "center"
+  },
+  "date-picker": {
+    "height": 288,
+    "align": "center"
+  },
+  "dialog": {
+    "height": 288,
+    "align": "center"
+  },
+  "drawer": {
+    "height": 288,
+    "align": "center"
+  },
+  "dropdown-menu": {
+    "height": 288,
+    "align": "center"
+  },
+  "empty": {
+    "height": 384,
+    "align": "center"
+  },
+  "field": {
+    "height": 850,
+    "align": "center"
+  },
+  "hover-card": {
+    "height": 320,
+    "align": "center"
+  },
+  "input-group": {
+    "height": 416,
+    "align": "center"
+  },
+  "input-otp": {
+    "height": 288,
+    "align": "center"
+  },
+  "input": {
+    "height": 288,
+    "align": "center"
+  },
+  "item": {
+    "height": 288,
+    "align": "center"
+  },
+  "kbd": {
+    "height": 288,
+    "align": "center"
+  },
+  "label": {
+    "height": 288,
+    "align": "center"
+  },
+  "menubar": {
+    "height": 288,
+    "align": "center"
+  },
+  "native-select": {
+    "height": 288,
+    "align": "center"
+  },
+  "navigation-menu": {
+    "height": 384,
+    "align": "center"
+  },
+  "pagination": {
+    "height": 288,
+    "align": "center"
+  },
+  "popover": {
+    "height": 288,
+    "align": "center"
+  },
+  "progress": {
+    "height": 288,
+    "align": "center"
+  },
+  "radio-group": {
+    "height": 288,
+    "align": "center"
+  },
+  "resizable": {
+    "height": 320,
+    "align": "center"
+  },
+  "scroll-area": {
+    "height": 384,
+    "align": "center"
+  },
+  "select": {
+    "height": 288,
+    "align": "center"
+  },
+  "separator": {
+    "height": 288,
+    "align": "center"
+  },
+  "sheet": {
+    "height": 288,
+    "align": "center"
+  },
+  "skeleton": {
+    "height": 288,
+    "align": "center"
+  },
+  "slider": {
+    "height": 288,
+    "align": "center"
+  },
+  "spinner": {
+    "height": 288,
+    "align": "center"
+  },
+  "switch": {
+    "height": 288,
+    "align": "center"
+  },
+  "table": {
+    "height": 480,
+    "align": "center"
+  },
+  "tabs": {
+    "height": 384,
+    "align": "center"
+  },
+  "textarea": {
+    "height": 288,
+    "align": "center"
+  },
+  "toggle-group": {
+    "height": 288,
+    "align": "center"
+  },
+  "toggle": {
+    "height": 288,
+    "align": "center"
+  },
+  "tooltip": {
+    "height": 288,
+    "align": "center"
+  },
+  "typography": {}
+}

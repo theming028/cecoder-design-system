@@ -1,0 +1,77 @@
+{
+  "component": "Switch",
+  "aliases": [
+    "开关",
+    "启用停用",
+    "二态切换"
+  ],
+  "purpose": "表达一个立即生效的二元状态（开/关、启用/停用），切换即提交。",
+  "use_when": [
+    "设置项需要即时启用或停用",
+    "列表行内快速切换某项功能状态",
+    "开关状态变更后立即生效并反馈",
+    "二元选择且语义明确为\"状态\"而非\"选项\""
+  ],
+  "do_not_use_when": [
+    {
+      "condition": "需要用户确认后随表单一起提交",
+      "instead": "Checkbox"
+    },
+    {
+      "condition": "两个选项不是\"开/关\"语义而是并列选择",
+      "instead": "Radio 的 button 变体"
+    },
+    {
+      "condition": "触发一个动作而非改变状态",
+      "instead": "Button"
+    },
+    {
+      "condition": "需要三个及以上状态",
+      "instead": "Radio 或 Select"
+    }
+  ],
+  "states": [
+    "default",
+    "checked",
+    "hover",
+    "focus",
+    "disabled",
+    "loading"
+  ],
+  "variants": {
+    "hierarchy": [
+      "circle",
+      "round",
+      "line",
+      "with-text",
+      "with-icon"
+    ],
+    "size": [
+      "small",
+      "default"
+    ]
+  },
+  "rules": [
+    "切换即生效，必须有成功或失败的反馈提示",
+    "切换过程中的请求必须有 loading 态并禁止重复点击",
+    "开关旁必须有文字标签说明控制的是什么",
+    "失败时必须把开关状态回滚到切换前"
+  ],
+  "pairs_with": [
+    "Form: 作为即时生效设置项，不参与表单提交",
+    "Typography: 左侧标签说明开关含义",
+    "Message: 切换成功后轻提示结果",
+    "Table: 行内状态列快速切换"
+  ],
+  "decision_priority": [
+    "若需随表单提交 → Checkbox 优先于 Switch",
+    "若为并列选择 → Radio 优先于 Switch",
+    "若为不可逆动作 → Button + 确认优先于 Switch"
+  ],
+  "anti_patterns": [
+    "把开关放在表单里等提交，切换了却没提交",
+    "切换失败不回滚，界面状态与后端不一致",
+    "开关无标签，用户不知控制什么",
+    "用开关执行删除等不可逆动作"
+  ]
+}

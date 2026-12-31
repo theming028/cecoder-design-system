@@ -1,0 +1,76 @@
+{
+  "component": "InputTag",
+  "aliases": [
+    "标签输入",
+    "多关键词",
+    "回车添加"
+  ],
+  "purpose": "在一个输入框内连续录入多个短文本值，回车生成标签并支持逐个删除。",
+  "use_when": [
+    "录入多个关键词、标签、邮箱地址",
+    "字段是多值且每项都很短",
+    "需要限制录入条数与单条长度",
+    "需要支持粘贴批量导入"
+  ],
+  "do_not_use_when": [
+    {
+      "condition": "每个值都需要独立的复杂配置",
+      "instead": "重复的 Form 字段组"
+    },
+    {
+      "condition": "值来自固定枚举",
+      "instead": "Select 的 multiple 变体"
+    },
+    {
+      "condition": "录入的是长文本段落",
+      "instead": "Input 的 textarea 变体"
+    },
+    {
+      "condition": "只需要展示标签不参与输入",
+      "instead": "Tag"
+    }
+  ],
+  "states": [
+    "default",
+    "hover",
+    "focus",
+    "disabled",
+    "error"
+  ],
+  "variants": {
+    "hierarchy": [
+      "default",
+      "clearable",
+      "with-suffix"
+    ],
+    "size": [
+      "mini",
+      "small",
+      "medium",
+      "large"
+    ]
+  },
+  "rules": [
+    "必须限制最大条数并在达到上限时禁用输入",
+    "重复值需去重并提示",
+    "单条长度需限制，超出给出提示",
+    "支持粘贴分隔符批量解析时需说明分隔规则"
+  ],
+  "pairs_with": [
+    "Form: 挂在 FormItem 下校验条数与格式",
+    "Tag: 已录入项以可关闭标签呈现",
+    "Input: 与普通文本框视觉对齐",
+    "Alert: 超出条数上限时给出说明"
+  ],
+  "decision_priority": [
+    "若值来自枚举 → Select multiple 优先",
+    "若值需要复杂配置 → 重复字段组优先",
+    "若只有单个值 → Input 优先"
+  ],
+  "anti_patterns": [
+    "不限制条数，用户粘贴上千条导致页面卡死",
+    "重复值不去重，出现两个一样的标签",
+    "删除标签点击区域过小，误触率极高",
+    "达到上限后仍可输入，提交时才报错"
+  ]
+}

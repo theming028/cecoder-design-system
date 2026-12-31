@@ -1,0 +1,78 @@
+{
+  "component": "Cascader",
+  "aliases": [
+    "级联",
+    "省市区",
+    "多级联动",
+    "分类选择"
+  ],
+  "purpose": "沿层级逐级展开选择，从有父子关系的数据中定位到一个完整路径。",
+  "use_when": [
+    "省市区、行业分类等严格的层级数据选择",
+    "需要选择完整路径而非单一节点",
+    "层级深度在 2 至 4 之间",
+    "父子节点存在选择联动约束"
+  ],
+  "do_not_use_when": [
+    {
+      "condition": "层级数据只需选一个节点，无需完整路径",
+      "instead": "TreeSelect"
+    },
+    {
+      "condition": "选项是扁平列表",
+      "instead": "Select"
+    },
+    {
+      "condition": "需要在树形数据上做多选与勾选",
+      "instead": "Tree 的 checkable 变体"
+    },
+    {
+      "condition": "数据只有两级且选项很少",
+      "instead": "Select 的两级分组"
+    }
+  ],
+  "states": [
+    "default",
+    "hover",
+    "focus",
+    "active",
+    "disabled",
+    "loading"
+  ],
+  "variants": {
+    "hierarchy": [
+      "default",
+      "multiple",
+      "checkable",
+      "with-path"
+    ],
+    "size": [
+      "mini",
+      "small",
+      "medium",
+      "large"
+    ]
+  },
+  "rules": [
+    "层级超过 4 级必须改用 TreeSelect 或重构数据结构",
+    "未选完的中间态必须在输入框显示已选路径",
+    "面板必须支持点击外部关闭与 Esc 关闭",
+    "父子联动规则（选父带子、选子不带父）需在文案中说明"
+  ],
+  "pairs_with": [
+    "Form: 挂载在 FormItem 下，校验必填路径",
+    "Select: 与同表单其他枚举字段保持尺寸一致",
+    "Empty: 子级无数据时面板内展示空态",
+    "Tag: 多选模式下已选项以标签呈现"
+  ],
+  "decision_priority": [
+    "若只需选节点不需路径 → TreeSelect 优先于 Cascader",
+    "若层级扁平 → Select 优先",
+    "若需勾选多节点 → Tree 优先于 Cascader multiple"
+  ],
+  "anti_patterns": [
+    "用级联选择装扁平选项，用户被迫多点两级",
+    "选完不显示完整路径，用户不知道自己选了什么",
+    "父子联动规则不透明，出现\"选了省却没选市\"的半成品值"
+  ]
+}

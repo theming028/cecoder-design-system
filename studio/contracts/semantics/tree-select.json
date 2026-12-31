@@ -1,0 +1,80 @@
+{
+  "component": "TreeSelect",
+  "aliases": [
+    "树选择",
+    "部门下拉",
+    "组织树选择"
+  ],
+  "purpose": "以下拉浮层承载树形数据，让用户在层级结构中定位并选中一个或多个节点。",
+  "use_when": [
+    "需要从组织结构、目录层级中选择节点",
+    "层级较深但选择区域需要节省空间",
+    "需要多选节点并保持父子联动规则",
+    "需要在树中搜索定位节点"
+  ],
+  "do_not_use_when": [
+    {
+      "condition": "需要完整展示树并持续操作",
+      "instead": "Tree"
+    },
+    {
+      "condition": "需要选择完整路径而非单节点",
+      "instead": "Cascader"
+    },
+    {
+      "condition": "选项是扁平列表",
+      "instead": "Select"
+    },
+    {
+      "condition": "树节点需要大量富交互（拖拽排序）",
+      "instead": "Tree"
+    }
+  ],
+  "states": [
+    "default",
+    "hover",
+    "focus",
+    "disabled",
+    "loading",
+    "selected",
+    "empty"
+  ],
+  "variants": {
+    "hierarchy": [
+      "single",
+      "multiple",
+      "search",
+      "checkable",
+      "strict",
+      "clearable"
+    ],
+    "size": [
+      "mini",
+      "small",
+      "medium",
+      "large"
+    ]
+  },
+  "rules": [
+    "必须说明父子联动规则（选父是否带子）",
+    "多选时已选节点必须在输入框内可见",
+    "深层节点必须支持搜索定位，不靠手动展开",
+    "空数据时展示空态，不留白浮层"
+  ],
+  "pairs_with": [
+    "Form: 挂在 FormItem 下校验必填",
+    "Tree: 需要常驻展示时改用 Tree",
+    "Tag: 多选回显已选节点",
+    "Empty: 无数据时展示空态"
+  ],
+  "decision_priority": [
+    "若需常驻展示树 → Tree 优先于 TreeSelect",
+    "若需完整路径 → Cascader 优先",
+    "若为扁平选项 → Select 优先"
+  ],
+  "anti_patterns": [
+    "父子联动规则不说明，用户选了父却不知子也被选",
+    "节点很深却不支持搜索，用户要展开十几层",
+    "多选后不显示已选，用户重复选择"
+  ]
+}

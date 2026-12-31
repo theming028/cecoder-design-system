@@ -1,0 +1,68 @@
+{
+  "component": "Popconfirm",
+  "aliases": [
+    "二次确认",
+    "删除确认",
+    "气泡确认"
+  ],
+  "purpose": "在触发元素旁弹出轻量确认面板，为不可逆或高风险动作提供就近的二次确认。",
+  "use_when": [
+    "表格行内删除需要确认",
+    "行内快速执行不可逆操作",
+    "确认内容简短，一句话可说明",
+    "不希望用完整弹窗打断页面"
+  ],
+  "do_not_use_when": [
+    {
+      "condition": "确认内容需要表单输入",
+      "instead": "Modal"
+    },
+    {
+      "condition": "需要展示详细风险说明",
+      "instead": "Modal"
+    },
+    {
+      "condition": "操作可撤销且成本低",
+      "instead": "Button 直接执行 + Message 撤销提示"
+    },
+    {
+      "condition": "需要用户必须注意的重要提示",
+      "instead": "Modal"
+    }
+  ],
+  "states": [
+    "default",
+    "hover",
+    "disabled",
+    "loading"
+  ],
+  "variants": {
+    "hierarchy": [
+      "default",
+      "danger"
+    ]
+  },
+  "rules": [
+    "危险操作必须使用 danger 变体",
+    "确认文案必须说明后果，不写\"确定吗\"",
+    "确认执行中必须 loading 且禁止重复点击",
+    "必须支持 Esc 关闭与点击外部关闭"
+  ],
+  "pairs_with": [
+    "Button: 触发元素为文字或图标按钮",
+    "Table: 行内删除操作",
+    "Message: 执行结果轻提示",
+    "Modal: 需输入或大段说明时改用 Modal"
+  ],
+  "decision_priority": [
+    "若需输入内容 → Modal 优先",
+    "若风险说明较长 → Modal 优先",
+    "若操作可撤销 → 直接执行 + 撤销提示优先"
+  ],
+  "anti_patterns": [
+    "确认文案只写\"确定删除吗\"，不说删什么",
+    "危险操作不用 danger 变体",
+    "确认后无 loading，重复点击产生多次请求",
+    "把需要填写的表单塞进气泡确认"
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "component": "Modal",
+  "aliases": [
+    "弹窗",
+    "对话框",
+    "确认框",
+    "编辑弹层"
+  ],
+  "purpose": "以遮罩加居中面板打断当前流程，要求用户完成确认、输入或决策后再继续。",
+  "use_when": [
+    "删除等不可逆操作需要二次确认",
+    "需要用户输入少量信息后继续",
+    "需要用户做出明确选择才能推进",
+    "重要提示必须被看到并确认"
+  ],
+  "do_not_use_when": [
+    {
+      "condition": "内容量大需要大面板",
+      "instead": "Drawer"
+    },
+    {
+      "condition": "只需简短提示不需确认",
+      "instead": "Message"
+    },
+    {
+      "condition": "只需在元素旁确认",
+      "instead": "Popconfirm"
+    },
+    {
+      "condition": "展示辅助信息不打断流程",
+      "instead": "Popover"
+    }
+  ],
+  "states": [
+    "default",
+    "loading",
+    "focus"
+  ],
+  "variants": {
+    "hierarchy": [
+      "default",
+      "simple",
+      "confirm"
+    ]
+  },
+  "rules": [
+    "必须实现焦点锁定、Esc 关闭与遮罩点击关闭",
+    "危险操作的主按钮必须用 danger 并置于右侧",
+    "标题必须说明要做什么，不写\"提示\"",
+    "关闭时若有未保存修改必须二次确认",
+    "同一时刻只允许一个 Modal"
+  ],
+  "pairs_with": [
+    "Button: 底部取消与确认，右对齐",
+    "Form: 弹窗内表单，需限制高度可滚动",
+    "Popconfirm: 轻量确认改用气泡",
+    "Message: 确认后轻提示结果",
+    "Result: 完成后跳转整页结果"
+  ],
+  "decision_priority": [
+    "若内容多 → Drawer 优先于 Modal",
+    "若只需轻量确认 → Popconfirm 优先",
+    "若可选不打断 → 行内操作优先"
+  ],
+  "anti_patterns": [
+    "弹窗内表单过长，底部按钮被挤出屏幕",
+    "危险操作确认按钮是蓝色主按钮",
+    "嵌套弹窗，关闭一层还有一层",
+    "Esc 关闭不检查未保存内容"
+  ],
+  "lint": {
+    "require_focus_trap": true,
+    "require_esc_close": true,
+    "max_nested_depth": 1,
+    "forbid_danger_as_primary": true
+  }
+}

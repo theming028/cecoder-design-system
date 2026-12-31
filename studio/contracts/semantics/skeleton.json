@@ -1,0 +1,73 @@
+{
+  "component": "Skeleton",
+  "aliases": [
+    "骨架屏",
+    "加载占位"
+  ],
+  "purpose": "在内容加载完成前用灰色占位块勾勒最终布局，降低等待焦虑并避免布局跳动。",
+  "use_when": [
+    "首屏内容需要异步加载",
+    "列表或表格首次加载",
+    "卡片内容加载中",
+    "需要保持布局稳定的加载占位"
+  ],
+  "do_not_use_when": [
+    {
+      "condition": "局部刷新小区域",
+      "instead": "Spin 的包裹模式"
+    },
+    {
+      "condition": "已知具体进度的长任务",
+      "instead": "Progress"
+    },
+    {
+      "condition": "内容为空而非加载中",
+      "instead": "Empty"
+    },
+    {
+      "condition": "操作提交后的等待",
+      "instead": "Button 的 loading 态"
+    }
+  ],
+  "states": [
+    "default",
+    "loading"
+  ],
+  "variants": {
+    "hierarchy": [
+      "paragraph",
+      "title",
+      "avatar",
+      "image",
+      "custom"
+    ],
+    "size": [
+      "small",
+      "medium",
+      "large"
+    ]
+  },
+  "rules": [
+    "骨架结构必须与真实内容布局一致，避免加载后跳动",
+    "数量与最终条目数匹配，不固定 3 条",
+    "首屏加载用骨架，局部刷新用 Spin",
+    "骨架不得长时间停留，加载失败需切换为错误态"
+  ],
+  "pairs_with": [
+    "Card: 卡片加载态使用骨架",
+    "Table: 表格加载时骨架行",
+    "List: 列表首屏加载占位",
+    "Empty: 加载完成后无数据切换为空态"
+  ],
+  "decision_priority": [
+    "若为局部刷新 → Spin 优先于 Skeleton",
+    "若已知进度 → Progress 优先",
+    "若加载后为空 → 结束后切 Empty"
+  ],
+  "anti_patterns": [
+    "骨架与真实内容结构不符，加载完成页面剧烈跳动",
+    "骨架停留超过数秒不切换到错误态",
+    "局部小刷新也用整屏骨架",
+    "骨架无动画，像页面坏掉"
+  ]
+}

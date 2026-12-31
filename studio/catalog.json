@@ -1,0 +1,1276 @@
+[
+  {
+    "slug": "affix",
+    "label": "吸顶",
+    "target": "sticky",
+    "kind": "扩展",
+    "variants": [
+      "top",
+      "bottom"
+    ],
+    "states": [
+      "default",
+      "active"
+    ]
+  },
+  {
+    "slug": "alert",
+    "label": "警告提示",
+    "target": "alert",
+    "kind": "官方",
+    "variants": [
+      "info",
+      "success",
+      "warning",
+      "error",
+      "banner"
+    ],
+    "states": [
+      "default",
+      "hover",
+      "focus"
+    ]
+  },
+  {
+    "slug": "anchor",
+    "label": "锚点",
+    "target": "nav+link",
+    "kind": "组合",
+    "variants": [
+      "vertical",
+      "horizontal",
+      "affix"
+    ],
+    "states": [
+      "default",
+      "hover",
+      "active"
+    ]
+  },
+  {
+    "slug": "auto-complete",
+    "label": "自动补全",
+    "target": "input+datalist",
+    "kind": "组合",
+    "variants": [
+      "default",
+      "custom-option",
+      "custom-trigger"
+    ],
+    "states": [
+      "default",
+      "hover",
+      "focus",
+      "disabled",
+      "selected"
+    ]
+  },
+  {
+    "slug": "avatar",
+    "label": "头像",
+    "target": "avatar",
+    "kind": "官方",
+    "variants": [
+      "图片头像",
+      "图标头像",
+      "文字头像",
+      "组合头像"
+    ],
+    "states": [
+      "default",
+      "hover"
+    ]
+  },
+  {
+    "slug": "back-top",
+    "label": "回到顶部",
+    "target": "button+scroll",
+    "kind": "组合",
+    "variants": [
+      "默认",
+      "自定义内容"
+    ],
+    "states": [
+      "default",
+      "hover",
+      "focus"
+    ]
+  },
+  {
+    "slug": "badge",
+    "label": "徽标",
+    "target": "badge",
+    "kind": "官方",
+    "variants": [
+      "数字徽标",
+      "圆点徽标",
+      "状态徽标",
+      "自定义颜色",
+      "位置偏移"
+    ],
+    "states": [
+      "default",
+      "hover"
+    ]
+  },
+  {
+    "slug": "breadcrumb",
+    "label": "面包屑",
+    "target": "breadcrumb",
+    "kind": "官方",
+    "variants": [
+      "default",
+      "custom-separator",
+      "ellipsis"
+    ],
+    "states": [
+      "default",
+      "hover",
+      "current"
+    ]
+  },
+  {
+    "slug": "button",
+    "label": "按钮",
+    "target": "button",
+    "kind": "官方",
+    "variants": [
+      "primary",
+      "secondary",
+      "outline",
+      "dashed",
+      "text"
+    ],
+    "states": [
+      "default",
+      "hover",
+      "active",
+      "focus",
+      "disabled",
+      "loading"
+    ]
+  },
+  {
+    "slug": "calendar",
+    "label": "日历",
+    "target": "calendar",
+    "kind": "官方",
+    "variants": [
+      "月视图",
+      "年视图",
+      "范围选择",
+      "面板模式",
+      "自定义单元格"
+    ],
+    "states": [
+      "default",
+      "hover",
+      "selected",
+      "disabled"
+    ]
+  },
+  {
+    "slug": "card",
+    "label": "卡片",
+    "target": "card",
+    "kind": "官方",
+    "variants": [
+      "基础卡片",
+      "图文卡片",
+      "悬浮卡片",
+      "加载卡片",
+      "操作区卡片",
+      "无边框卡片"
+    ],
+    "states": [
+      "default",
+      "hover",
+      "loading"
+    ]
+  },
+  {
+    "slug": "carousel",
+    "label": "轮播",
+    "target": "carousel",
+    "kind": "官方",
+    "variants": [
+      "滑动轮播",
+      "卡片轮播",
+      "淡入轮播",
+      "垂直轮播",
+      "指示器样式"
+    ],
+    "states": [
+      "default",
+      "hover",
+      "active"
+    ]
+  },
+  {
+    "slug": "cascader",
+    "label": "级联选择",
+    "target": "select+select",
+    "kind": "组合",
+    "variants": [
+      "default",
+      "multiple",
+      "checkable",
+      "with-path"
+    ],
+    "states": [
+      "default",
+      "hover",
+      "focus",
+      "active",
+      "disabled",
+      "loading"
+    ]
+  },
+  {
+    "slug": "checkbox",
+    "label": "复选框",
+    "target": "checkbox",
+    "kind": "官方",
+    "variants": [
+      "default",
+      "group",
+      "controlled"
+    ],
+    "states": [
+      "default",
+      "hover",
+      "checked",
+      "indeterminate",
+      "disabled",
+      "focus"
+    ]
+  },
+  {
+    "slug": "collapse",
+    "label": "折叠面板",
+    "target": "accordion",
+    "kind": "官方",
+    "variants": [
+      "基础折叠",
+      "手风琴",
+      "禁用项",
+      "图标位置",
+      "额外操作"
+    ],
+    "states": [
+      "default",
+      "expanded",
+      "hover",
+      "disabled"
+    ]
+  },
+  {
+    "slug": "color-picker",
+    "label": "颜色选择",
+    "target": "input+color",
+    "kind": "组合",
+    "variants": [
+      "default",
+      "preset",
+      "custom-trigger"
+    ],
+    "states": [
+      "default",
+      "hover",
+      "active",
+      "disabled",
+      "selected"
+    ]
+  },
+  {
+    "slug": "comment",
+    "label": "评论",
+    "target": "avatar+textarea",
+    "kind": "组合",
+    "variants": [
+      "基础评论",
+      "嵌套回复",
+      "操作区评论"
+    ],
+    "states": [
+      "default",
+      "hover"
+    ]
+  },
+  {
+    "slug": "config-provider",
+    "label": "全局配置",
+    "target": "context",
+    "kind": "扩展",
+    "variants": [
+      "默认"
+    ],
+    "states": [
+      "default",
+      "focus"
+    ]
+  },
+  {
+    "slug": "date-picker",
+    "label": "日期选择",
+    "target": "popover+calendar",
+    "kind": "组合",
+    "variants": [
+      "date",
+      "range",
+      "month",
+      "year",
+      "week",
+      "quarter",
+      "shortcuts"
+    ],
+    "states": [
+      "default",
+      "hover",
+      "focus",
+      "active",
+      "disabled",
+      "error"
+    ]
+  },
+  {
+    "slug": "descriptions",
+    "label": "描述列表",
+    "target": "dl+grid",
+    "kind": "组合",
+    "variants": [
+      "水平布局",
+      "内联布局",
+      "垂直布局",
+      "带边框",
+      "多列"
+    ],
+    "states": [
+      "default"
+    ]
+  },
+  {
+    "slug": "divider",
+    "label": "分割线",
+    "target": "separator",
+    "kind": "官方",
+    "variants": [
+      "horizontal",
+      "vertical",
+      "with-text"
+    ],
+    "states": [
+      "default",
+      "empty"
+    ]
+  },
+  {
+    "slug": "drawer",
+    "label": "抽屉",
+    "target": "sheet",
+    "kind": "官方",
+    "variants": [
+      "default",
+      "no-footer"
+    ],
+    "states": [
+      "default",
+      "loading",
+      "focus"
+    ]
+  },
+  {
+    "slug": "dropdown",
+    "label": "下拉菜单",
+    "target": "dropdown-menu",
+    "kind": "官方",
+    "variants": [
+      "hover",
+      "click",
+      "contextMenu"
+    ],
+    "states": [
+      "default",
+      "hover",
+      "disabled",
+      "selected",
+      "expanded"
+    ]
+  },
+  {
+    "slug": "empty",
+    "label": "空状态",
+    "target": "empty",
+    "kind": "官方",
+    "variants": [
+      "默认空状态",
+      "自定义图标",
+      "自定义图片",
+      "带操作"
+    ],
+    "states": [
+      "default"
+    ]
+  },
+  {
+    "slug": "form",
+    "label": "表单",
+    "target": "field+input+button",
+    "kind": "组合",
+    "variants": [
+      "horizontal",
+      "vertical",
+      "inline",
+      "disabled"
+    ],
+    "states": [
+      "default",
+      "error",
+      "disabled"
+    ]
+  },
+  {
+    "slug": "grid",
+    "label": "栅格",
+    "target": "css-grid",
+    "kind": "扩展",
+    "variants": [
+      "row",
+      "col",
+      "responsive-col"
+    ],
+    "states": [
+      "default",
+      "empty"
+    ]
+  },
+  {
+    "slug": "icon",
+    "label": "图标",
+    "target": "lucide-react",
+    "kind": "扩展",
+    "variants": [
+      "line",
+      "filled",
+      "iconfont"
+    ],
+    "states": [
+      "default",
+      "loading"
+    ]
+  },
+  {
+    "slug": "image",
+    "label": "图片",
+    "target": "aspect-ratio+img",
+    "kind": "组合",
+    "variants": [
+      "基础图片",
+      "可预览图片",
+      "懒加载",
+      "适配裁切",
+      "加载失败",
+      "标题描述"
+    ],
+    "states": [
+      "default",
+      "hover",
+      "loading",
+      "error"
+    ]
+  },
+  {
+    "slug": "input",
+    "label": "输入框",
+    "target": "input",
+    "kind": "官方",
+    "variants": [
+      "default",
+      "password",
+      "clearable",
+      "affix",
+      "textarea"
+    ],
+    "states": [
+      "default",
+      "hover",
+      "focus",
+      "disabled",
+      "error"
+    ]
+  },
+  {
+    "slug": "input-number",
+    "label": "数字输入",
+    "target": "input+number",
+    "kind": "组合",
+    "variants": [
+      "embed",
+      "button",
+      "with-format"
+    ],
+    "states": [
+      "default",
+      "hover",
+      "focus",
+      "disabled",
+      "error"
+    ]
+  },
+  {
+    "slug": "input-tag",
+    "label": "标签输入",
+    "target": "input+tag",
+    "kind": "组合",
+    "variants": [
+      "default",
+      "clearable",
+      "with-suffix"
+    ],
+    "states": [
+      "default",
+      "hover",
+      "focus",
+      "disabled",
+      "error"
+    ]
+  },
+  {
+    "slug": "layout",
+    "label": "布局",
+    "target": "css-grid",
+    "kind": "扩展",
+    "variants": [
+      "top",
+      "side",
+      "mixed",
+      "sider-collapsible",
+      "sider-dark",
+      "sider-light"
+    ],
+    "states": [
+      "default",
+      "hover",
+      "focus"
+    ]
+  },
+  {
+    "slug": "link",
+    "label": "链接",
+    "target": "button+anchor",
+    "kind": "组合",
+    "variants": [
+      "default",
+      "with-icon",
+      "hoverable-off"
+    ],
+    "states": [
+      "default",
+      "hover",
+      "active",
+      "focus",
+      "disabled"
+    ]
+  },
+  {
+    "slug": "list",
+    "label": "列表",
+    "target": "item",
+    "kind": "官方",
+    "variants": [
+      "default",
+      "grid",
+      "hoverable",
+      "loading"
+    ],
+    "states": [
+      "default",
+      "hover",
+      "loading",
+      "empty"
+    ]
+  },
+  {
+    "slug": "mentions",
+    "label": "提及",
+    "target": "input+datalist",
+    "kind": "组合",
+    "variants": [
+      "default",
+      "custom-prefix",
+      "custom-option"
+    ],
+    "states": [
+      "default",
+      "hover",
+      "focus",
+      "disabled",
+      "active"
+    ]
+  },
+  {
+    "slug": "menu",
+    "label": "导航菜单",
+    "target": "navigation-menu",
+    "kind": "官方",
+    "variants": [
+      "vertical",
+      "horizontal",
+      "pop",
+      "collapse",
+      "dark",
+      "light"
+    ],
+    "states": [
+      "default",
+      "hover",
+      "selected",
+      "disabled",
+      "expanded"
+    ]
+  },
+  {
+    "slug": "message",
+    "label": "消息",
+    "target": "sonner",
+    "kind": "官方",
+    "variants": [
+      "info",
+      "success",
+      "error",
+      "warning",
+      "loading",
+      "normal"
+    ],
+    "states": [
+      "default",
+      "hover",
+      "focus"
+    ]
+  },
+  {
+    "slug": "modal",
+    "label": "对话框",
+    "target": "dialog",
+    "kind": "官方",
+    "variants": [
+      "default",
+      "simple",
+      "confirm"
+    ],
+    "states": [
+      "default",
+      "loading",
+      "focus"
+    ]
+  },
+  {
+    "slug": "notification",
+    "label": "通知",
+    "target": "sonner",
+    "kind": "官方",
+    "variants": [
+      "info",
+      "success",
+      "error",
+      "warning",
+      "normal"
+    ],
+    "states": [
+      "default",
+      "hover",
+      "focus"
+    ]
+  },
+  {
+    "slug": "page-header",
+    "label": "页头",
+    "target": "breadcrumb+button",
+    "kind": "组合",
+    "variants": [
+      "default",
+      "back",
+      "breadcrumb",
+      "extra",
+      "footer"
+    ],
+    "states": [
+      "default",
+      "hover"
+    ]
+  },
+  {
+    "slug": "pagination",
+    "label": "分页",
+    "target": "pagination",
+    "kind": "官方",
+    "variants": [
+      "default",
+      "size-changer",
+      "jumper",
+      "total",
+      "simple"
+    ],
+    "states": [
+      "default",
+      "hover",
+      "active",
+      "disabled"
+    ]
+  },
+  {
+    "slug": "popconfirm",
+    "label": "气泡确认",
+    "target": "popconfirm",
+    "kind": "扩展",
+    "variants": [
+      "default",
+      "danger"
+    ],
+    "states": [
+      "default",
+      "hover",
+      "disabled",
+      "loading"
+    ]
+  },
+  {
+    "slug": "popover",
+    "label": "气泡",
+    "target": "popover",
+    "kind": "官方",
+    "variants": [
+      "default",
+      "no-arrow",
+      "controlled"
+    ],
+    "states": [
+      "default",
+      "hover",
+      "focus",
+      "disabled"
+    ]
+  },
+  {
+    "slug": "portal",
+    "label": "传送门",
+    "target": "react-dom",
+    "kind": "扩展",
+    "variants": [
+      "默认"
+    ],
+    "states": [
+      "default",
+      "focus"
+    ]
+  },
+  {
+    "slug": "progress",
+    "label": "进度条",
+    "target": "progress",
+    "kind": "官方",
+    "variants": [
+      "line",
+      "circle",
+      "steps",
+      "buffer"
+    ],
+    "states": [
+      "default",
+      "error",
+      "success",
+      "warning",
+      "empty"
+    ]
+  },
+  {
+    "slug": "radio",
+    "label": "单选",
+    "target": "radio-group",
+    "kind": "官方",
+    "variants": [
+      "default",
+      "button"
+    ],
+    "states": [
+      "default",
+      "hover",
+      "checked",
+      "focus",
+      "disabled"
+    ]
+  },
+  {
+    "slug": "rate",
+    "label": "评分",
+    "target": "button+star",
+    "kind": "组合",
+    "variants": [
+      "default",
+      "half",
+      "clearable",
+      "readonly",
+      "character",
+      "grading"
+    ],
+    "states": [
+      "default",
+      "hover",
+      "active",
+      "disabled"
+    ]
+  },
+  {
+    "slug": "resize-box",
+    "label": "可调尺寸",
+    "target": "css-resize",
+    "kind": "扩展",
+    "variants": [
+      "默认",
+      "自定义手柄",
+      "Split 分割面板"
+    ],
+    "states": [
+      "default",
+      "hover",
+      "active"
+    ]
+  },
+  {
+    "slug": "result",
+    "label": "结果页",
+    "target": "card+icon",
+    "kind": "组合",
+    "variants": [
+      "success",
+      "error",
+      "info",
+      "warning",
+      "404",
+      "403",
+      "500"
+    ],
+    "states": [
+      "default",
+      "error",
+      "warning"
+    ]
+  },
+  {
+    "slug": "select",
+    "label": "选择器",
+    "target": "select",
+    "kind": "官方",
+    "variants": [
+      "single",
+      "multiple",
+      "search",
+      "group",
+      "remote",
+      "clearable"
+    ],
+    "states": [
+      "default",
+      "hover",
+      "focus",
+      "disabled",
+      "loading",
+      "empty"
+    ]
+  },
+  {
+    "slug": "skeleton",
+    "label": "骨架屏",
+    "target": "skeleton",
+    "kind": "官方",
+    "variants": [
+      "paragraph",
+      "title",
+      "avatar",
+      "image",
+      "custom"
+    ],
+    "states": [
+      "default",
+      "loading"
+    ]
+  },
+  {
+    "slug": "slider",
+    "label": "滑动输入",
+    "target": "slider",
+    "kind": "官方",
+    "variants": [
+      "single",
+      "range",
+      "vertical",
+      "marks",
+      "tooltip"
+    ],
+    "states": [
+      "default",
+      "hover",
+      "active",
+      "focus",
+      "disabled"
+    ]
+  },
+  {
+    "slug": "space",
+    "label": "间距",
+    "target": "flex",
+    "kind": "扩展",
+    "variants": [
+      "horizontal",
+      "vertical",
+      "with-split"
+    ],
+    "states": [
+      "default",
+      "empty"
+    ]
+  },
+  {
+    "slug": "spin",
+    "label": "加载",
+    "target": "spinner",
+    "kind": "官方",
+    "variants": [
+      "default",
+      "dot",
+      "wrap",
+      "custom"
+    ],
+    "states": [
+      "default",
+      "loading"
+    ]
+  },
+  {
+    "slug": "statistic",
+    "label": "统计数值",
+    "target": "card+number",
+    "kind": "组合",
+    "variants": [
+      "default",
+      "prefix-suffix",
+      "count-up",
+      "loading",
+      "card"
+    ],
+    "states": [
+      "default",
+      "value-tone",
+      "loading"
+    ]
+  },
+  {
+    "slug": "steps",
+    "label": "步骤条",
+    "target": "badge+separator",
+    "kind": "组合",
+    "variants": [
+      "horizontal",
+      "vertical",
+      "clickable"
+    ],
+    "states": [
+      "wait",
+      "process",
+      "finish",
+      "error"
+    ]
+  },
+  {
+    "slug": "switch",
+    "label": "开关",
+    "target": "switch",
+    "kind": "官方",
+    "variants": [
+      "circle",
+      "round",
+      "line",
+      "with-text",
+      "with-icon"
+    ],
+    "states": [
+      "default",
+      "checked",
+      "hover",
+      "focus",
+      "disabled",
+      "loading"
+    ]
+  },
+  {
+    "slug": "table",
+    "label": "表格",
+    "target": "table",
+    "kind": "官方",
+    "variants": [
+      "default",
+      "borderless",
+      "stripe",
+      "sortable",
+      "filterable",
+      "fixed",
+      "row-selection",
+      "expanded",
+      "tree",
+      "virtualized"
+    ],
+    "states": [
+      "default",
+      "hover",
+      "selected",
+      "loading",
+      "empty"
+    ]
+  },
+  {
+    "slug": "tabs",
+    "label": "标签页",
+    "target": "tabs",
+    "kind": "官方",
+    "variants": [
+      "line",
+      "card",
+      "subtle",
+      "button",
+      "capsule",
+      "text"
+    ],
+    "states": [
+      "default",
+      "hover",
+      "active",
+      "disabled"
+    ]
+  },
+  {
+    "slug": "tag",
+    "label": "标签",
+    "target": "tag",
+    "kind": "扩展",
+    "variants": [
+      "default",
+      "bordered",
+      "solid",
+      "closable",
+      "checkable"
+    ],
+    "states": [
+      "default",
+      "hover",
+      "checked",
+      "disabled"
+    ]
+  },
+  {
+    "slug": "time-picker",
+    "label": "时间选择",
+    "target": "input+time",
+    "kind": "组合",
+    "variants": [
+      "panel",
+      "range",
+      "12hours",
+      "step",
+      "clearable",
+      "confirm"
+    ],
+    "states": [
+      "default",
+      "hover",
+      "focus",
+      "disabled",
+      "selected"
+    ]
+  },
+  {
+    "slug": "timeline",
+    "label": "时间轴",
+    "target": "separator+badge",
+    "kind": "组合",
+    "variants": [
+      "vertical",
+      "horizontal",
+      "custom-dot",
+      "pending"
+    ],
+    "states": [
+      "default",
+      "loading",
+      "empty"
+    ]
+  },
+  {
+    "slug": "tooltip",
+    "label": "文字提示",
+    "target": "tooltip",
+    "kind": "官方",
+    "variants": [
+      "default",
+      "mini",
+      "click"
+    ],
+    "states": [
+      "default",
+      "hover",
+      "focus"
+    ]
+  },
+  {
+    "slug": "transfer",
+    "label": "穿梭框",
+    "target": "checkbox+button",
+    "kind": "组合",
+    "variants": [
+      "default",
+      "search",
+      "one-way",
+      "simple",
+      "sortable"
+    ],
+    "states": [
+      "default",
+      "hover",
+      "selected",
+      "disabled",
+      "empty"
+    ]
+  },
+  {
+    "slug": "tree",
+    "label": "树形控件",
+    "target": "collapsible+list",
+    "kind": "组合",
+    "variants": [
+      "default",
+      "checkable",
+      "line",
+      "draggable",
+      "virtualized"
+    ],
+    "states": [
+      "default",
+      "hover",
+      "selected",
+      "checked",
+      "disabled",
+      "expanded"
+    ]
+  },
+  {
+    "slug": "tree-select",
+    "label": "树选择",
+    "target": "popover+collapsible",
+    "kind": "组合",
+    "variants": [
+      "single",
+      "multiple",
+      "search",
+      "checkable",
+      "strict",
+      "clearable"
+    ],
+    "states": [
+      "default",
+      "hover",
+      "focus",
+      "disabled",
+      "loading",
+      "selected",
+      "empty"
+    ]
+  },
+  {
+    "slug": "trigger",
+    "label": "触发器",
+    "target": "popover",
+    "kind": "官方",
+    "variants": [
+      "标准弹层",
+      "鼠标跟随"
+    ],
+    "states": [
+      "default",
+      "hover",
+      "focus",
+      "active"
+    ]
+  },
+  {
+    "slug": "typography",
+    "label": "排版",
+    "target": "css-type",
+    "kind": "扩展",
+    "variants": [
+      "text",
+      "title",
+      "paragraph"
+    ],
+    "states": [
+      "default",
+      "hover",
+      "focus",
+      "disabled"
+    ]
+  },
+  {
+    "slug": "upload",
+    "label": "上传",
+    "target": "input+file",
+    "kind": "组合",
+    "variants": [
+      "default",
+      "drag",
+      "picture-card",
+      "picture-list",
+      "custom-request",
+      "multiple"
+    ],
+    "states": [
+      "default",
+      "hover",
+      "dragging",
+      "loading",
+      "success",
+      "error",
+      "disabled"
+    ]
+  },
+  {
+    "slug": "verification-code",
+    "label": "验证码",
+    "target": "input-otp",
+    "kind": "官方",
+    "variants": [
+      "default",
+      "masked",
+      "error",
+      "disabled"
+    ],
+    "states": [
+      "default",
+      "focus",
+      "filled",
+      "error",
+      "disabled"
+    ]
+  },
+  {
+    "slug": "watermark",
+    "label": "水印",
+    "target": "css-overlay",
+    "kind": "扩展",
+    "variants": [
+      "文字水印",
+      "图片水印"
+    ],
+    "states": [
+      "default",
+      "empty"
+    ]
+  }
+]

@@ -1,0 +1,77 @@
+{
+  "component": "Typography",
+  "aliases": [
+    "文本",
+    "段落",
+    "标题文字",
+    "省略号",
+    "可复制文本",
+    "行内编辑"
+  ],
+  "purpose": "以统一的字号、字重与行高体系呈现文本内容，并承载省略、复制与行内编辑等文本级能力。",
+  "use_when": [
+    "页面标题、区块标题、正文与辅助说明文字",
+    "长文本需要单行或多行省略截断",
+    "需要一键复制的编号、链接、密钥等文本",
+    "需要原地修改的字段名或标题（行内编辑）"
+  ],
+  "do_not_use_when": [
+    {
+      "condition": "需要用户输入文本",
+      "instead": "Input 的多行或单行形态"
+    },
+    {
+      "condition": "文字可点击跳转",
+      "instead": "Link"
+    },
+    {
+      "condition": "文本承载状态语义（已发布/草稿）",
+      "instead": "Tag"
+    },
+    {
+      "condition": "突出展示关键指标数字",
+      "instead": "Statistic"
+    }
+  ],
+  "states": [
+    "default",
+    "hover",
+    "focus",
+    "disabled"
+  ],
+  "variants": {
+    "hierarchy": [
+      "text",
+      "title",
+      "paragraph"
+    ],
+    "size": [
+      "default",
+      "medium",
+      "large"
+    ]
+  },
+  "rules": [
+    "正文基准 14px，标题层级不超过 4 级",
+    "单行省略必须提供 title 或 Tooltip 查看全文",
+    "可复制文本的复制图标在 hover 时出现，不常驻",
+    "行内编辑进入编辑态时必须提供确认与取消"
+  ],
+  "pairs_with": [
+    "Card: 卡标题用 title，卡正文用 text",
+    "Table: 单元格长文本用省略 + Tooltip 展示全文",
+    "Form: 字段说明文字用 text 的次要色档",
+    "Descriptions: 键用次要色、值用主色，形成层级"
+  ],
+  "decision_priority": [
+    "若文本可跳转 → Link 优先于 Typography",
+    "若文本是状态标签 → Tag 优先于带色 Typography",
+    "若正文超过 3 行 → 省略 + 展开优先于完整铺开"
+  ],
+  "anti_patterns": [
+    "用多处 700 字重堆叠层级，导致层级反而消失",
+    "省略后不提供查看全文的途径",
+    "用 Typography 加色冒充 Tag 状态",
+    "行内编辑无取消路径，改错只能刷新页面"
+  ]
+}

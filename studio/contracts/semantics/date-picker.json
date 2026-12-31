@@ -1,0 +1,86 @@
+{
+  "component": "DatePicker",
+  "aliases": [
+    "日期选择",
+    "日历面板",
+    "时间范围",
+    "起止日期"
+  ],
+  "purpose": "以日历面板选择单个日期或起止范围，避免手填日期格式错误。",
+  "use_when": [
+    "表单需要填写单个日期",
+    "筛选条件需要选择时间范围",
+    "报表需要选择月份或季度粒度",
+    "需要快捷选项（近 7 天、本月）降低操作成本"
+  ],
+  "do_not_use_when": [
+    {
+      "condition": "只需选时间不需日期",
+      "instead": "TimePicker"
+    },
+    {
+      "condition": "需要在大范围日历上浏览事件",
+      "instead": "Calendar"
+    },
+    {
+      "condition": "日期取值来自固定枚举（如账期）",
+      "instead": "Select"
+    },
+    {
+      "condition": "只需年份且选项很少",
+      "instead": "Select 的年份枚举"
+    }
+  ],
+  "states": [
+    "default",
+    "hover",
+    "focus",
+    "active",
+    "disabled",
+    "error"
+  ],
+  "variants": {
+    "hierarchy": [
+      "date",
+      "range",
+      "month",
+      "year",
+      "week",
+      "quarter",
+      "shortcuts"
+    ],
+    "size": [
+      "mini",
+      "small",
+      "medium",
+      "large"
+    ]
+  },
+  "rules": [
+    "必须设置可选范围，禁止选择业务上非法的日期",
+    "范围选择时起止日期不得倒置，倒置需自动纠正或报错",
+    "日期格式全站统一为 YYYY-MM-DD",
+    "需支持键盘输入日期，不强制只能用鼠标点"
+  ],
+  "pairs_with": [
+    "Form: 挂在 FormItem 下校验必填与范围",
+    "TimePicker: 需要精确到时分时组合使用",
+    "Button: 配合快捷选项按钮组",
+    "Table: 作为筛选栏的时间范围条件"
+  ],
+  "decision_priority": [
+    "若只需时间 → TimePicker 优先",
+    "若需浏览日历事件 → Calendar 优先",
+    "若日期取值固定 → Select 优先于 DatePicker"
+  ],
+  "anti_patterns": [
+    "不限制可选范围，用户能选到未来或历史非法日期",
+    "起止日期可倒置且不提示，查询结果为空还不知原因",
+    "日期格式混用，同一页面出现 2026/1/1 与 2026-01-01",
+    "只能鼠标点选，键盘用户无法输入日期"
+  ],
+  "lint": {
+    "require_range_validation": true,
+    "require_keyboard_input": true
+  }
+}

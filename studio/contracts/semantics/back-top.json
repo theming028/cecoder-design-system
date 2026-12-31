@@ -1,0 +1,59 @@
+{
+  "component": "BackTop",
+  "aliases": [
+    "返回顶部",
+    "回到顶部"
+  ],
+  "purpose": "在长页面滚动后于视口角落提供一键回到顶部的入口。",
+  "use_when": [
+    "页面内容很长，滚动深度大",
+    "列表或文档页需要快速回到开头",
+    "需要减少用户长距离回滚成本",
+    "配合吸顶导航使用"
+  ],
+  "do_not_use_when": [
+    {
+      "condition": "页面一屏内可见无需滚动",
+      "instead": "无需该组件"
+    },
+    {
+      "condition": "需要定位到页面内某章节",
+      "instead": "Anchor"
+    },
+    {
+      "condition": "页面为固定高度内部滚动容器",
+      "instead": "非组件: 内容区自身的滚动控制"
+    }
+  ],
+  "states": [
+    "default",
+    "hover",
+    "focus"
+  ],
+  "variants": {
+    "hierarchy": [
+      "默认",
+      "自定义内容"
+    ]
+  },
+  "rules": [
+    "滚动超过一定高度（建议 400px）后才出现",
+    "必须避开页面右下角的其他浮动元素",
+    "点击后平滑滚动到顶部，并保持最后一个锚点元素可见",
+    "按钮必须有 aria-label"
+  ],
+  "pairs_with": [
+    "Anchor: 长文档同时提供目录与回顶",
+    "Layout: 放在 Content 滚动区域内",
+    "Button: 自定义内容时作为容器"
+  ],
+  "decision_priority": [
+    "若需跳到具体章节 → Anchor 优先于 BackTop",
+    "若页面很短 → 不启用 BackTop"
+  ],
+  "anti_patterns": [
+    "页面很短也出现回顶按钮，遮挡内容",
+    "与其他浮动按钮重叠",
+    "无 aria-label，读屏只播报\"按钮\""
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "component": "Spin",
+  "aliases": [
+    "加载中",
+    "转圈",
+    "loading"
+  ],
+  "purpose": "在数据加载期间展示进行中的指示，可包裹局部内容形成加载遮罩。",
+  "use_when": [
+    "局部区域数据加载中",
+    "提交按钮之外的整体等待",
+    "无法获知具体进度的等待",
+    "需要包裹内容防止误操作的加载遮罩"
+  ],
+  "do_not_use_when": [
+    {
+      "condition": "首屏布局已知可用骨架屏",
+      "instead": "Skeleton"
+    },
+    {
+      "condition": "已知具体百分比进度",
+      "instead": "Progress"
+    },
+    {
+      "condition": "按钮提交中的等待",
+      "instead": "Button 的 loading 态"
+    },
+    {
+      "condition": "数据为空而非加载中",
+      "instead": "Empty"
+    }
+  ],
+  "states": [
+    "default",
+    "loading"
+  ],
+  "variants": {
+    "hierarchy": [
+      "default",
+      "dot",
+      "wrap",
+      "custom"
+    ],
+    "size": [
+      "small",
+      "medium",
+      "large"
+    ]
+  },
+  "rules": [
+    "延迟 300ms 后再显示，避免瞬闪",
+    "包裹模式下必须阻止底层交互",
+    "超过 10 秒需补充文案说明仍在处理",
+    "同一区域不叠加多个 Spin"
+  ],
+  "pairs_with": [
+    "Skeleton: 首屏加载改用骨架",
+    "Progress: 已知进度改用进度条",
+    "Button: 按钮级等待用按钮自身 loading",
+    "Message: 加载失败时提示原因"
+  ],
+  "decision_priority": [
+    "若首屏加载 → Skeleton 优先于 Spin",
+    "若已知进度 → Progress 优先",
+    "若为按钮内等待 → Button loading 优先"
+  ],
+  "anti_patterns": [
+    "包裹整页转圈，用户看不到任何已有内容",
+    "不延迟直接显示，页面反复闪现转圈",
+    "转圈 30 秒无任何说明",
+    "加载中底层仍可点击，产生重复提交"
+  ]
+}

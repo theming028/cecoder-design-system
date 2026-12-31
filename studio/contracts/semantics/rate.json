@@ -1,0 +1,71 @@
+{
+  "component": "Rate",
+  "aliases": [
+    "评分",
+    "星级"
+  ],
+  "purpose": "用星形刻度收集或展示一个主观评价等级，支持半星与只读展示。",
+  "use_when": [
+    "用户对内容、服务给出主观评分",
+    "满意度调查需要快速量表",
+    "展示平均评分结果（只读）",
+    "需要半星精度表达更细的差别"
+  ],
+  "do_not_use_when": [
+    {
+      "condition": "需要在多个维度上分别打分",
+      "instead": "多个 Rate 组合并标注维度名"
+    },
+    {
+      "condition": "评价是客观枚举（满意/一般/不满意）",
+      "instead": "Radio 的 button 变体"
+    },
+    {
+      "condition": "需要滑动选择连续区间",
+      "instead": "Slider"
+    },
+    {
+      "condition": "需要展示评分分布的数值统计",
+      "instead": "Statistic 或 Progress"
+    }
+  ],
+  "states": [
+    "default",
+    "hover",
+    "active",
+    "disabled"
+  ],
+  "variants": {
+    "hierarchy": [
+      "default",
+      "half",
+      "clearable",
+      "readonly",
+      "character",
+      "grading"
+    ]
+  },
+  "rules": [
+    "必须写明评分的含义与满分值",
+    "只读展示时需同时给出数值与总分",
+    "清除操作需有明确入口，不依赖双击等隐藏交互",
+    "评分维度超过一个时每项必须独立标注名称"
+  ],
+  "pairs_with": [
+    "Form: 挂载在 FormItem 下，标注维度名",
+    "Typography: 只读态旁附数值如 4.5/5",
+    "Tooltip: 对每个星级给出文字说明",
+    "Avatar: 评价列表内展示评价者"
+  ],
+  "decision_priority": [
+    "若为客观枚举评价 → Radio 优先于 Rate",
+    "若需精确数值 → Slider 或 InputNumber 优先",
+    "若为多维度评价 → 多个 Rate 分组优先于单个 Rate"
+  ],
+  "anti_patterns": [
+    "不说明满分，用户不知道 4 星意味着什么",
+    "只读态无数字，用户需数星星",
+    "清除评分只能双击，键盘不可达",
+    "多维度评价只用一个 Rate，无法区分维度"
+  ]
+}

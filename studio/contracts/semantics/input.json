@@ -1,0 +1,92 @@
+{
+  "component": "Input",
+  "aliases": [
+    "输入框",
+    "文本框",
+    "单行输入",
+    "输入",
+    "文本输入",
+    "填写",
+    "搜索框",
+    "密码框",
+    "多行输入"
+  ],
+  "purpose": "收集用户输入的单行短文本，是表单中最基础的录入控件。",
+  "use_when": [
+    "录入名称、标题、编号、邮箱、手机号等单行短文本",
+    "表单中配合标签（label）收集结构化字段",
+    "搜索框的静态形态（配合前置图标）",
+    "设置页中可编辑的配置项"
+  ],
+  "do_not_use_when": [
+    {
+      "condition": "输入内容超过一行或需要换行",
+      "instead": "Typography 段落输入 或 多行 textarea"
+    },
+    {
+      "condition": "从固定选项中选择一个",
+      "instead": "Select 或 Radio"
+    },
+    {
+      "condition": "只能输入数字且需要步进按钮",
+      "instead": "Input-number"
+    },
+    {
+      "condition": "从大量候选里搜索选择",
+      "instead": "Auto-complete 或 Select 的搜索模式"
+    },
+    {
+      "condition": "只输入日期或时间",
+      "instead": "Date-picker 或 Time-picker"
+    }
+  ],
+  "states": [
+    "default",
+    "hover",
+    "focus_visible",
+    "disabled",
+    "error",
+    "loading"
+  ],
+  "variants": {
+    "size": [
+      "small",
+      "medium",
+      "large"
+    ]
+  },
+  "rules": [
+    "必须配 label，占位符不能替代 label",
+    "错误态必须同时给出错误文案，不能只变红边框",
+    "disabled 与 readonly 语义不同：不可编辑且不可提交用 disabled，可复制但不可改用于 readonly",
+    "同一表单内 input 宽度按字段预期长度分级，不全部撑满",
+    "数字、手机号、邮箱等字段必须设置对应 inputmode 与 maxlength"
+  ],
+  "pairs_with": [
+    "Form: 每个 Input 挂在 FormItem 下，由 FormItem 提供 label 与校验信息",
+    "Button: 搜索框右侧配图标按钮或输入按钮组合",
+    "Alert: 表单级错误在顶部汇总，字段级错误挂在 Input 下方",
+    "Tooltip: 字段含义不清时在 label 旁提供说明图标",
+    "Icon: 搜索框前置搜索图标、清空按钮后置"
+  ],
+  "decision_priority": [
+    "若选项可枚举 → Select/Radio 优先于 Input",
+    "若内容需要换行 → 多行输入优先于 Input",
+    "若输入有固定格式 → 带格式化控件（Date-picker/Input-number/Verification-code）优先",
+    "校验冲突时 → 阻断提交优先于只提示不阻断"
+  ],
+  "anti_patterns": [
+    "用 placeholder 冒充 label，输入后字段含义丢失",
+    "错误态只变边框颜色不给文案",
+    "所有字段统一撑满整行宽度",
+    "用 Input 让用户填写本可枚举的选项",
+    "disabled 态用于「不可编辑但仍需提交」的场景（应用 readonly）"
+  ],
+  "lint": {
+    "required_attrs": [
+      "label 或 aria-label"
+    ],
+    "forbid_placeholder_as_label": true,
+    "forbid_error_without_message": true
+  }
+}

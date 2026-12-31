@@ -1,0 +1,76 @@
+{
+  "component": "InputNumber",
+  "aliases": [
+    "数字输入",
+    "步进器",
+    "数量加减"
+  ],
+  "purpose": "限定只能输入数值，并提供步进按钮与上下限约束，避免非法数字输入。",
+  "use_when": [
+    "录入数量、金额、比例等纯数值字段",
+    "需要限制取值范围与精度",
+    "需要提供加减按钮方便微调",
+    "数值需要格式化展示（千分位）"
+  ],
+  "do_not_use_when": [
+    {
+      "condition": "输入的是编号、手机号等非计算用数字串",
+      "instead": "Input 配合 inputmode"
+    },
+    {
+      "condition": "需要从预设档位中选择数量",
+      "instead": "Radio 或 Select"
+    },
+    {
+      "condition": "需要在一个连续区间内滑动取值",
+      "instead": "Slider"
+    },
+    {
+      "condition": "数值有固定单位枚举（如 1/5/10 分钟）",
+      "instead": "Select"
+    }
+  ],
+  "states": [
+    "default",
+    "hover",
+    "focus",
+    "disabled",
+    "error"
+  ],
+  "variants": {
+    "hierarchy": [
+      "embed",
+      "button",
+      "with-format"
+    ],
+    "size": [
+      "mini",
+      "small",
+      "medium",
+      "large"
+    ]
+  },
+  "rules": [
+    "必须设置 min 与 max，边界处步进按钮禁用",
+    "精度按业务确定并在全站统一，金额默认两位小数",
+    "禁止通过键盘输入超出范围的值，失焦时纠正",
+    "空值语义与 0 必须区分，不默认填 0"
+  ],
+  "pairs_with": [
+    "Form: 挂在 FormItem 下校验范围",
+    "Input: 单位说明以 affix 形式放在右侧",
+    "Slider: 粗调与精调组合时并存",
+    "Button: 提交前校验数值合法性"
+  ],
+  "decision_priority": [
+    "若非计算用数字串 → Input 优先于 InputNumber",
+    "若为区间滑选 → Slider 优先于 InputNumber",
+    "若为固定档位 → Select 优先于 InputNumber"
+  ],
+  "anti_patterns": [
+    "用 InputNumber 录手机号，前导零被吃掉",
+    "不设上下限，用户能填负数或超大值",
+    "空值与 0 混为一谈，未填被当成 0 提交",
+    "精度不统一，金额出现 3 位小数"
+  ]
+}

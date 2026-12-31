@@ -1,0 +1,59 @@
+{
+  "component": "Portal",
+  "aliases": [
+    "弹层挂载",
+    "脱离文档流"
+  ],
+  "purpose": "把子树渲染到指定容器（默认 body），避免被父级 overflow 或层叠上下文裁切。",
+  "use_when": [
+    "弹层需要脱离父容器 overflow 裁切",
+    "浮层需要统一挂载到 body 以保证层级",
+    "需要避免 z-index 被父级层叠上下文限制",
+    "弹层需要跟随视口而非父元素定位"
+  ],
+  "do_not_use_when": [
+    {
+      "condition": "内容需要留在父容器布局流内",
+      "instead": "非组件: 直接渲染在父容器"
+    },
+    {
+      "condition": "只是简单遮挡层",
+      "instead": "Modal 或 Drawer 内建能力"
+    },
+    {
+      "condition": "需要自定义定位逻辑的浮层",
+      "instead": "Trigger 组件"
+    }
+  ],
+  "states": [
+    "default",
+    "focus"
+  ],
+  "variants": {
+    "hierarchy": [
+      "默认"
+    ]
+  },
+  "rules": [
+    "挂载容器必须存在且唯一，避免重复创建",
+    "卸载时必须清理挂载节点，防止内存泄漏",
+    "挂载后的样式作用域需显式声明",
+    "不得用 Portal 规避本应修复的布局问题"
+  ],
+  "pairs_with": [
+    "Modal: 弹窗挂载到 body",
+    "Select: 下拉面板挂载避免裁切",
+    "Tooltip: 浮层脱离父级 overflow",
+    "Trigger: 定位由 Trigger 负责，挂载由 Portal 负责"
+  ],
+  "decision_priority": [
+    "若父级无裁切问题 → 直接渲染优先",
+    "若需自定义定位 → Trigger 优先",
+    "若为标准弹层 → 组件内建能力优先"
+  ],
+  "anti_patterns": [
+    "用 Portal 绕过 overflow 问题而不修复布局",
+    "挂载节点不清理，反复打开累积空 div",
+    "挂载后丢失样式作用域，浮层样式错乱"
+  ]
+}

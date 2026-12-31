@@ -1,0 +1,74 @@
+{
+  "component": "Layout",
+  "aliases": [
+    "页面框架",
+    "整体布局",
+    "侧边栏",
+    "顶栏",
+    "后台骨架"
+  ],
+  "purpose": "搭建页面级骨架（顶栏 / 侧栏 / 内容区 / 页脚），为所有业务页提供一致的空间结构。",
+  "use_when": [
+    "新建一个后台页面时需要标准框架",
+    "需要左侧导航 + 右侧内容的工作区布局",
+    "需要顶栏承载全局搜索、通知与用户区",
+    "侧栏需要折叠收起以扩大内容区"
+  ],
+  "do_not_use_when": [
+    {
+      "condition": "只是页面内部的区块分栏",
+      "instead": "Grid 的 Row/Col"
+    },
+    {
+      "condition": "需要承载一次性的次级任务",
+      "instead": "Drawer"
+    },
+    {
+      "condition": "在已有框架内做局部滚动区域",
+      "instead": "Scroll 容器或 ResizeBox"
+    },
+    {
+      "condition": "把导航本身当布局",
+      "instead": "Menu 放入 Layout 的 Sider"
+    }
+  ],
+  "states": [
+    "default",
+    "hover",
+    "focus"
+  ],
+  "variants": {
+    "hierarchy": [
+      "top",
+      "side",
+      "mixed",
+      "sider-collapsible",
+      "sider-dark",
+      "sider-light"
+    ]
+  },
+  "rules": [
+    "全站只使用一套 Layout 结构，不混用 top 与 side 两种骨架",
+    "Content 区必须可独立滚动，Header 不随内容滚走",
+    "Sider 折叠后宽度固定，内容区用 flex 自适应而非百分比",
+    "Sider 内导航必须用 Menu 组件，不自绘导航列表"
+  ],
+  "pairs_with": [
+    "Menu: 放入 Sider 作为主导航，选中态与路由联动",
+    "PageHeader: 放入 Content 顶部，承载标题与操作区",
+    "Breadcrumb: 与 PageHeader 组合展示层级",
+    "Avatar: 放入 Header 右侧承载用户入口",
+    "Notification: 由 Header 的通知入口唤起"
+  ],
+  "decision_priority": [
+    "若只需页面内部区块分栏 → Grid 优先于 Layout",
+    "若为局部次级任务 → Drawer 优先于新开 Layout 区域",
+    "若导航层级深 → Sider 竖排优先于 Header 横排"
+  ],
+  "anti_patterns": [
+    "同时存在顶栏导航与侧栏导航两套主入口",
+    "Content 区写死高度导致不同分辨率下出现双滚动条",
+    "Sider 折叠用百分比宽度，展开收起时内容区跳动",
+    "在 Layout 内自绘导航，未使用 Menu"
+  ]
+}

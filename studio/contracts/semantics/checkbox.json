@@ -1,0 +1,72 @@
+{
+  "component": "Checkbox",
+  "aliases": [
+    "复选框",
+    "多选",
+    "勾选",
+    "全选"
+  ],
+  "purpose": "在一组选项中允许同时选中零个或多个，常用于批量选择与多值配置。",
+  "use_when": [
+    "用户可以从多个选项中挑若干个",
+    "列表需要批量选择后统一操作",
+    "一组条款、权限需要逐项勾选",
+    "需要提供全选与半选（部分选中）状态"
+  ],
+  "do_not_use_when": [
+    {
+      "condition": "一组选项只能选一个",
+      "instead": "Radio"
+    },
+    {
+      "condition": "表达一个立即生效的开关状态",
+      "instead": "Switch"
+    },
+    {
+      "condition": "用于触发一个动作",
+      "instead": "Button"
+    },
+    {
+      "condition": "选项数量超过 20 且需要搜索",
+      "instead": "Select 的 multiple 变体"
+    }
+  ],
+  "states": [
+    "default",
+    "hover",
+    "checked",
+    "indeterminate",
+    "disabled",
+    "focus"
+  ],
+  "variants": {
+    "hierarchy": [
+      "default",
+      "group",
+      "controlled"
+    ]
+  },
+  "rules": [
+    "组内全选必须支持 indeterminate 半选态",
+    "每个选项必须有独立可点击的 label，点击文字也能选中",
+    "禁用的选项需要说明原因，不能只变灰",
+    "提交前必须校验最少选中数量"
+  ],
+  "pairs_with": [
+    "Form: 用 Checkbox.Group 承载多值字段",
+    "Table: 首列承载批量选择，表头全选带半选态",
+    "Button: 选中后启用批量操作按钮",
+    "Alert: 未选中任何项时提示操作前置条件"
+  ],
+  "decision_priority": [
+    "若互斥 → Radio 优先于 Checkbox",
+    "若即时生效的二元状态 → Switch 优先于 Checkbox",
+    "若选项很多 → Select multiple 优先于 Checkbox 平铺"
+  ],
+  "anti_patterns": [
+    "用 Checkbox 表达「开/关」并即时生效",
+    "全选不带半选态，部分选中时表头显示已全选",
+    "只有勾选框可点，label 文字不可点",
+    "选项超过 30 个仍平铺，页面被撑长"
+  ]
+}

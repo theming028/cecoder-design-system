@@ -1,0 +1,68 @@
+{
+  "component": "Comment",
+  "aliases": [
+    "评论",
+    "回复",
+    "留言"
+  ],
+  "purpose": "展示单条用户评论的作者、时间与正文，并支持嵌套回复构成讨论串。",
+  "use_when": [
+    "协作页面需要讨论与留言",
+    "需求、任务的评论区",
+    "需要按时间顺序保留讨论上下文",
+    "需要支持对某条评论的定向回复"
+  ],
+  "do_not_use_when": [
+    {
+      "condition": "展示系统事件日志",
+      "instead": "Timeline"
+    },
+    {
+      "condition": "需要即时轻量提示",
+      "instead": "Message"
+    },
+    {
+      "condition": "展示任务流转的审批记录",
+      "instead": "Timeline 或 Table"
+    },
+    {
+      "condition": "只是单条富文本展示",
+      "instead": "Typography"
+    }
+  ],
+  "states": [
+    "default",
+    "hover"
+  ],
+  "variants": {
+    "hierarchy": [
+      "基础评论",
+      "嵌套回复",
+      "操作区评论"
+    ]
+  },
+  "rules": [
+    "必须展示作者与时间，时间用相对格式并附完整时间提示",
+    "嵌套层级控制在 2 层，更深层改为平铺并引用",
+    "评论内容为空的占位不可发布",
+    "删除评论需二次确认或提供撤销"
+  ],
+  "pairs_with": [
+    "Avatar: 评论者头像",
+    "Input: 多行输入配合发送按钮撰写评论",
+    "Mentions: 评论中 @ 提醒成员",
+    "Tag: 标注评论类型或角色",
+    "Empty: 无评论时展示空态"
+  ],
+  "decision_priority": [
+    "若为系统事件 → Timeline 优先于 Comment",
+    "若为状态流转记录 → Timeline 或 Table 优先",
+    "若无需回复 → 纯 Typography 展示优先"
+  ],
+  "anti_patterns": [
+    "不显示时间，无法判断先后",
+    "嵌套回复无限层级，缩进到无法阅读",
+    "空评论可发布，产生空白条目",
+    "删除评论无确认，误删无法恢复"
+  ]
+}

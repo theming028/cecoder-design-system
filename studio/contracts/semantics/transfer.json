@@ -1,0 +1,72 @@
+{
+  "component": "Transfer",
+  "aliases": [
+    "穿梭框",
+    "左右迁移",
+    "批量授权"
+  ],
+  "purpose": "通过左右两栏在候选集与已选集之间批量迁移选项，直观呈现选择前后的差异。",
+  "use_when": [
+    "需要从大量候选中挑出一部分并明确看到已选",
+    "权限、角色、成员等批量授权配置",
+    "选择结果需要用户复核后再提交",
+    "候选集与已选集都需可见并可搜索"
+  ],
+  "do_not_use_when": [
+    {
+      "condition": "候选项很少且一次可见",
+      "instead": "Checkbox 组"
+    },
+    {
+      "condition": "只需选一个值",
+      "instead": "Select"
+    },
+    {
+      "condition": "需要保留候选顺序且支持拖拽排序为主诉求",
+      "instead": "List 的拖拽能力"
+    },
+    {
+      "condition": "候选是层级结构",
+      "instead": "Tree 的 checkable 变体"
+    }
+  ],
+  "states": [
+    "default",
+    "hover",
+    "selected",
+    "disabled",
+    "empty"
+  ],
+  "variants": {
+    "hierarchy": [
+      "default",
+      "search",
+      "one-way",
+      "simple",
+      "sortable"
+    ]
+  },
+  "rules": [
+    "两栏都必须支持搜索，候选超过 20 条时尤其必要",
+    "必须显示两侧总条数与已选条数",
+    "迁移操作必须有明确按钮，禁止只能双击",
+    "空态必须区分\"无候选\"与\"已全部选中\""
+  ],
+  "pairs_with": [
+    "Tree: 层级授权场景改用 Tree checkable",
+    "Checkbox: 候选极少时改用复选组",
+    "Pagination: 候选极多时配合分页",
+    "Tag: 已选项在表单提交前以标签汇总展示"
+  ],
+  "decision_priority": [
+    "若候选极少 → Checkbox 优先于 Transfer",
+    "若为层级授权 → Tree checkable 优先于 Transfer",
+    "若只需单选 → Select 优先"
+  ],
+  "anti_patterns": [
+    "候选上百条却不提供搜索",
+    "两栏都不显示条数，用户不知选了多少",
+    "空态不区分\"没有候选\"和\"已全选\"",
+    "迁移只能双击，无明确操作按钮"
+  ]
+}

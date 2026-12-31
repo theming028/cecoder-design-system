@@ -1,0 +1,76 @@
+{
+  "component": "Progress",
+  "aliases": [
+    "进度条",
+    "完成度",
+    "百分比"
+  ],
+  "purpose": "以线形或环形展示任务完成的量化进度，让用户对剩余工作量有预期。",
+  "use_when": [
+    "上传、下载、导入等有明确百分比的任务",
+    "项目或任务完成度展示",
+    "多阶段任务的总体进度",
+    "需要展示缓冲或分段进度"
+  ],
+  "do_not_use_when": [
+    {
+      "condition": "流程处于哪一步而非百分比",
+      "instead": "Steps"
+    },
+    {
+      "condition": "无法获知真实进度只能等待",
+      "instead": "Spin"
+    },
+    {
+      "condition": "展示数值本身而非比例",
+      "instead": "Statistic"
+    },
+    {
+      "condition": "需要在区间内取值调节",
+      "instead": "Slider"
+    }
+  ],
+  "states": [
+    "default",
+    "error",
+    "success",
+    "warning"
+  ],
+  "variants": {
+    "hierarchy": [
+      "line",
+      "circle",
+      "steps",
+      "buffer"
+    ],
+    "size": [
+      "mini",
+      "small",
+      "default",
+      "large"
+    ]
+  },
+  "rules": [
+    "必须展示具体百分比数值，不只给一条色带",
+    "进度不可回退时不得显示倒退动画",
+    "超过 5 秒的任务才展示进度，瞬时任务不闪一下",
+    "异常时用 error 态并说明原因"
+  ],
+  "pairs_with": [
+    "Upload: 展示文件上传进度",
+    "Steps: 阶段进度与总体百分比并存",
+    "Card: 卡片内展示项目完成度",
+    "Alert: 失败时提示原因与重试"
+  ],
+  "decision_priority": [
+    "若为阶段推进 → Steps 优先于 Progress",
+    "若无法获得真实进度 → Spin 优先于假进度条",
+    "若为数值展示 → Statistic 优先"
+  ],
+  "anti_patterns": [
+    "进度条卡在 99% 不动且无说明",
+    "无法获知真实进度时造假进度条",
+    "只有色带没有百分比数字",
+    "瞬时完成的任务也闪一下进度条"
+  ]
+}

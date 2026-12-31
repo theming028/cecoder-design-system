@@ -1,0 +1,49 @@
+{
+  "version": 3,
+  "entryDoc": "SKILL.md",
+  "defaultSystem": "studio",
+  "studioGuide": "studio/WORKFLOW.md",
+  "componentAssets": ["studio/catalog.json", "studio/nova/", "studio/base.css", "studio/brand.css"],
+  "preflight": "node studio/route.mjs html-renovation html；参数为任务 ID 和已确认的材料标记。需后续装配时另加 mount。仅检查声明，不读取用户原件。",
+  "selection": "仅审查优先只读；按批准稿还原、按原型翻新、按需求新建三选一；基准冲突先询问。前两条锁定源布局与风格，只换真实组件，只有明确要求才另存装配版。",
+  "designContract": {
+    "version": 1,
+    "sources": ["studio/base.css", "studio/brand.css", "studio/catalog.json", "studio/nova-api.json"],
+    "foundations": {
+      "scope":"新建或获准优化区域的排版基线；保真路线逐层取源尺寸，强制字体与字重冲突须登记。控件用真实变体，不套页面字号。",
+      "font":"--ce-font", "rootPx":16,
+      "typeFields":["sizePx","lineHeightPx","weightToken"],
+      "type":{"page":[16,24,"--ce-medium"],"section":[14,22,"--ce-medium"],"itemTitle":[14,20,"--ce-medium"],"body":[14,22,"--ce-regular"],"field":[14,20,"--ce-regular"],"caption":[12,18,"--ce-regular"]},
+      "spacePx":{"inline":4,"related":8,"controlInset":12,"section":16,"panel":20,"dialogEdge":24},
+      "layout":{"measure":"业务容器内容宽，不是窗口宽","listHeaderGapPx":[12,16],"adaptiveListOnly":{"wrapBelowPx":960,"titleRowBelowPx":480},"form":"常规两列，长字段跨列，宽度不足转单列；阅读与焦点顺序一致"},
+      "surface":{"canvas":"--color-bg-1","content":"--color-bg-2","nested":"--color-bg-3","popup":"--color-bg-popup","primary":"--primary","text":"--foreground","secondary":"--color-text-2","placeholder":"--ce-placeholder","hover":"--ce-hover","pressed":"--ce-trigger-active","border":"--border","focus":"--ring","baseRadius":"--radius","menuShadow":"--shadow-menu","dialogShadow":"--shadow-dialog"},
+      "verify":["字体加载后测字号、行高、字重及溢出","浅深主题检查根节点、控件、浮层计算值","逐状态查悬停、按下、焦点、选中、禁用、错误与恢复；不适用说明原因"]
+    },
+    "roles": {
+      "action": ["Button", "执行命令，不用于跳转或弹出选项；验执行结果与禁用"],
+      "iconAction": ["IconButton", "仅图标执行命令，必须有可访问名称；装饰图标不算控件"],
+      "choice": ["Select", "选项回写字段值；验当前值、清空、回写，不按箭头判定"],
+      "commands": ["DropdownMenu", "菜单项各自执行命令；验目标对象与焦点返回"],
+      "suggest": ["Combobox", "可编辑且关联候选列表；验输入、键盘选取和最终值"],
+      "text": ["Input", "单行自由输入，无候选列表；验编辑、校验与提交"],
+      "panelTabs": ["Tabs", "切换关联内容面板；验活动面板和方向键"],
+      "mode": ["ToggleGroup", "一组模式值而非面板导航；验单多选约束"],
+      "check": ["Checkbox", "勾选条目或表单值；验选中、半选及提交语义"],
+      "toggle": ["Switch", "二态开关；验生效时点与状态回读"],
+      "hint": ["Tooltip", "无交互提示；验悬停、聚焦及关闭"],
+      "floating": ["Popover", "锚定的交互面板，不是菜单或选项；验浮层内操作和关闭"],
+      "modal": ["Dialog", "居中对话任务；验焦点约束、取消及返回"],
+      "sidePanel": ["Sheet", "侧边面板；验方向、滚动与焦点返回"],
+      "drawer": ["Drawer", "抽屉式交互；验展开、收起及手势边界"],
+      "label": ["Tag", "内容分类标签；验选中或移除等已定义行为"],
+      "indicator": ["Badge", "附属状态或计数；不因圆角判为可点击标签"]
+    }
+  },
+  "studioRules": [
+    {"id":"html-renovation", "start":"transform", "when":"已有 HTML 翻新", "baseline":"locked-prototype", "requires":{"html":"脱敏 HTML 原型及必要资源"}, "workflow":"HTML 翻新", "components":true, "read":["studio/fidelity.mjs","studio/decisions.mjs","studio/inventory.mjs","studio/renovation-registry.json","studio/mapping-proof.mjs","studio/audit.mjs"], "produce":["原布局独立 HTML","实例映射、保真对账与未解决项"], "verify":["逐实例对账：含自绘、隐藏/动态与复合子项","同状态布局锚点、组件外截图与最终 Token 样式","触发器和浮层独立验收；Nova 真实挂载与业务结果重放"]},
+    {"id":"mastergo-to-html", "start":"mastergo", "when":"按 MasterGo 批准稿还原", "baseline":"confirmed-frame", "requires":{"page":"文件与页面标识","frame":"目标画板","access":"已核实读取权限"}, "workflow":"MasterGo → HTML", "components":true, "read":["studio/fidelity.mjs","studio/mastergo-plan.mjs"], "produce":["PLAN.md 与 COMPONENTS.md","mastergo-plan.json 与保真对账","原布局独立 HTML","节点映射与差异图"], "verify":["批准画板与图层一致；逐实例核查复合子项","同视口同 DPR 布局锚点、整帧差异与最终 Token 样式","触发器与浮层分验；Nova 真实调用、交互与未定义状态"]},
+    {"id":"new-page", "start":"fresh", "when":"从需求新建", "baseline":"requirements", "requires":{"brief":"角色、主任务与预期结果"}, "workflow":"资产与优先级", "components":true, "read":["studio/pattern.mjs","studio/prd.mjs"], "produce":["独立 HTML","需求映射与模拟数据说明"], "verify":["主任务可完成","空、错、加载与权限分支","键盘可达"]},
+    {"id":"process-shell", "start":"space", "when":"装配公共工作空间", "baseline":"locked-shell", "requires":{"html":"独立部门 HTML","trusted":"已确认页面可信且可独立运行"}, "workflow":"工作空间", "components":false, "template":"studio/space.html", "slot":"#process-slot iframe", "read":["studio/space.html","studio/mount.mjs","studio/workspace-policy.mjs","studio/asset-workspace.json"], "produce":["独立工序页","另存装配页"], "verify":["左右公共区不变","1440px 下中间 692px","拖动右栏后滚动与浮层隔离"]},
+    {"id":"review", "when":"仅咨询组件或审查", "baseline":"read-only", "requires":{"scope":"问题或可检查对象"}, "workflow":"资产与优先级", "components":true, "read":[], "produce":["结论、依据、偏差与建议"], "verify":["证据范围与未测项明确","不修改原件"]}
+  ]
+}

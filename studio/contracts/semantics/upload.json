@@ -1,0 +1,77 @@
+{
+  "component": "Upload",
+  "aliases": [
+    "上传",
+    "附件",
+    "拖拽上传",
+    "图片上传"
+  ],
+  "purpose": "接收用户提交的文件，展示上传进度、成功结果与失败重试入口。",
+  "use_when": [
+    "需要上传附件、图片、文档",
+    "需要展示上传进度与结果",
+    "支持拖拽或点击两种上传方式",
+    "需要限制文件类型与大小"
+  ],
+  "do_not_use_when": [
+    {
+      "condition": "只需要展示已有文件列表",
+      "instead": "List 或 Table"
+    },
+    {
+      "condition": "需要预览图片大图",
+      "instead": "Image 的预览能力"
+    },
+    {
+      "condition": "内容通过表单文本字段录入",
+      "instead": "Input 的 textarea 变体"
+    },
+    {
+      "condition": "需要导入结构化数据并校验字段",
+      "instead": "专门的导入流程配合 Table 预览"
+    }
+  ],
+  "states": [
+    "default",
+    "hover",
+    "dragging",
+    "loading",
+    "success",
+    "error",
+    "disabled"
+  ],
+  "variants": {
+    "hierarchy": [
+      "default",
+      "drag",
+      "picture-card",
+      "picture-list",
+      "custom-request",
+      "multiple"
+    ]
+  },
+  "rules": [
+    "必须明确限制文件类型与单个大小，并在选择前提示",
+    "上传失败必须给出原因与重试入口",
+    "上传中必须展示进度，大文件不得无反馈等待",
+    "删除已上传文件需二次确认或提供撤销"
+  ],
+  "pairs_with": [
+    "Form: 挂在 FormItem 下校验必传",
+    "Button: 触发文件选择",
+    "Progress: 展示上传进度",
+    "Alert: 格式或大小不符合时提示原因",
+    "Image: 图片类上传后展示缩略图"
+  ],
+  "decision_priority": [
+    "若只展示文件 → List 优先于 Upload",
+    "若需批量导入并校验字段 → 导入流程优先于裸 Upload",
+    "若为单图设置 → picture-card 优先于默认列表"
+  ],
+  "anti_patterns": [
+    "不限制类型大小，用户传了 500MB 文件才发现失败",
+    "上传失败只显示红色图标不给原因",
+    "上传中无进度，用户重复点击产生多份文件",
+    "删除附件无确认，误删无法恢复"
+  ]
+}

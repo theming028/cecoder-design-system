@@ -1,0 +1,67 @@
+{
+  "component": "Anchor",
+  "aliases": [
+    "锚点",
+    "章节目录",
+    "右侧导航点"
+  ],
+  "purpose": "以章节列表形式展示页面内结构，滚动时自动高亮当前章节，点击平滑定位。",
+  "use_when": [
+    "长文档或长详情页需要快速跳转到某一章节",
+    "帮助文档、规范页需要侧边目录",
+    "页面章节较多且顺序浏览成本高",
+    "需要让用户随时知道自己在页面什么位置"
+  ],
+  "do_not_use_when": [
+    {
+      "condition": "在多个视图之间切换而非页面内定位",
+      "instead": "Tabs"
+    },
+    {
+      "condition": "在多个页面之间导航",
+      "instead": "Menu 或 Breadcrumb"
+    },
+    {
+      "condition": "内容只有两三个区块，滚动成本低",
+      "instead": "非组件: 直接使用间距 Token 分区"
+    },
+    {
+      "condition": "需要步骤流程的进度提示",
+      "instead": "Steps"
+    }
+  ],
+  "states": [
+    "default",
+    "hover",
+    "active"
+  ],
+  "variants": {
+    "hierarchy": [
+      "vertical",
+      "horizontal",
+      "affix"
+    ]
+  },
+  "rules": [
+    "锚点项必须与页面内真实存在的标题一一对应",
+    "滚动高亮以章节标题进入视口为准，不依赖点击状态",
+    "章节超过两屏时必须使用 affix 变体保持可见",
+    "点击锚点后目标标题不得被吸顶元素遮挡"
+  ],
+  "pairs_with": [
+    "Affix: 长页面中目录需常驻",
+    "Layout: 放在 Content 的右侧或左侧独立栏",
+    "Typography: 锚点项文案与章节标题一致",
+    "Divider: 锚点区域与正文之间视觉分隔"
+  ],
+  "decision_priority": [
+    "若切换的是并列视图 → Tabs 优先于 Anchor",
+    "若切换的是页面 → Menu 优先于 Anchor",
+    "若章节少于 3 个 → 不使用 Anchor"
+  ],
+  "anti_patterns": [
+    "锚点项与页面实际章节对不上，点击跳空",
+    "滚动时高亮不动，用户失去位置感",
+    "锚点目录很长且不固定，需要自己滚回去找"
+  ]
+}
